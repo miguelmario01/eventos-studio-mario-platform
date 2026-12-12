@@ -9,7 +9,7 @@ database_id = "e4b4cd40-732e-4fbe-987b-ba42b72b9009"
 migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "MEDIA"
-bucket_name = "REPLACE_WITH_NEW_R2_BUCKET_NAME"
+bucket_name = "eventomg"
 [vars]
 APP_ENV = "development"
 PUBLIC_APP_ORIGIN = "http://localhost:5173"
