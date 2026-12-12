@@ -72,7 +72,21 @@ export default {async fetch(req:Request,env:Env){
  }
  const guestEvent=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)\/guests$/);
  if(guestEvent&&req.method==='GET'){const rows=await env.DB.prepare('SELECT g.id,g.full_name,g.phone,g.email,g.plus_one_limit,g.is_vip,r.response,r.plus_ones,r.responded_at,c.checked_in_at FROM guests g LEFT JOIN rsvp_responses r ON r.guest_id=g.id LEFT JOIN checkins c ON c.guest_id=g.id AND c.event_id=g.event_id WHERE g.event_id=? ORDER BY g.full_name').bind(guestEvent[1]).all();return reply(rows.results)}
- if(guestEvent&&req.method==='POST'){const b=await body(req);if(!b||!str(b.name,160))return reply({error:'Nome do convidado obrigatório.'},422);const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(guestEvent[1]).first();if(!event)return reply({error:'Evento não encontrado.'},404);const id=uid(),token=randomToken(24);await env.DB.prepare('INSERT INTO guests(id,event_id,full_name,phone,email,token_hash,plus_one_limit,is_vip,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,guestEvent[1],String(b.name),typeof b.phone==='string'?b.phone:null,typeof b.email==='string'?b.email:null,await digest(token),Math.max(0,Math.min(10,Number(b.plusOneLimit)||0)),b.vip?1:0,iso()).run();return reply({id,invitationToken:token},201)}
+ if(guestEvent&&req.method==='POST'){
+  const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
+  const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(guestEvent[1]).first();if(!event)return reply({error:'Evento não encontrado.'},404);
+  if(Array.isArray(b.guests)){
+   if(b.guests.length<1||b.guests.length>200)return reply({error:'Importe entre 1 e 200 convidados por operação.'},422);
+   const created:{id:string;name:string;token:string}[]=[];
+   for(const raw of b.guests){const g=raw as Record<string,unknown>;if(!g||!str(g.name,160))continue;const id=uid(),token=randomToken(24);created.push({id,name:String(g.name),token});}
+   if(!created.length)return reply({error:'Não foram encontrados nomes válidos.'},422);
+   const statements=[];for(let i=0;i<created.length;i++){const g=created[i],raw=b.guests[i] as Record<string,unknown>;statements.push(env.DB.prepare('INSERT INTO guests(id,event_id,full_name,phone,email,token_hash,plus_one_limit,is_vip,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(g.id,guestEvent[1],g.name,typeof raw.phone==='string'?raw.phone:null,typeof raw.email==='string'?raw.email:null,await digest(g.token),Math.max(0,Math.min(10,Number(raw.plusOneLimit)||0)),raw.vip?1:0,iso()))}
+   await env.DB.batch(statements);return reply({created:created.map(g=>({id:g.id,name:g.name,invitationToken:g.token}))},201)
+  }
+  if(!str(b.name,160))return reply({error:'Nome do convidado obrigatório.'},422);
+  const id=uid(),token=randomToken(24);await env.DB.prepare('INSERT INTO guests(id,event_id,full_name,phone,email,token_hash,plus_one_limit,is_vip,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,guestEvent[1],String(b.name),typeof b.phone==='string'?b.phone:null,typeof b.email==='string'?b.email:null,await digest(token),Math.max(0,Math.min(10,Number(b.plusOneLimit)||0)),b.vip?1:0,iso()).run();return reply({id,invitationToken:token},201)
+ }
+
  const rsvpMatch=u.pathname.match(/^\/api\/public\/rsvp\/([A-Za-z0-9_-]+)$/);
  if(rsvpMatch&&req.method==='POST'){const b=await body(req);if(!b||!['confirmed','declined'].includes(String(b.response)))return reply({error:'Resposta RSVP inválida.'},422);const guest=await env.DB.prepare('SELECT id,event_id,plus_one_limit FROM guests WHERE token_hash=?').bind(await digest(rsvpMatch[1])).first<{id:string;event_id:string;plus_one_limit:number}>();if(!guest)return reply({error:'Link de convite inválido.'},404);const plus=Math.max(0,Math.min(guest.plus_one_limit,Number(b.plusOnes)||0));await env.DB.prepare('INSERT INTO rsvp_responses(id,event_id,guest_id,response,plus_ones,answers_json,dietary_notes,message,responded_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(guest_id) DO UPDATE SET response=excluded.response,plus_ones=excluded.plus_ones,answers_json=excluded.answers_json,dietary_notes=excluded.dietary_notes,message=excluded.message,responded_at=excluded.responded_at').bind(uid(),guest.event_id,guest.id,b.response,plus,JSON.stringify(b.answers||{}),typeof b.dietaryNotes==='string'?b.dietaryNotes.slice(0,500):null,typeof b.message==='string'?b.message.slice(0,1000):null,iso()).run();return reply({saved:true,response:b.response,plusOnes:plus})}
  const checkinMatch=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)\/checkin$/);
