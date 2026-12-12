@@ -40,6 +40,8 @@ export default {async fetch(req:Request,env:Env){
   if(Number(req.headers.get('content-length')||0)>12000)return reply({error:'Pedido demasiado grande.'},413);const b=await body(req);if(!b||!str(b.name,120)||!str(b.phone,30)||!str(b.category,80))return reply({error:'Preencha nome, telefone e categoria.'},422);
   try{const id=uid();await env.DB.prepare('INSERT INTO service_requests(id,customer_name,phone,category,details,status,created_at) VALUES(?,?,?,?,?,?,?)').bind(id,String(b.name).trim(),String(b.phone).trim(),String(b.category).trim(),typeof b.details==='string'?b.details.slice(0,2000):'','received',iso()).run();return reply({id,status:'received'},201)}catch{return reply({error:'Não foi possível guardar o pedido.'},503)}
  }
+ const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
+ if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,title,category_slug,subtitle,description,hosts_json,event_date,start_time,end_time,timezone,venue_name,address,city,province,country,latitude,longitude,map_url,settings_json FROM events WHERE slug=? AND status='published'").bind(publicEvent[1]).first();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT section_type,title,content_json,sort_order FROM event_sections WHERE event_id=? AND is_enabled=1 ORDER BY sort_order').bind(event.id).all();return reply({event,sections:sections.results})}
  const user=await requireUser(req,env);
  if(u.pathname.startsWith('/api/admin/')&&!user)return reply({error:'Autenticação necessária.'},401);
  if(u.pathname==='/api/admin/overview'&&req.method==='GET'){
