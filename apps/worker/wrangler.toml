@@ -4,8 +4,8 @@ compatibility_date = "2026-12-12"
 workers_dev = true
 [[d1_databases]]
 binding = "DB"
-database_name = "eventos-studio-mario-db"
-database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
+database_name = "eventos_studio"
+database_id = "e4b4cd40-732e-4fbe-987b-ba42b72b9009"
 migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "MEDIA"
