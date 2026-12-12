@@ -1,1 +1,16 @@
-{"name":"@esm/worker","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"wrangler dev","typecheck":"tsc --noEmit"},"devDependencies":{"@cloudflare/workers-types":"4.20241230.0","typescript":"5.7.2","wrangler":"3.99.0"}}
+{
+  "name": "@esm/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20241230.0",
+    "typescript": "5.7.2",
+    "wrangler": "3.99.0"
+  }
+}
