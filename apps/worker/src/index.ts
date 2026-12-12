@@ -60,10 +60,12 @@ export default { async fetch(req:Request,env:Env) {
  }
  const adminPhotos=u.pathname.match(/^\\/api\\/admin\\/events\\/([a-f0-9-]+)\\/photos$/);
  if(adminPhotos&&req.method==='GET'){
+  if(!await currentUser(req,env))return reply({error:'Autenticação necessária.'},401);
   const rows=await env.DB.prepare('SELECT id,r2_key,mime,size,approved,created_at FROM photos WHERE event_id=? ORDER BY created_at DESC LIMIT 200').bind(adminPhotos[1]).all();
   return reply(rows.results.map((p:any)=>({...p,url:'/media/'+encodeURIComponent(p.r2_key)})))
  }
  if(adminPhotos&&req.method==='POST'){
+  if(!await currentUser(req,env))return reply({error:'Autenticação necessária.'},401);
   const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(adminPhotos[1]).first();if(!event)return reply({error:'Evento não encontrado.'},404);
   let form:FormData;try{form=await req.formData()}catch{return reply({error:'Envie uma imagem em formato multipart/form-data.'},400)}
   const file=form.get('file');if(!(file instanceof File))return reply({error:'Selecione uma imagem.'},422);
