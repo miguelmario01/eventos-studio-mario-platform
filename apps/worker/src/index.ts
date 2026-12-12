@@ -42,8 +42,6 @@ export default {async fetch(req:Request,env:Env){
  }
  const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
  if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,title,category_slug,subtitle,description,hosts_json,event_date,start_time,end_time,timezone,venue_name,address,city,province,country,latitude,longitude,map_url,settings_json FROM events WHERE slug=? AND status='published'").bind(publicEvent[1]).first();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT section_type,title,content_json,sort_order FROM event_sections WHERE event_id=? AND is_enabled=1 ORDER BY sort_order').bind(event.id).all();return reply({event,sections:sections.results})}
- const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
- if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,title,category_slug,subtitle,description,hosts_json,event_date,start_time,end_time,timezone,venue_name,address,city,province,country,latitude,longitude,map_url,settings_json FROM events WHERE slug=? AND status='published'").bind(publicEvent[1]).first();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT section_type,title,content_json,sort_order FROM event_sections WHERE event_id=? AND is_enabled=1 ORDER BY sort_order').bind(event.id).all();return reply({event,sections:sections.results})}
  const user=await requireUser(req,env);
  if(u.pathname.startsWith('/api/admin/')&&!user)return reply({error:'Autenticação necessária.'},401);
  if(u.pathname==='/api/admin/overview'&&req.method==='GET'){
