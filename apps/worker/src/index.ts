@@ -68,7 +68,7 @@ export default { async fetch(req:Request,env:Env) {
   if(!await currentUser(req,env))return reply({error:'Autenticação necessária.'},401);
   const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(adminPhotos[1]).first();if(!event)return reply({error:'Evento não encontrado.'},404);
   let form:FormData;try{form=await req.formData()}catch{return reply({error:'Envie uma imagem em formato multipart/form-data.'},400)}
-  const file=form.get('file');if(!(file instanceof File))return reply({error:'Selecione uma imagem.'},422);
+  const file=form.get('file');if(!file||typeof file==='string')return reply({error:'Selecione uma imagem.'},422);
   const allowed=['image/jpeg','image/png','image/webp'];if(!allowed.includes(file.type))return reply({error:'Formato não permitido. Use JPG, PNG ou WebP.'},415);
   if(file.size<1||file.size>8*1024*1024)return reply({error:'A imagem deve ter até 8 MB.'},413);
   let gallery=await env.DB.prepare('SELECT id FROM galleries WHERE event_id=? ORDER BY rowid LIMIT 1').bind(adminPhotos[1]).first<{id:string}>();
