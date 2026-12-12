@@ -45,6 +45,37 @@ export default { async fetch(req:Request,env:Env) {
    env.DB.prepare('INSERT INTO orders(id,client_id,category,status,details) VALUES(?,?,?,?,?)').bind(orderId,clientId,String(b.category).trim(),'recebido',typeof b.details==='string'?b.details.slice(0,2000):'')
   ]);return reply({id:orderId,status:'recebido'},201)
  }
+ const mediaMatch=u.pathname.match(/^\\/media\\/(.+)$/);
+ if(mediaMatch&&req.method==='GET'){
+  let key='';try{key=decodeURIComponent(mediaMatch[1])}catch{return reply({error:'Endereço de ficheiro inválido.'},400)}
+  const photo=await env.DB.prepare('SELECT mime FROM photos WHERE r2_key=? AND approved=1').bind(key).first<{mime:string}>();
+  if(!photo)return reply({error:'Imagem não encontrada.'},404);
+  const object=await env.MEDIA.get(key);if(!object)return reply({error:'Imagem não encontrada.'},404);
+  return new Response(object.body,{headers:{'content-type':photo.mime,'cache-control':'public, max-age=3600','x-content-type-options':'nosniff','etag':object.httpEtag}})
+ }
+ const publicPhotos=u.pathname.match(/^\\/api\\/public\\/events\\/([a-z0-9-]+)\\/photos$/);
+ if(publicPhotos&&req.method==='GET'){
+  const rows=await env.DB.prepare("SELECT p.id,p.r2_key,p.mime,p.created_at FROM photos p JOIN events e ON e.id=p.event_id WHERE e.slug=? AND e.status='publicado' AND p.approved=1 ORDER BY p.created_at DESC LIMIT 100").bind(publicPhotos[1]).all<{id:string;r2_key:string;mime:string;created_at:string}>();
+  return reply(rows.results.map(p=>({id:p.id,url:'/media/'+encodeURIComponent(p.r2_key),mime:p.mime,created_at:p.created_at})))
+ }
+ const adminPhotos=u.pathname.match(/^\\/api\\/admin\\/events\\/([a-f0-9-]+)\\/photos$/);
+ if(adminPhotos&&req.method==='GET'){
+  const rows=await env.DB.prepare('SELECT id,r2_key,mime,size,approved,created_at FROM photos WHERE event_id=? ORDER BY created_at DESC LIMIT 200').bind(adminPhotos[1]).all();
+  return reply(rows.results.map((p:any)=>({...p,url:'/media/'+encodeURIComponent(p.r2_key)})))
+ }
+ if(adminPhotos&&req.method==='POST'){
+  const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(adminPhotos[1]).first();if(!event)return reply({error:'Evento não encontrado.'},404);
+  let form:FormData;try{form=await req.formData()}catch{return reply({error:'Envie uma imagem em formato multipart/form-data.'},400)}
+  const file=form.get('file');if(!(file instanceof File))return reply({error:'Selecione uma imagem.'},422);
+  const allowed=['image/jpeg','image/png','image/webp'];if(!allowed.includes(file.type))return reply({error:'Formato não permitido. Use JPG, PNG ou WebP.'},415);
+  if(file.size<1||file.size>8*1024*1024)return reply({error:'A imagem deve ter até 8 MB.'},413);
+  let gallery=await env.DB.prepare('SELECT id FROM galleries WHERE event_id=? ORDER BY rowid LIMIT 1').bind(adminPhotos[1]).first<{id:string}>();
+  if(!gallery){const gid=uid();await env.DB.prepare('INSERT INTO galleries(id,event_id,name,collaborative) VALUES(?,?,?,?)').bind(gid,adminPhotos[1],'Galeria do evento',0).run();gallery={id:gid}}
+  const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp',key='events/'+adminPhotos[1]+'/'+uid()+'.'+ext;
+  await env.MEDIA.put(key,file.stream(),{httpMetadata:{contentType:file.type,cacheControl:'public, max-age=3600'}});
+  try{const id=uid();await env.DB.prepare('INSERT INTO photos(id,event_id,gallery_id,r2_key,mime,size,approved) VALUES(?,?,?,?,?,?,?)').bind(id,adminPhotos[1],gallery.id,key,file.type,file.size,1).run();return reply({uploaded:true,id,url:'/media/'+encodeURIComponent(key),size:file.size},201)}
+  catch(e){await env.MEDIA.delete(key);return reply({error:'Não foi possível registar a imagem.'},500)}
+ }
  const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
  if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,name AS title,category AS category_slug,subtitle,description,hosts,honorees,message,starts_at,ends_at,timezone,venue_name,address,city,province,country,lat AS latitude,lng AS longitude,map_url,info_json AS settings_json FROM events WHERE slug=? AND status='publicado'").bind(publicEvent[1]).first<Record<string,unknown>>();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT kind AS section_type,content_json,position AS sort_order,enabled AS is_enabled FROM event_sections WHERE event_id=? AND enabled=1 ORDER BY position').bind(event.id).all();return reply({event,sections:sections.results})}
  const user=await currentUser(req,env);
