@@ -45,7 +45,7 @@ export default { async fetch(req:Request,env:Env) {
    env.DB.prepare('INSERT INTO orders(id,client_id,category,status,details) VALUES(?,?,?,?,?)').bind(orderId,clientId,String(b.category).trim(),'recebido',typeof b.details==='string'?b.details.slice(0,2000):'')
   ]);return reply({id:orderId,status:'recebido'},201)
  }
- const mediaMatch=u.pathname.match(/^\\/media\\/(.+)$/);
+ const mediaMatch=u.pathname.match(/^\/media\/(.+)$/);
  if(mediaMatch&&req.method==='GET'){
   let key='';try{key=decodeURIComponent(mediaMatch[1])}catch{return reply({error:'Endereço de ficheiro inválido.'},400)}
   const photo=await env.DB.prepare('SELECT mime FROM photos WHERE r2_key=? AND approved=1').bind(key).first<{mime:string}>();
@@ -53,12 +53,12 @@ export default { async fetch(req:Request,env:Env) {
   const object=await env.MEDIA.get(key);if(!object)return reply({error:'Imagem não encontrada.'},404);
   return new Response(object.body,{headers:{'content-type':photo.mime,'cache-control':'public, max-age=3600','x-content-type-options':'nosniff','etag':object.httpEtag}})
  }
- const publicPhotos=u.pathname.match(/^\\/api\\/public\\/events\\/([a-z0-9-]+)\\/photos$/);
+ const publicPhotos=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)\/photos$/);
  if(publicPhotos&&req.method==='GET'){
   const rows=await env.DB.prepare("SELECT p.id,p.r2_key,p.mime,p.created_at FROM photos p JOIN events e ON e.id=p.event_id WHERE e.slug=? AND e.status='publicado' AND p.approved=1 ORDER BY p.created_at DESC LIMIT 100").bind(publicPhotos[1]).all<{id:string;r2_key:string;mime:string;created_at:string}>();
   return reply(rows.results.map(p=>({id:p.id,url:'/media/'+encodeURIComponent(p.r2_key),mime:p.mime,created_at:p.created_at})))
  }
- const adminPhotos=u.pathname.match(/^\\/api\\/admin\\/events\\/([a-f0-9-]+)\\/photos$/);
+ const adminPhotos=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)\/photos$/);
  if(adminPhotos&&req.method==='GET'){
   if(!await currentUser(req,env))return reply({error:'Autenticação necessária.'},401);
   const rows=await env.DB.prepare('SELECT id,r2_key,mime,size,approved,created_at FROM photos WHERE event_id=? ORDER BY created_at DESC LIMIT 200').bind(adminPhotos[1]).all();
