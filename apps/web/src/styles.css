@@ -461,3 +461,26 @@
   .editor-actions button{font-size:9px}
   .theme-picker button{font-size:8px}
 }
+
+/* Escala compacta global para dispositivos móveis */
+@media screen and (max-width: 600px) {
+  html { font-size: 14px !important; }
+  body { font-size: 14px; }
+  #root { width: 100%; min-width: 0; overflow-x: hidden; }
+  #root button, #root input, #root select, #root textarea {
+    font-size: 0.92rem;
+  }
+  #root h1 { font-size: clamp(1.35rem, 5vw, 1.75rem); line-height: 1.2; }
+  #root h2 { font-size: clamp(1.15rem, 4.2vw, 1.45rem); line-height: 1.25; }
+  #root h3 { font-size: 1.05rem; line-height: 1.3; }
+  #root p, #root label, #root small { line-height: 1.4; }
+  #root button { min-height: 38px; padding: 8px 10px; }
+  #root input, #root select, #root textarea { min-height: 38px; padding: 8px 10px; }
+  #root .card, #root [class*="panel"], #root [class*="card"] {
+    max-width: 100%; min-width: 0;
+  }
+}
+@media screen and (max-width: 380px) {
+  html { font-size: 13px !important; }
+  #root button { padding: 7px 8px; }
+}
