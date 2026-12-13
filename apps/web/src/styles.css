@@ -345,3 +345,18 @@
 .invite-cover.cover-style-concert-glitch img{display:block;width:100%;height:100%;object-fit:cover;}
 .invite-cover.cover-style-party-pop img{display:block;width:100%;height:100%;object-fit:cover;}
 @media(max-width:520px){.invite-cover[class*="cover-style-birthday-"],.invite-cover[class*="cover-style-grad-"],.invite-cover[class*="cover-style-baptism-"]{width:min(86%,330px)}.invite-cover[class*="cover-style-business-"],.invite-cover[class*="cover-style-concert-"]{width:90%}}
+
+
+/* Capa cinematográfica: fotografia em sangria total com anfitrião sobre a imagem */
+.sample-cinematic{width:48px;height:38px;border:1px solid #e9d39b;border-radius:3px;background:linear-gradient(180deg,#392b20 0%,#090807 100%);box-shadow:0 2px 8px #0009}
+.sample-cinematic i{inset:15px 4px 4px;background:linear-gradient(90deg,#f3d58d,#fff0c8);opacity:.95}
+.invite-cover.cover-style-cinematic{position:relative;isolation:isolate;display:block;width:calc(100% + 16%);height:clamp(390px,68vw,650px);margin:-65px -8% 36px;padding:0;overflow:hidden;border:0;border-radius:0;background:#090807;box-shadow:0 22px 55px #0009}
+.invite-cover.cover-style-cinematic:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05040312 18%,#05040325 42%,#050403e8 100%),linear-gradient(90deg,#05040355,transparent 75%)}
+.invite-cover.cover-style-cinematic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;border:0;filter:saturate(.92) contrast(1.04)}
+.invite-cover-content{position:absolute;z-index:2;left:clamp(22px,7%,70px);right:clamp(22px,7%,70px);bottom:clamp(28px,7%,68px);text-align:left;color:#fff8e9}
+.invite-cover-content>small{display:inline-block;margin-bottom:15px;color:#f3d58d;font-size:10px;letter-spacing:3px;text-shadow:0 2px 12px #000}
+.invite-cover-content>p{margin:0 0 8px;color:#fff1d6;font:italic clamp(15px,2vw,20px) 'Playfair Display',serif;text-shadow:0 2px 14px #000}
+.invite-cover-content h1{max-width:680px;margin:0;color:#fff9ed;font:clamp(38px,7vw,76px)/.98 'Playfair Display',serif;letter-spacing:-1.5px;text-wrap:balance;text-shadow:0 4px 24px #000b}
+.invite-cover-content h2{margin:12px 0 0;color:#f4d99f;font:italic clamp(17px,2.6vw,25px) 'Cormorant Garamond',serif;text-shadow:0 2px 14px #000}
+.invite-cover-content>span{display:inline-block;margin-top:18px;padding-top:12px;border-top:1px solid #f3d58d99;color:#fff0d1;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+@media(max-width:520px){.invite-cover.cover-style-cinematic{height:clamp(390px,118vw,540px);margin:-45px -7% 28px;width:calc(100% + 14%)}.invite-cover.cover-style-cinematic img{object-position:center 35%}.invite-cover-content{left:22px;right:20px;bottom:30px}.invite-cover-content h1{font-size:clamp(35px,10vw,52px)}.invite-cover-content>small{font-size:8px;letter-spacing:2px}}
