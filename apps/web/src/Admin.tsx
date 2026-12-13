@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';import{CalendarDays,LogOut,Plus,RefreshCw,Users,ClipboardList,CheckCircle2}from'lucide-react';
-const API=import.meta.env.VITE_API_BASE_URL||'http://localhost:8787';
+const API=import.meta.env.VITE_API_BASE_URL||'https://eventos-studio-mario-api.miguelmaio132.workers.dev';
 type EventRow={id:string;title:string;category_slug:string;status:string;event_date:string|null;slug:string};
 export default function Admin(){const[user,setUser]=useState<{email:string;display_name:string;role:string}|null>(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[overview,setOverview]=useState<Record<string,number>>({}),[events,setEvents]=useState<EventRow[]>([]),[show,setShow]=useState(false),[title,setTitle]=useState(''),[category,setCategory]=useState('Casamentos'),[busy,setBusy]=useState(false);
 async function api(path:string,init:RequestInit={}){const r=await fetch(API+path,{...init,credentials:'include',headers:{'content-type':'application/json',...init.headers}});const data=await r.json();if(!r.ok)throw Error(data.error||'Ocorreu um erro.');return data}
