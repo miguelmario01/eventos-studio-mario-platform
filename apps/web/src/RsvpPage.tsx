@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';import{useParams}from'react-router-dom';import{CalendarDays,MapPin,CheckCircle2,Heart}from'lucide-react';
-const API=import.meta.env.VITE_API_BASE_URL||'http://localhost:8787';
+const API=import.meta.env.VITE_API_BASE_URL||'https://eventos-studio-mario-api.miguelmaio132.workers.dev';
 type Info={full_name:string;plus_one_limit:number;title:string;event_date:string|null;start_time:string|null;venue_name:string|null;city:string|null};
 export default function RsvpPage(){const{token}=useParams();const[info,setInfo]=useState<Info|null>(null),[answer,setAnswer]=useState('confirmed'),[plus,setPlus]=useState(0),[notes,setNotes]=useState(''),[message,setMessage]=useState(''),[error,setError]=useState(''),[done,setDone]=useState(false),[busy,setBusy]=useState(false);
 useEffect(()=>{fetch(API+'/api/public/rsvp/'+token).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||'Link inválido');setInfo(d.guest)}).catch(e=>setError(e.message))},[token]);
