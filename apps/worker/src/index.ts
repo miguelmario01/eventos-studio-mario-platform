@@ -64,6 +64,13 @@ export default { async fetch(req:Request,env:Env) {
   const rows=await env.DB.prepare('SELECT id,r2_key,mime,size,approved,created_at FROM photos WHERE event_id=? ORDER BY created_at DESC LIMIT 200').bind(adminPhotos[1]).all();
   return reply(rows.results.map((p:any)=>({...p,url:'/media/'+encodeURIComponent(p.r2_key)})))
  }
+ if(adminPhotos&&req.method==='GET'){
+  if(!await currentUser(req,env))return reply({error:'Autenticação necessária.'},401);
+  const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(adminPhotos[1]).first();
+  if(!event)return reply({error:'Evento não encontrado.'},404);
+  const rows=await env.DB.prepare('SELECT id,r2_key FROM photos WHERE event_id=? ORDER BY created_at DESC LIMIT 200').bind(adminPhotos[1]).all<{id:string;r2_key:string}>();
+  return reply(rows.results.map(p=>({id:p.id,url:'/media/'+encodeURIComponent(p.r2_key)})))
+ }
  if(adminPhotos&&req.method==='POST'){
   if(!await currentUser(req,env))return reply({error:'Autenticação necessária.'},401);
   const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(adminPhotos[1]).first();if(!event)return reply({error:'Evento não encontrado.'},404);
