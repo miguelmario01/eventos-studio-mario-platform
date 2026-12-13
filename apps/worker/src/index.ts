@@ -102,6 +102,25 @@ export default { async fetch(req:Request,env:Env) {
  const user=await currentUser(req,env);
  if(u.pathname.startsWith('/api/admin/')&&!user)return reply({error:'Autenticação necessária.'},401);
  if(u.pathname.startsWith('/api/admin/')&&user&&!['admin','staff'].includes(user.role))return reply({error:'Sem permissão para aceder à administração.'},403);
+ if(u.pathname==='/api/admin/galleries'&&req.method==='GET'){
+  const rows=await env.DB.prepare('SELECT g.id,g.event_id,g.name,g.collaborative,e.name AS event_name,COUNT(p.id) AS photos_count FROM galleries g JOIN events e ON e.id=g.event_id LEFT JOIN photos p ON p.gallery_id=g.id GROUP BY g.id ORDER BY g.rowid DESC LIMIT 300').all();
+  return reply(rows.results)
+ }
+ if(u.pathname==='/api/admin/galleries'&&req.method==='POST'){
+  const b=await body(req);if(!b||!str(b.eventId,64)||!str(b.name,100))return reply({error:'Selecione um evento e indique o nome da galeria.'},422);
+  const event=await env.DB.prepare('SELECT id FROM events WHERE id=?').bind(b.eventId).first();if(!event)return reply({error:'Evento não encontrado.'},404);
+  const id=uid();await env.DB.prepare('INSERT INTO galleries(id,event_id,name,collaborative) VALUES(?,?,?,?)').bind(id,b.eventId,String(b.name).trim(),b.collaborative?1:0).run();
+  return reply({created:true,id},201)
+ }
+ const galleryMatch=u.pathname.match(/^\\/api\\/admin\\/galleries\\/([a-f0-9-]+)$/);
+ if(galleryMatch&&req.method==='PATCH'){
+  const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
+  if(b.name!==undefined&&!str(b.name,100))return reply({error:'Nome inválido.'},422);
+  if(b.collaborative!==undefined&&typeof b.collaborative!=='boolean')return reply({error:'Estado colaborativo inválido.'},422);
+  const exists=await env.DB.prepare('SELECT id FROM galleries WHERE id=?').bind(galleryMatch[1]).first();if(!exists)return reply({error:'Galeria não encontrada.'},404);
+  await env.DB.prepare('UPDATE galleries SET name=COALESCE(?,name),collaborative=COALESCE(?,collaborative) WHERE id=?').bind(b.name===undefined?null:String(b.name).trim(),b.collaborative===undefined?null:(b.collaborative?1:0),galleryMatch[1]).run();
+  return reply({updated:true})
+ }
  if(u.pathname==='/api/admin/clients'&&req.method==='GET'){
   const rows=await env.DB.prepare("SELECT c.id,c.name,c.phone,c.email,c.notes,c.created_at,COUNT(o.id) AS orders_count,SUM(CASE WHEN o.status NOT IN('concluido','cancelado') THEN 1 ELSE 0 END) AS active_orders,MAX(o.created_at) AS last_order_at FROM clients c LEFT JOIN orders o ON o.client_id=c.id GROUP BY c.id ORDER BY COALESCE(MAX(o.created_at),c.created_at) DESC LIMIT 500").all();
   return reply(rows.results)
