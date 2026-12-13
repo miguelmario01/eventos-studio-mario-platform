@@ -134,7 +134,7 @@ export default { async fetch(req:Request,env:Env) {
   const activity=await env.DB.prepare('SELECT a.id,a.activity_type,a.from_status,a.to_status,a.note,a.created_at,u.name AS actor_name FROM order_activity a LEFT JOIN users u ON u.id=a.actor_user_id WHERE a.order_id=? ORDER BY a.created_at DESC LIMIT 100').bind(requestDetail[1]).all();
   return reply({order,activity:activity.results})
  }
- const requestNotes=u.pathname.match(/^\/api\/admin\/requests\/([a-f0-9-]+)\\/notes$/);
+ const requestNotes=u.pathname.match(/^\/api\/admin\/requests\/([a-f0-9-]+)\/notes$/);
  if(requestNotes&&req.method==='POST'){
   const b=await body(req);if(!b||!str(b.note,2000))return reply({error:'Escreva uma nota com até 2000 caracteres.'},422);
   const exists=await env.DB.prepare('SELECT id FROM orders WHERE id=?').bind(requestNotes[1]).first();if(!exists)return reply({error:'Encomenda não encontrada.'},404);
