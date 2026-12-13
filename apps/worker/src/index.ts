@@ -106,7 +106,7 @@ export default { async fetch(req:Request,env:Env) {
   const rows=await env.DB.prepare("SELECT c.id,c.name,c.phone,c.email,c.notes,c.created_at,COUNT(o.id) AS orders_count,SUM(CASE WHEN o.status NOT IN('concluido','cancelado') THEN 1 ELSE 0 END) AS active_orders,MAX(o.created_at) AS last_order_at FROM clients c LEFT JOIN orders o ON o.client_id=c.id GROUP BY c.id ORDER BY COALESCE(MAX(o.created_at),c.created_at) DESC LIMIT 500").all();
   return reply(rows.results)
  }
- const clientMatch=u.pathname.match(/^\\/api\\/admin\\/clients\\/([a-f0-9-]+)$/);
+ const clientMatch=u.pathname.match(/^\/api\/admin\/clients\/([a-f0-9-]+)$/);
  if(clientMatch&&req.method==='GET'){
   const client=await env.DB.prepare('SELECT id,name,phone,email,notes,created_at FROM clients WHERE id=?').bind(clientMatch[1]).first();
   if(!client)return reply({error:'Cliente não encontrado.'},404);
