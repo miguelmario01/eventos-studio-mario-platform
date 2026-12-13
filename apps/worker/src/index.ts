@@ -119,6 +119,7 @@ export default { async fetch(req:Request,env:Env) {
 
  const seatingMatch=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)\/tables(?:\/([a-f0-9-]+))?(?:\/assignments(?:\/([a-f0-9-]+))?)?$/);
  if(seatingMatch){
+  try {
   const eventId=seatingMatch[1],tableId=seatingMatch[2],assignmentId=seatingMatch[3];
   const event=await env.DB.prepare('SELECT id,category FROM events WHERE id=?').bind(eventId).first<{id:string;category:string}>();
   if(!event)return reply({error:'Evento não encontrado.'},404);
@@ -158,6 +159,10 @@ export default { async fetch(req:Request,env:Env) {
    const result=await env.DB.prepare('DELETE FROM table_assignments WHERE id=? AND event_id=? AND table_id=?').bind(assignmentId,eventId,tableId).run();if(!result.meta.changes)return reply({error:'Atribuição não encontrada.'},404);return reply({removed:true});
   }
   return reply({error:'Operação de mesas não permitida.'},405);
+  } catch(error) {
+   console.error('Wedding seating API error:',error);
+   return reply({error:'A API recebeu o pedido, mas ocorreu um erro ao consultar ou guardar as mesas.',detail:error instanceof Error?error.message:String(error)},500);
+  }
  }
  const eventMatch=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)$/);
  if(eventMatch&&req.method==='GET'){const row=await env.DB.prepare('SELECT * FROM events WHERE id=?').bind(eventMatch[1]).first<Record<string,unknown>>();if(!row)return reply({error:'Evento não encontrado.'},404);const sections=await env.DB.prepare('SELECT id,kind AS type,enabled,position,content_json AS content FROM event_sections WHERE event_id=? ORDER BY position').bind(eventMatch[1]).all();const starts=typeof row.starts_at==='string'?row.starts_at:'';const ends=typeof row.ends_at==='string'?row.ends_at:'';return reply({event:{...row,title:row.name,category_slug:row.category,status:eventStatusOut(String(row.status)),event_date:starts.slice(0,10),start_time:starts.includes('T')?starts.slice(11,16):'',end_time:ends.includes('T')?ends.slice(11,16):'',latitude:row.lat,longitude:row.lng,settings_json:row.info_json},sections:sections.results})}
