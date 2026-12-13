@@ -136,6 +136,7 @@ export default { async fetch(req:Request,env:Env) {
  }
  const requestNotes=u.pathname.match(/^\/api\/admin\/requests\/([a-f0-9-]+)\/notes$/);
  if(requestNotes&&req.method==='POST'){
+  if(!user)return reply({error:'Autenticação necessária.'},401);
   const b=await body(req);if(!b||!str(b.note,2000))return reply({error:'Escreva uma nota com até 2000 caracteres.'},422);
   const exists=await env.DB.prepare('SELECT id FROM orders WHERE id=?').bind(requestNotes[1]).first();if(!exists)return reply({error:'Encomenda não encontrada.'},404);
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS order_activity (id TEXT PRIMARY KEY,order_id TEXT NOT NULL,actor_user_id TEXT,activity_type TEXT NOT NULL,from_status TEXT,to_status TEXT,note TEXT,created_at TEXT NOT NULL)").run();
