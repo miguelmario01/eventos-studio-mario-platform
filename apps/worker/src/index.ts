@@ -126,7 +126,7 @@ export default { async fetch(req:Request,env:Env) {
    env.DB.prepare('SELECT COUNT(*) n FROM events').first<{n:number}>(),env.DB.prepare("SELECT COUNT(*) n FROM orders WHERE status NOT IN('concluido','cancelado')").first<{n:number}>(),env.DB.prepare('SELECT COUNT(*) n FROM guests').first<{n:number}>(),env.DB.prepare("SELECT COUNT(*) n FROM rsvps WHERE status='confirmado'").first<{n:number}>(),env.DB.prepare('SELECT COUNT(*) n FROM checkins').first<{n:number}>()]);
   return reply({events:events?.n||0,activeRequests:orders?.n||0,guests:guests?.n||0,confirmed:rsvp?.n||0,checkins:checkins?.n||0})
  }
- const requestDetail=u.pathname.match(/^\\/api\\/admin\\/requests\\/([a-f0-9-]+)$/);
+ const requestDetail=u.pathname.match(/^\/api\/admin\/requests\/([a-f0-9-]+)$/);
  if(requestDetail&&req.method==='GET'){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS order_activity (id TEXT PRIMARY KEY,order_id TEXT NOT NULL,actor_user_id TEXT,activity_type TEXT NOT NULL,from_status TEXT,to_status TEXT,note TEXT,created_at TEXT NOT NULL)").run();
   const order=await env.DB.prepare('SELECT o.id,o.client_id,o.category,o.status,o.details,o.created_at,o.updated_at,c.name AS customer_name,c.phone,c.email FROM orders o JOIN clients c ON c.id=o.client_id WHERE o.id=?').bind(requestDetail[1]).first();
@@ -134,7 +134,7 @@ export default { async fetch(req:Request,env:Env) {
   const activity=await env.DB.prepare('SELECT a.id,a.activity_type,a.from_status,a.to_status,a.note,a.created_at,u.name AS actor_name FROM order_activity a LEFT JOIN users u ON u.id=a.actor_user_id WHERE a.order_id=? ORDER BY a.created_at DESC LIMIT 100').bind(requestDetail[1]).all();
   return reply({order,activity:activity.results})
  }
- const requestNotes=u.pathname.match(/^\\/api\\/admin\\/requests\\/([a-f0-9-]+)\\/notes$/);
+ const requestNotes=u.pathname.match(/^\/api\/admin\/requests\/([a-f0-9-]+)\\/notes$/);
  if(requestNotes&&req.method==='POST'){
   const b=await body(req);if(!b||!str(b.note,2000))return reply({error:'Escreva uma nota com até 2000 caracteres.'},422);
   const exists=await env.DB.prepare('SELECT id FROM orders WHERE id=?').bind(requestNotes[1]).first();if(!exists)return reply({error:'Encomenda não encontrada.'},404);
