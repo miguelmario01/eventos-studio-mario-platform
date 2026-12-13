@@ -48,6 +48,16 @@ export default { async fetch(req:Request,env:Env) {
    env.DB.prepare('INSERT INTO orders(id,client_id,category,status,details) VALUES(?,?,?,?,?)').bind(orderId,clientId,String(b.category).trim(),'recebido',typeof b.details==='string'?b.details.slice(0,2000):'')
   ]);return reply({id:orderId,status:'recebido'},201)
  }
+ const publicMusicMatch=u.pathname.match(/^\/media\/music\/([a-f0-9-]+)\/([A-Za-z0-9._-]+)$/);
+ if(publicMusicMatch&&req.method==='GET'){
+  const event=await env.DB.prepare("SELECT info_json FROM events WHERE id=? AND status='publicado'").bind(publicMusicMatch[1]).first<{info_json:string|null}>();
+  if(!event)return reply({error:'Música não encontrada.'},404);
+  let settings:Record<string,unknown>={};try{settings=JSON.parse(event.info_json||'{}')}catch{}
+  const key='events/'+publicMusicMatch[1]+'/music/'+publicMusicMatch[2];
+  if(settings.musicKey!==key)return reply({error:'Música não encontrada.'},404);
+  const object=await env.MEDIA.get(key);if(!object)return reply({error:'Ficheiro de música não encontrado.'},404);
+  return new Response(object.body,{headers:{'content-type':object.httpMetadata?.contentType||'audio/mpeg','content-disposition':'inline','cache-control':'public, max-age=3600','x-content-type-options':'nosniff','etag':object.httpEtag}})
+ }
  const mediaMatch=u.pathname.match(/^\/media\/(.+)$/);
  if(mediaMatch&&req.method==='GET'){
   let key='';try{key=decodeURIComponent(mediaMatch[1])}catch{return reply({error:'Endereço de ficheiro inválido.'},400)}
@@ -96,6 +106,30 @@ export default { async fetch(req:Request,env:Env) {
   await env.DB.prepare('DELETE FROM photos WHERE id=? AND event_id=?').bind(photoId,adminPhotos[1]).run();
   await env.MEDIA.delete(photo.r2_key);
   return reply({deleted:true})
+ }
+ const musicAdmin=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)\/music$/);
+ if(musicAdmin&&(req.method==='POST'||req.method==='DELETE')){
+  const musicUser=await currentUser(req,env);if(!musicUser)return reply({error:'Autenticação necessária.'},401);if(!['admin','staff'].includes(musicUser.role))return reply({error:'Sem permissão para gerir música.'},403);
+  const current=await env.DB.prepare('SELECT info_json FROM events WHERE id=?').bind(musicAdmin[1]).first<{info_json:string|null}>();if(!current)return reply({error:'Evento não encontrado.'},404);
+  let settings:Record<string,unknown>={};try{settings=JSON.parse(current.info_json||'{}')}catch{}
+  if(req.method==='DELETE'){
+   if(typeof settings.musicKey==='string')await env.MEDIA.delete(settings.musicKey);
+   delete settings.musicKey;delete settings.musicUrl;delete settings.musicName;
+   await env.DB.prepare('UPDATE events SET info_json=?,updated_at=? WHERE id=?').bind(JSON.stringify(settings),iso(),musicAdmin[1]).run();
+   return reply({deleted:true})
+  }
+  let form:FormData;try{form=await req.formData()}catch{return reply({error:'Envie um ficheiro de áudio em multipart/form-data.'},400)}
+  const file=form.get('file') as unknown as File|null;if(!file)return reply({error:'Selecione um ficheiro de música.'},422);
+  const mimeMap:Record<string,string>={'audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'aac','audio/wav':'wav','audio/x-wav':'wav','audio/ogg':'ogg','audio/webm':'webm'};
+  const ext=mimeMap[file.type];if(!ext)return reply({error:'Formato não permitido. Utilize MP3, M4A, AAC, WAV, OGG ou WebM.'},415);
+  if(file.size<1||file.size>20*1024*1024)return reply({error:'A música deve ter até 20 MB.'},413);
+  const key='events/'+musicAdmin[1]+'/music/'+uid()+'.'+ext;
+  await env.MEDIA.put(key,file.stream(),{httpMetadata:{contentType:file.type,cacheControl:'public, max-age=3600'}});
+  const url='/media/music/'+musicAdmin[1]+'/'+key.split('/').pop();
+  const oldKey=typeof settings.musicKey==='string'?settings.musicKey:null;
+  settings.musicKey=key;settings.musicUrl=url;settings.musicName=file.name.slice(0,180);
+  try{await env.DB.prepare('UPDATE events SET info_json=?,updated_at=? WHERE id=?').bind(JSON.stringify(settings),iso(),musicAdmin[1]).run();if(oldKey&&oldKey!==key)await env.MEDIA.delete(oldKey);return reply({uploaded:true,musicKey:key,musicUrl:url,musicName:settings.musicName},201)}
+  catch(error){await env.MEDIA.delete(key);console.error('Music upload error:',error);return reply({error:'Não foi possível guardar a música do evento.'},500)}
  }
  const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
  if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,name AS title,category AS category_slug,subtitle,description,hosts,honorees,message,substr(starts_at,1,10) AS event_date,CASE WHEN instr(starts_at,'T')>0 THEN substr(starts_at,12,5) ELSE NULL END AS start_time,CASE WHEN instr(ends_at,'T')>0 THEN substr(ends_at,12,5) ELSE NULL END AS end_time,timezone,venue_name,address,city,province,country,lat AS latitude,lng AS longitude,map_url,info_json AS settings_json FROM events WHERE slug=? AND status='publicado'").bind(publicEvent[1]).first<Record<string,unknown>>();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT kind AS section_type,content_json,position AS sort_order,enabled AS is_enabled FROM event_sections WHERE event_id=? AND enabled=1 ORDER BY position').bind(event.id).all<{section_type:string;content_json:string;sort_order:number;is_enabled:number}>();const mapped=sections.results.map(s=>{let content:Record<string,unknown>={};try{content=JSON.parse(s.content_json||'{}')}catch{}return {...s,title:typeof content.title==='string'?content.title:'',content_json:JSON.stringify(content)}});return reply({event,sections:mapped})}
