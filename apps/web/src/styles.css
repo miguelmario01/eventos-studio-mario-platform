@@ -292,3 +292,56 @@
 .invite-cover.cover-style-film{width:min(86%,470px);height:auto;aspect-ratio:16/10;margin:28px auto 38px;padding:12px 12px 22px;border:2px solid #d8ad5d;border-radius:8px;background:repeating-linear-gradient(90deg,#17120c 0 12px,#d8ad5d 12px 15px,#17120c 15px 27px);box-shadow:0 18px 42px #0008}
 .invite-cover.cover-style-film img{width:100%;height:100%;object-fit:cover;border:1px solid #e5bd6b}
 @media(max-width:520px){.invite-cover.cover-style-editorial,.invite-cover.cover-style-polaroid{width:min(82%,330px)}.invite-cover.cover-style-glass,.invite-cover.cover-style-film{width:90%}.invite-cover.cover-style-organic{width:min(82%,310px)}}
+
+
+/* Molduras visuais específicas por categoria de evento */
+.cover-style-category-note{margin:-4px 0 12px;color:#c7b99f;font-size:11px;line-height:1.45}
+.sample-birthday-pop{border:3px solid #ffca45;border-radius:5px;background:linear-gradient(135deg,#ff5d91,#ffbf45);
+.sample-birthday-bubble{border:3px solid #ffca45;border-radius:50%;background:linear-gradient(135deg,#ff5d91,#ffbf45);
+.sample-birthday-confetti{border:3px solid #ffca45;border-radius:5px;background:linear-gradient(135deg,#ff5d91,#ffbf45);
+.sample-grad-frame{border:3px solid #c6d5e5;border-radius:5px;background:linear-gradient(135deg,#203c61,#8296ad);
+.sample-grad-modern{border:3px solid #c6d5e5;border-radius:5px;background:linear-gradient(135deg,#203c61,#8296ad);
+.sample-grad-editorial{border:3px solid #c6d5e5;border-radius:5px;background:linear-gradient(135deg,#203c61,#8296ad);
+.sample-baptism-soft{border:3px solid #eee8df;border-radius:5px;background:linear-gradient(135deg,#fff,#cbdde0);
+.sample-baptism-cloud{border:3px solid #eee8df;border-radius:5px;background:linear-gradient(135deg,#fff,#cbdde0);
+.sample-baptism-pearl{border:3px solid #eee8df;border-radius:50%;background:linear-gradient(135deg,#fff,#cbdde0);
+.sample-business-clean{border:3px solid #9eb8c7;border-radius:5px;background:linear-gradient(135deg,#142b3b,#60798a);
+.sample-business-grid{border:3px solid #9eb8c7;border-radius:5px;background:linear-gradient(135deg,#142b3b,#60798a);
+.sample-business-metal{border:3px solid #9eb8c7;border-radius:5px;background:linear-gradient(135deg,#142b3b,#60798a);
+.sample-concert-neon{border:3px solid #ff4bdb;border-radius:5px;background:linear-gradient(135deg,#17112d,#713d91);
+.sample-concert-stage{border:3px solid #ff4bdb;border-radius:5px;background:linear-gradient(135deg,#17112d,#713d91);
+.sample-concert-glitch{border:3px solid #ff4bdb;border-radius:5px;background:linear-gradient(135deg,#17112d,#713d91);
+.sample-party-pop{border:3px solid #ff4bdb;border-radius:5px;background:linear-gradient(135deg,#17112d,#713d91);
+.invite-cover.cover-style-birthday-pop{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #ffca45;border-radius:7px;background:linear-gradient(135deg,#ff5d91,#6651c8);box-shadow:0 18px 40px #0008;transform:rotate(-2deg);overflow:hidden}
+.invite-cover.cover-style-birthday-bubble{width:min(84%,450px);aspect-ratio:1;margin:28px auto 38px;padding:9px;border:4px solid #ffca45;border-radius:50%;background:linear-gradient(135deg,#ff5d91,#6651c8);box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-birthday-confetti{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px dashed #ffca45;border-radius:7px;background:linear-gradient(135deg,#ff5d91,#6651c8);box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-grad-frame{width:min(84%,450px);aspect-ratio:4/5;margin:28px auto 38px;padding:9px;border:4px solid #c6d5e5;border-radius:7px;background:#203c61;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-grad-modern{width:min(84%,450px);aspect-ratio:4/5;margin:28px auto 38px;padding:9px;border:4px solid #c6d5e5;border-radius:7px;background:#203c61;box-shadow:0 18px 40px #0008;transform:skew(-1.5deg);overflow:hidden}
+.invite-cover.cover-style-grad-editorial{width:min(84%,450px);aspect-ratio:4/5;margin:28px auto 38px;padding:9px;border:4px solid #c6d5e5;border-radius:7px;background:#203c61;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-baptism-soft{width:min(84%,450px);aspect-ratio:4/5;margin:28px auto 38px;padding:9px;border:4px solid #eee8df;border-radius:25px;background:#dce8e9;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-baptism-cloud{width:min(84%,450px);aspect-ratio:4/5;margin:28px auto 38px;padding:9px;border:4px solid #eee8df;border-radius:25px;background:#dce8e9;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-baptism-pearl{width:min(84%,450px);aspect-ratio:1;margin:28px auto 38px;padding:9px;border:4px solid #eee8df;border-radius:50%;background:#dce8e9;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-business-clean{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #aab8c7;border-radius:7px;background:#1d3044;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-business-grid{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #aab8c7;border-radius:7px;background:#1d3044;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-business-metal{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #aab8c7;border-radius:7px;background:#1d3044;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-concert-neon{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #ff4bdb;border-radius:7px;background:#17112d;box-shadow:0 18px 40px #0008;box-shadow:0 0 12px #ff4bdb,0 0 28px #5b66ff,0 18px 40px #0009;overflow:hidden}
+.invite-cover.cover-style-concert-stage{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #ff4bdb;border-radius:7px;background:#17112d;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-concert-glitch{width:min(84%,450px);aspect-ratio:16/10;margin:28px auto 38px;padding:9px;border:4px solid #ff4bdb;border-radius:7px;background:#17112d;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-party-pop{width:min(84%,450px);aspect-ratio:1;margin:28px auto 38px;padding:9px;border:4px solid #ff4bdb;border-radius:50% 10% 50% 10%;background:#17112d;box-shadow:0 18px 40px #0008;overflow:hidden}
+.invite-cover.cover-style-birthday-pop img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-birthday-bubble img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.invite-cover.cover-style-birthday-confetti img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-grad-frame img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-grad-modern img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-grad-editorial img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-baptism-soft img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-baptism-cloud img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-baptism-pearl img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.invite-cover.cover-style-business-clean img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-business-grid img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-business-metal img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-concert-neon img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-concert-stage img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-concert-glitch img{display:block;width:100%;height:100%;object-fit:cover;}
+.invite-cover.cover-style-party-pop img{display:block;width:100%;height:100%;object-fit:cover;}
+@media(max-width:520px){.invite-cover[class*="cover-style-birthday-"],.invite-cover[class*="cover-style-grad-"],.invite-cover[class*="cover-style-baptism-"]{width:min(86%,330px)}.invite-cover[class*="cover-style-business-"],.invite-cover[class*="cover-style-concert-"]{width:90%}}
