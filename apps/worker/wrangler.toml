@@ -11,5 +11,5 @@ migrations_dir = "migrations"
 binding = "MEDIA"
 bucket_name = "eventomg"
 [vars]
-APP_ENV = "development"
-PUBLIC_APP_ORIGIN = "http://localhost:5173"
+APP_ENV = "production"
+PUBLIC_APP_ORIGIN = "https://eventos-studio-mario-web.miguelmaio132.workers.dev"
