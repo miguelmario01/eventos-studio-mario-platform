@@ -114,12 +114,12 @@ export default { async fetch(req:Request,env:Env) {
   return reply({id,slug,status:'draft'},201)
  }
 
- const seatingMatch=u.pathname.match(/^\\/api\\/admin\\/events\\/([a-f0-9-]+)\\/tables(?:\\/([a-f0-9-]+))?(?:\\/assignments(?:\\/([a-f0-9-]+))?)?$/);
+ const seatingMatch=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)\/tables(?:\/([a-f0-9-]+))?(?:\/assignments(?:\/([a-f0-9-]+))?)?$/);
  if(seatingMatch){
   const eventId=seatingMatch[1],tableId=seatingMatch[2],assignmentId=seatingMatch[3];
   const event=await env.DB.prepare('SELECT id,category FROM events WHERE id=?').bind(eventId).first<{id:string;category:string}>();
   if(!event)return reply({error:'Evento não encontrado.'},404);
-  const normalized=String(event.category||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
+  const normalized=String(event.category||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   if(normalized!=='casamentos'&&normalized!=='casamento')return reply({error:'A organização de mesas está disponível apenas para eventos da categoria Casamentos.'},403);
   if(req.method==='GET'&&!tableId){
    const rows=await env.DB.prepare('SELECT t.id,t.name,t.capacity,t.created_at,COUNT(a.id) AS occupied FROM event_tables t LEFT JOIN table_assignments a ON a.table_id=t.id AND a.event_id=t.event_id WHERE t.event_id=? GROUP BY t.id ORDER BY t.created_at,t.name').bind(eventId).all();
