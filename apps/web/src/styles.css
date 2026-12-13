@@ -245,3 +245,32 @@
 .invite-page .invite-card .invite-countdown-ended{display:block!important;width:100%!important;box-sizing:border-box!important;padding:14px!important;color:var(--theme-accent,#d8ad5d)!important;font:italic 20px 'Playfair Display',serif!important;text-align:center!important;}
 .invite-page .invite-card .invite-section-countdown{text-align:center!important;overflow:hidden!important;}
 @media(max-width:520px){.invite-page .invite-card .invite-countdown{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:330px!important;gap:9px!important}.invite-page .invite-card .invite-countdown-unit{min-height:78px!important;padding:11px 5px!important}.invite-page .invite-card .invite-countdown-value{font-size:clamp(25px,8vw,34px)!important}.invite-page .invite-card .invite-countdown-label{font-size:9px!important}}
+
+
+/* Formatos decorativos para a fotografia principal do convite */
+.cover-style-picker{margin:14px 0 18px;padding:14px;border:1px solid #57452d;border-radius:11px;background:linear-gradient(145deg,#17120c,#0d0a07);color:#f4e6cc}
+.cover-style-picker>strong{display:block;margin-bottom:11px;font-size:13px}
+.cover-style-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cover-style-options button{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 4px;border:1px solid #57452d;border-radius:9px;background:#100d09;color:#e9dcc7}
+.cover-style-options button.selected{border:2px solid #e5bd6b;background:#2b2114}
+.cover-style-options button>b{position:absolute;right:4px;top:3px;color:#f2c86e;font-size:12px}
+.cover-style-options button small{font-size:10px;text-align:center;line-height:1.2}
+.cover-style-sample{position:relative;display:block;width:38px;height:38px;background:linear-gradient(135deg,#e8c77f,#8a6332);border:2px solid #e5bd6b;box-shadow:0 2px 7px #0008}
+.cover-style-sample i{position:absolute;inset:4px;background:linear-gradient(135deg,#f4dfb2,#6e4a28)}
+.sample-classic{border-radius:5px}
+.sample-heart{border:0;clip-path:polygon(50% 94%,40% 86%,22% 70%,8% 53%,3% 40%,5% 27%,14% 17%,27% 15%,38% 22%,50% 35%,62% 22%,73% 15%,86% 17%,95% 27%,97% 40%,92% 53%,78% 70%,60% 86%)}
+.sample-heart i{clip-path:inherit}
+.sample-oval{border-radius:50%}
+.sample-arch{border-radius:50% 50% 8px 8px}
+.sample-ornate{outline:1px solid #e5bd6b;outline-offset:3px;border-radius:8px}
+.cover-style-picker>p{margin:10px 0 0;color:#bcae98;font-size:11px;line-height:1.5}
+.invite-cover.cover-style-classic{width:calc(100% + 16%);height:clamp(280px,48vw,520px);margin:-65px -8% 30px;border:1px solid var(--theme-border,#9a763d);border-radius:0 0 12px 12px;box-shadow:0 12px 30px #0004}
+.invite-cover.cover-style-heart{position:relative;width:min(76%,390px);height:auto;aspect-ratio:1/1;margin:24px auto 34px;padding:9px;overflow:visible;border:0;background:linear-gradient(145deg,#f6dfa0,#9b7136 45%,#f3d58d);filter:drop-shadow(0 15px 18px #0007);clip-path:polygon(50% 94%,40% 86%,22% 70%,8% 53%,3% 40%,5% 27%,14% 17%,27% 15%,38% 22%,50% 35%,62% 22%,73% 15%,86% 17%,95% 27%,97% 40%,92% 53%,78% 70%,60% 86%)}
+.invite-cover.cover-style-heart img{width:100%;height:100%;object-fit:cover;clip-path:inherit;border:3px solid #f3d58d}
+.invite-cover.cover-style-oval{width:min(72%,380px);height:auto;aspect-ratio:4/5;margin:24px auto 34px;padding:8px;border:3px double #d8ad5d;border-radius:50%;box-shadow:0 0 0 5px #d8ad5d30,0 15px 35px #0007}
+.invite-cover.cover-style-oval img{border-radius:50%}
+.invite-cover.cover-style-arch{width:min(76%,410px);height:auto;aspect-ratio:4/5;margin:24px auto 34px;padding:8px;border:3px double #d8ad5d;border-radius:48% 48% 12px 12px;box-shadow:0 0 0 5px #d8ad5d25,0 15px 35px #0007}
+.invite-cover.cover-style-arch img{border-radius:44% 44% 7px 7px}
+.invite-cover.cover-style-ornate{width:min(86%,470px);height:auto;aspect-ratio:4/3;margin:24px auto 34px;padding:10px;border:3px double #e5bd6b;border-radius:13px;box-shadow:0 0 0 5px #d8ad5d28,0 0 0 8px #8b683b,0 16px 35px #0008;background:linear-gradient(145deg,#f3d58d,#8b683b)}
+.invite-cover.cover-style-heart img,.invite-cover.cover-style-oval img,.invite-cover.cover-style-arch img,.invite-cover.cover-style-ornate img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:520px){.cover-style-options{grid-template-columns:repeat(3,minmax(0,1fr))}.cover-style-options button{min-height:74px}.invite-cover.cover-style-heart{width:min(78%,310px)}.invite-cover.cover-style-oval,.invite-cover.cover-style-arch{width:min(76%,300px)}.invite-cover.cover-style-ornate{width:88%}}
