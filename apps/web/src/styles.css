@@ -33,3 +33,7 @@
 
 /* Event cover photo selection and public hero */
 .photo-item.is-cover{outline:2px solid #d8ad5d;outline-offset:3px;border-radius:9px}.photo-item .cover-select{background:#21180e;color:#e5c16f}.invite-cover{width:calc(100% + 16%);margin:-65px -8% 30px;max-height:390px;overflow:hidden;border-bottom:1px solid var(--theme-border,#9a763d)}.invite-cover img{display:block;width:100%;max-height:390px;object-fit:cover}@media(max-width:800px){.invite-cover{width:calc(100% + 14%);margin:-45px -7% 24px}}
+
+/* Separate cover-photo and event-gallery actions */
+.photo-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 10px}.photo-actions label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.photo-actions label:hover{border-color:#d8ad5d;color:#f1d18b}.cover-status{font-size:12px;color:#d8ad5d;margin:8px 0}
+@media(max-width:520px){.photo-actions{display:grid;grid-template-columns:1fr}.photo-actions label{justify-content:center}}
