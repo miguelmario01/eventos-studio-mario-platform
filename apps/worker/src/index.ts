@@ -85,6 +85,15 @@ export default { async fetch(req:Request,env:Env) {
   try{const id=uid();await env.DB.prepare('INSERT INTO photos(id,event_id,gallery_id,r2_key,mime,size,approved) VALUES(?,?,?,?,?,?,?)').bind(id,adminPhotos[1],gallery.id,key,file.type,file.size,1).run();return reply({uploaded:true,id,url:'/media/'+encodeURIComponent(key),size:file.size},201)}
   catch(e){await env.MEDIA.delete(key);return reply({error:'Não foi possível registar a imagem.'},500)}
  }
+ if(adminPhotos&&req.method==='DELETE'){
+  const photoUser=await currentUser(req,env);if(!photoUser)return reply({error:'Autenticação necessária.'},401);if(!['admin','staff'].includes(photoUser.role))return reply({error:'Sem permissão para gerir fotografias.'},403);
+  const photoId=u.searchParams.get('photoId');if(!str(photoId,64))return reply({error:'Fotografia inválida.'},422);
+  const photo=await env.DB.prepare('SELECT id,r2_key FROM photos WHERE id=? AND event_id=?').bind(photoId,adminPhotos[1]).first<{id:string;r2_key:string}>();
+  if(!photo)return reply({error:'Fotografia não encontrada.'},404);
+  await env.DB.prepare('DELETE FROM photos WHERE id=? AND event_id=?').bind(photoId,adminPhotos[1]).run();
+  await env.MEDIA.delete(photo.r2_key);
+  return reply({deleted:true})
+ }
  const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
  if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,name AS title,category AS category_slug,subtitle,description,hosts,honorees,message,substr(starts_at,1,10) AS event_date,CASE WHEN instr(starts_at,'T')>0 THEN substr(starts_at,12,5) ELSE NULL END AS start_time,CASE WHEN instr(ends_at,'T')>0 THEN substr(ends_at,12,5) ELSE NULL END AS end_time,timezone,venue_name,address,city,province,country,lat AS latitude,lng AS longitude,map_url,info_json AS settings_json FROM events WHERE slug=? AND status='publicado'").bind(publicEvent[1]).first<Record<string,unknown>>();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT kind AS section_type,content_json,position AS sort_order,enabled AS is_enabled FROM event_sections WHERE event_id=? AND enabled=1 ORDER BY position').bind(event.id).all<{section_type:string;content_json:string;sort_order:number;is_enabled:number}>();const mapped=sections.results.map(s=>{let content:Record<string,unknown>={};try{content=JSON.parse(s.content_json||'{}')}catch{}return {...s,title:typeof content.title==='string'?content.title:'',content_json:JSON.stringify(content)}});return reply({event,sections:mapped})}
  const user=await currentUser(req,env);
