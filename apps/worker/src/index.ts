@@ -140,6 +140,18 @@ export default { async fetch(req:Request,env:Env) {
   await env.DB.prepare('UPDATE clients SET name=?,phone=?,email=?,notes=? WHERE id=?').bind(String(b.name).trim(),String(b.phone).trim(),b.email?String(b.email).trim():null,b.notes?String(b.notes).trim():null,clientMatch[1]).run();
   return reply({updated:true})
  }
+ if(u.pathname==='/api/admin/reports'&&req.method==='GET'){
+  const rows=await env.DB.prepare(`SELECT e.id,e.name AS event_name,e.category,e.status,substr(e.starts_at,1,10) AS event_date,
+   (SELECT COUNT(*) FROM guests g WHERE g.event_id=e.id) AS invited,
+   (SELECT COUNT(*) FROM rsvps r WHERE r.event_id=e.id AND r.status='confirmado') AS confirmed,
+   (SELECT COUNT(*) FROM rsvps r WHERE r.event_id=e.id AND r.status='recusado') AS declined,
+   (SELECT COUNT(*) FROM guests g LEFT JOIN rsvps r ON r.guest_id=g.id AND r.event_id=g.event_id WHERE g.event_id=e.id AND r.id IS NULL) AS pending,
+   (SELECT COALESCE(SUM(r.companions),0) FROM rsvps r WHERE r.event_id=e.id AND r.status='confirmado') AS companions,
+   (SELECT COUNT(*) FROM checkins c WHERE c.event_id=e.id) AS checkins,
+   (SELECT COALESCE(SUM(c.people),0) FROM checkins c WHERE c.event_id=e.id) AS people_checked_in
+   FROM events e ORDER BY e.created_at DESC LIMIT 300`).all();
+  return reply(rows.results)
+ }
  if(u.pathname==='/api/admin/overview'&&req.method==='GET'){
   const [events,orders,guests,rsvp,checkins]=await Promise.all([
    env.DB.prepare('SELECT COUNT(*) n FROM events').first<{n:number}>(),env.DB.prepare("SELECT COUNT(*) n FROM orders WHERE status NOT IN('concluido','cancelado')").first<{n:number}>(),env.DB.prepare('SELECT COUNT(*) n FROM guests').first<{n:number}>(),env.DB.prepare("SELECT COUNT(*) n FROM rsvps WHERE status='confirmado'").first<{n:number}>(),env.DB.prepare('SELECT COUNT(*) n FROM checkins').first<{n:number}>()]);
