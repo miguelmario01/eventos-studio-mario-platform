@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {useNavigate,useParams} from 'react-router-dom';
 import {ArrowLeft,Eye,Save,Send,Plus,Trash2,GripVertical,Upload,Image as ImageIcon} from 'lucide-react';
-const API=import.meta.env.VITE_API_BASE_URL||'http://localhost:8787';
+const API=import.meta.env.VITE_API_BASE_URL||'https://eventos-studio-mario-api.miguelmaio132.workers.dev';
 type Section={type:string;title:string;content:Record<string,string>;enabled:boolean};
 type Photo={id:string;url:string};
 type EventData={id:string;slug:string;title:string;subtitle:string|null;description:string|null;event_date:string|null;start_time:string|null;end_time:string|null;venue_name:string|null;address:string|null;city:string|null;status:string;settings_json:string};
