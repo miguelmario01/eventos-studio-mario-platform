@@ -127,3 +127,47 @@
 .theme-picker button:hover{transform:translateY(-2px);background:#21180f}
 .editor-preview{border-radius:14px;box-shadow:0 18px 55px #0005;transition:background .35s ease,color .35s ease}
 @media(max-width:600px){.advanced-controls{grid-template-columns:1fr}}
+
+
+/* Corrige a aplicação das fontes: títulos tinham fontes fixas e sobrepunham a escolha */
+.invite-page.invite-font-classic{--chosen-invite-font:'Playfair Display',serif}
+.invite-page.invite-font-modern{--chosen-invite-font:'Montserrat',sans-serif}
+.invite-page.invite-font-romantic{--chosen-invite-font:'Cormorant Garamond',serif}
+.invite-page.invite-font-cinzel{--chosen-invite-font:'Cinzel',serif}
+.invite-page.invite-font-lora{--chosen-invite-font:'Lora',serif}
+.invite-page.invite-font-poppins{--chosen-invite-font:'Poppins',sans-serif}
+.invite-page.invite-font-great-vibes{--chosen-invite-font:'Great Vibes',cursive}
+.invite-page.invite-font-allura{--chosen-invite-font:'Allura',cursive}
+.invite-page.invite-font-parisienne{--chosen-invite-font:'Parisienne',cursive}
+.invite-page.invite-font-dancing{--chosen-invite-font:'Dancing Script',cursive}
+.invite-page.invite-font-bodoni{--chosen-invite-font:'Bodoni Moda',serif}
+.invite-page.invite-font-libre{--chosen-invite-font:'Libre Baskerville',serif}
+.invite-page.invite-font-raleway{--chosen-invite-font:'Raleway',sans-serif}
+.invite-page.invite-font-abril{--chosen-invite-font:'Abril Fatface',serif}
+.invite-page.invite-font-oswald{--chosen-invite-font:'Oswald',sans-serif}
+.invite-page[class*="invite-font-"] .invite-card,
+.invite-page[class*="invite-font-"] .invite-card h1,
+.invite-page[class*="invite-font-"] .invite-card h2,
+.invite-page[class*="invite-font-"] .invite-card h3,
+.invite-page[class*="invite-font-"] .invite-card p,
+.invite-page[class*="invite-font-"] .invite-card small,
+.invite-page[class*="invite-font-"] .invite-card span,
+.invite-page[class*="invite-font-"] .invite-card div{font-family:var(--chosen-invite-font)!important}
+.editor-preview[class*="invite-font-"],
+.editor-preview[class*="invite-font-"] b,
+.editor-preview[class*="invite-font-"] em{font-family:inherit!important}
+.editor-preview.invite-font-classic{font-family:'Playfair Display',serif}
+.editor-preview.invite-font-modern{font-family:'Montserrat',sans-serif}
+.editor-preview.invite-font-romantic{font-family:'Cormorant Garamond',serif}
+.editor-preview.invite-font-cinzel{font-family:'Cinzel',serif}
+.editor-preview.invite-font-lora{font-family:'Lora',serif}
+.editor-preview.invite-font-poppins{font-family:'Poppins',sans-serif}
+.editor-preview.invite-font-great-vibes{font-family:'Great Vibes',cursive}
+.editor-preview.invite-font-allura{font-family:'Allura',cursive}
+.editor-preview.invite-font-parisienne{font-family:'Parisienne',cursive}
+.editor-preview.invite-font-dancing{font-family:'Dancing Script',cursive}
+.editor-preview.invite-font-bodoni{font-family:'Bodoni Moda',serif}
+.editor-preview.invite-font-libre{font-family:'Libre Baskerville',serif}
+.editor-preview.invite-font-raleway{font-family:'Raleway',sans-serif}
+.editor-preview.invite-font-abril{font-family:'Abril Fatface',serif}
+.editor-preview.invite-font-oswald{font-family:'Oswald',sans-serif}
