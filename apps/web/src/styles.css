@@ -217,3 +217,22 @@
 .font-picker-panel .font-picker-list{max-height:260px}
 .editor-preview[class*="invite-font-"] *{font-family:inherit!important}
 @media(max-width:600px){.font-picker-current{align-items:flex-start}.font-picker-open{white-space:nowrap}.font-picker-panel{padding:9px}}
+
+
+/* Seletor compacto de fundos do convite */
+.background-picker{margin-top:16px;color:#f3e8d6}
+.background-picker-current{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #493b29;border-radius:10px;background:#100d09;color:#f5ead8}
+.background-picker-current>div{display:flex;flex-direction:column;gap:4px}
+.background-picker-current strong{font-size:12px}
+.background-picker-current small{font-size:12px;color:#d8b979}
+.background-picker-open{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #a9864c;border-radius:8px;background:#21190f;color:#f5ead8;font-size:12px;white-space:nowrap}
+.background-picker-open span{font-size:17px;line-height:1}
+.background-picker-panel{margin-top:9px;padding:12px;border:1px solid #493b29;border-radius:10px;background:#17120c}
+.background-picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.background-choice{position:relative;min-width:0;display:flex;flex-direction:column;gap:7px;padding:8px;border:1px solid #493b29;border-radius:9px;background:#100d09;color:#f5ead8;text-align:left}
+.background-choice:hover{border-color:#a9864c}
+.background-choice.selected{border:2px solid #e5bd6b;background:#2a2013}
+.background-choice-swatch{display:block;width:100%;height:66px;border-radius:6px;border:1px solid #ffffff22}
+.background-choice-name{font-size:11px;font-weight:600;padding:0 2px 2px}
+.background-choice-check{position:absolute;right:13px;top:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#e5bd6b;color:#17120c;font-size:13px;font-weight:800}
+@media(max-width:600px){.background-picker-current{align-items:flex-start}.background-picker-open{white-space:nowrap}.background-picker-panel{padding:9px}.background-picker-grid{gap:8px}.background-choice{padding:6px}.background-choice-swatch{height:58px}.background-choice-name{font-size:10px}}
