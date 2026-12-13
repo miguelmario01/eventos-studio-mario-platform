@@ -274,3 +274,21 @@
 .invite-cover.cover-style-ornate{width:min(86%,470px);height:auto;aspect-ratio:4/3;margin:24px auto 34px;padding:10px;border:3px double #e5bd6b;border-radius:13px;box-shadow:0 0 0 5px #d8ad5d28,0 0 0 8px #8b683b,0 16px 35px #0008;background:linear-gradient(145deg,#f3d58d,#8b683b)}
 .invite-cover.cover-style-heart img,.invite-cover.cover-style-oval img,.invite-cover.cover-style-arch img,.invite-cover.cover-style-ornate img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:520px){.cover-style-options{grid-template-columns:repeat(3,minmax(0,1fr))}.cover-style-options button{min-height:74px}.invite-cover.cover-style-heart{width:min(78%,310px)}.invite-cover.cover-style-oval,.invite-cover.cover-style-arch{width:min(76%,300px)}.invite-cover.cover-style-ornate{width:88%}}
+
+/* Acabamentos contemporâneos: editorial, polaroid, glass, orgânico e cinema */
+.sample-editorial{border:3px solid #f7f2e8;border-radius:2px;transform:rotate(-5deg);box-shadow:5px 5px 0 #c5a66c}
+.sample-polaroid{height:43px;border:3px solid #f8f4eb;border-bottom-width:9px;border-radius:2px;transform:rotate(4deg)}
+.sample-glass{border:1px solid #ffffffbb;border-radius:13px;box-shadow:inset 0 0 12px #ffffff66,0 0 12px #d8bd8066}
+.sample-organic{border:2px solid #e8d2a2;border-radius:63% 37% 58% 42% / 42% 55% 45% 58%;transform:rotate(-9deg)}
+.sample-film{border:3px dashed #e8d2a2;border-radius:4px}
+.invite-cover.cover-style-editorial{width:min(80%,440px);height:auto;aspect-ratio:4/5;margin:32px auto 42px;padding:10px;background:#f7f3e9;border:1px solid #d5c7a9;box-shadow:12px 14px 0 #b58b4d55,0 22px 45px #0008;transform:rotate(-1.5deg)}
+.invite-cover.cover-style-editorial img{width:100%;height:100%;object-fit:cover}
+.invite-cover.cover-style-polaroid{width:min(76%,400px);height:auto;aspect-ratio:4/5;margin:28px auto 42px;padding:10px 10px 34px;background:#fffdf6;border:1px solid #e8e0cf;box-shadow:0 18px 42px #0009;transform:rotate(1.3deg)}
+.invite-cover.cover-style-polaroid img{width:100%;height:100%;object-fit:cover}
+.invite-cover.cover-style-glass{width:min(84%,460px);height:auto;aspect-ratio:4/3;margin:28px auto 38px;padding:9px;border:1px solid #ffffffa8;border-radius:25px;background:linear-gradient(135deg,#ffffff55,#ffffff0a);box-shadow:inset 0 1px 1px #fff9,0 18px 45px #0008;backdrop-filter:blur(12px)}
+.invite-cover.cover-style-glass img{width:100%;height:100%;object-fit:cover;border-radius:17px}
+.invite-cover.cover-style-organic{width:min(78%,420px);height:auto;aspect-ratio:4/5;margin:28px auto 38px;padding:8px;border:2px solid #d8ad5d;border-radius:63% 37% 58% 42% / 42% 55% 45% 58%;box-shadow:0 0 0 7px #d8ad5d22,0 18px 42px #0008;overflow:hidden}
+.invite-cover.cover-style-organic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.invite-cover.cover-style-film{width:min(86%,470px);height:auto;aspect-ratio:16/10;margin:28px auto 38px;padding:12px 12px 22px;border:2px solid #d8ad5d;border-radius:8px;background:repeating-linear-gradient(90deg,#17120c 0 12px,#d8ad5d 12px 15px,#17120c 15px 27px);box-shadow:0 18px 42px #0008}
+.invite-cover.cover-style-film img{width:100%;height:100%;object-fit:cover;border:1px solid #e5bd6b}
+@media(max-width:520px){.invite-cover.cover-style-editorial,.invite-cover.cover-style-polaroid{width:min(82%,330px)}.invite-cover.cover-style-glass,.invite-cover.cover-style-film{width:90%}.invite-cover.cover-style-organic{width:min(82%,310px)}}
