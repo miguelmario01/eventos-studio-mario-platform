@@ -70,3 +70,27 @@
 .gallery-count{min-width:42px;color:#cdbfa8;font-size:11px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.gallery-stage{min-height:250px}.gallery-current{width:78%;height:230px}.gallery-side{width:58%;height:190px}.gallery-prev{transform:translateX(-48%) scale(.78) rotateY(12deg)}.gallery-next{transform:translateX(48%) scale(.78) rotateY(-12deg)}.gallery-controls{gap:10px}.gallery-controls>button{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.gallery-slide,.gallery-controls>button,.gallery-dots button{transition:none}.gallery-current{animation:none}}
+
+
+/* Personalização avançada do convite */
+.advanced-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.advanced-controls label{display:grid;gap:7px;color:#d8cbb6;font-size:12px}
+.advanced-controls select,.advanced-controls input[type=color]{width:100%;min-height:42px;padding:9px;background:#090807;border:1px solid #58472e;color:#f8edda}
+.advanced-controls input[type=color]{padding:4px;cursor:pointer}
+.invite-font-classic .invite-card,.invite-font-classic .editor-preview{font-family:'Playfair Display',serif}
+.invite-font-modern .invite-card,.invite-font-modern .editor-preview{font-family:'DM Sans',sans-serif}
+.invite-font-romantic .invite-card,.invite-font-romantic .editor-preview{font-family:'Playfair Display',serif;font-style:italic}
+.invite-bg-plain{background:var(--theme-card)!important}
+.invite-bg-light{background:radial-gradient(ellipse at top,#fff5df,#e8d9bd 75%)!important;color:#332719}
+.invite-bg-light .invite-card{background:#fffaf0!important;color:#332719;border-color:var(--theme-border)}
+.invite-bg-light .invite-welcome,.invite-bg-light .invite-description,.invite-bg-light .invite-details div,.invite-bg-light .invite-section p{color:#51432f}
+.invite-bg-light .invite-card h2{color:#51432f}
+.invite-layout-left .invite-card{text-align:left}
+.invite-layout-left .invite-rule{margin-left:0}
+.invite-layout-left .invite-description{margin-left:0}
+.invite-layout-left .invite-details{margin-left:0}
+.invite-layout-left .invite-details div{justify-content:flex-start}
+.invite-layout-left .invite-map{margin-left:0}
+.editor-preview.invite-layout-left{align-items:flex-start;text-align:left}
+.editor-preview.invite-font-modern b,.editor-preview.invite-font-modern em{font-family:'DM Sans',sans-serif}
+@media(max-width:600px){.advanced-controls{grid-template-columns:1fr}}
