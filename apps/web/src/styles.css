@@ -404,49 +404,60 @@
 @media(max-width:600px){.invite-card>.invite-details{grid-template-columns:1fr;max-width:420px;gap:10px;margin:24px auto}.invite-card>.invite-details>.invite-detail-card{min-height:unset;padding:16px 14px}.invite-card>.invite-details>.invite-location-card{grid-column:auto}.invite-card>.invite-description{padding:17px 12px;margin:22px auto 26px}}
 
 
-/* Restaurar o painel de edição em cartões organizados no telemóvel */
+/* Editor compacto: evitar ampliação excessiva e preservar painéis lado a lado em ecrãs pequenos. */
 @media(max-width:800px){
-  .editor-shell{padding:18px 14px 54px}
-  .editor-head{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:20px;margin-bottom:20px}
-  .editor-head>div:nth-child(2){order:0;width:auto}
-  .editor-head h1{font-size:clamp(27px,7vw,34px)}
-  .editor-back{width:max-content}
-  .editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:9px}
-  .editor-actions button{min-width:0;width:100%;min-height:44px;justify-content:center;padding:10px 8px;font-size:12px}
-  .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
-  .editor-panel{width:100%;min-width:0;padding:19px 15px;border-radius:13px;box-shadow:0 10px 28px #0004}
-  .editor-panel h2{font-size:22px;margin:10px 0 17px}
-  .theme-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .theme-picker button{min-width:0;padding:9px;font-size:11px}
-  .theme-swatch{width:29px;height:29px;flex:0 0 29px}
-  .editor-preview{min-height:190px;padding:25px 15px}
-  .editor-preview b{font-size:clamp(23px,6vw,30px)}
-  .advanced-controls{grid-template-columns:minmax(0,1fr);gap:11px}
-  .font-picker-current,.background-picker-current{gap:10px;align-items:center}
-  .font-picker-open,.background-picker-open{white-space:nowrap;font-size:11px}
+  .editor-shell{padding:14px 10px 42px}
+  .editor-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding-bottom:14px;margin-bottom:14px}
+  .editor-head>div:nth-child(2){width:auto;min-width:0}
+  .editor-head h1{font-size:clamp(19px,5vw,25px);margin:4px 0}
+  .editor-head small{font-size:9px;letter-spacing:1px}
+  .editor-back{padding:8px 9px;font-size:11px;white-space:nowrap}
+  .editor-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
+  .editor-actions button{min-width:0;width:100%;min-height:36px;justify-content:center;gap:4px;padding:7px 4px;font-size:10px;white-space:normal}
+  .editor-actions button svg{width:13px;height:13px}
+  .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+  .editor-panel{width:100%;min-width:0;padding:12px 9px;border-radius:9px}
+  .editor-panel>small{font-size:9px;letter-spacing:.5px}
+  .editor-panel h2{font-size:17px;line-height:1.25;margin:8px 0 12px}
+  .editor-panel>label{gap:5px;margin:9px 0;font-size:10px}
+  .editor-panel input,.editor-panel textarea,.add-section select{padding:8px;font-size:11px;min-width:0}
+  .editor-panel textarea{min-height:75px}
+  .theme-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .theme-picker button{min-width:0;gap:5px;padding:6px;font-size:9px}
+  .theme-swatch{width:20px;height:20px;flex:0 0 20px}
+  .editor-preview{min-height:135px;margin-top:12px;padding:14px 8px;gap:7px}
+  .editor-preview b{font-size:clamp(16px,4vw,21px)}
+  .editor-preview em{font-size:12px}
+  .editor-preview span,.editor-preview small{font-size:7px;letter-spacing:1px}
+  .advanced-controls{grid-template-columns:minmax(0,1fr);gap:8px}
+  .font-picker-current,.background-picker-current{gap:6px;align-items:flex-start;flex-direction:column}
+  .font-picker-current strong,.background-picker-current strong{font-size:11px}
+  .font-picker-current small,.background-picker-current small{font-size:10px}
+  .font-picker-open,.background-picker-open{white-space:normal;font-size:10px;padding:6px}
   .font-picker-panel,.background-picker-panel{width:100%;max-width:100%;min-width:0}
-  .font-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  .font-row-sample{grid-column:1/-1;text-align:left}
+  .font-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:7px}
+  .font-row-sample{grid-column:auto;text-align:left;font-size:12px}
   .background-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .editor-sections{grid-column:auto}
-  .section-config{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:13px 0}
+  .editor-sections{grid-column:1/-1}
+  .section-config{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;padding:8px 0}
   .section-fields{grid-column:2/-1;width:100%;min-width:0}
-  .section-config>button{min-width:30px;min-height:34px}
-  .section-config .toggle{grid-column:2;justify-self:start}
-  .section-config>button:last-child{grid-column:4;grid-row:2}
+  .section-config>button{min-width:26px;min-height:28px;padding:4px}
+  .section-config .toggle{grid-column:2;justify-self:start;font-size:10px}
+  .section-config>button:last-child{grid-column:3;grid-row:2}
   .section-config>svg{grid-column:1;grid-row:1}
-  .add-section{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .add-section{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
   .add-section select{max-width:none}
-  .photo-actions{grid-template-columns:minmax(0,1fr)}
-  .photo-manager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .photo-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .photo-manager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .photo-item{width:100%;min-width:0}
-  .photo-item img{width:100%;height:125px}
+  .photo-item img{width:100%;height:88px}
+  .wedding-seating{grid-column:1/-1}
 }
-@media(max-width:420px){
-  .editor-shell{padding-left:11px;padding-right:11px}
-  .editor-panel{padding:16px 12px}
-  .theme-picker{grid-template-columns:1fr 1fr}
-  .theme-picker button{gap:7px;font-size:10px}
-  .editor-actions{grid-template-columns:1fr 1fr}
-  .photo-manager{grid-template-columns:1fr 1fr}
+@media(max-width:380px){
+  .editor-shell{padding-left:7px;padding-right:7px}
+  .editor-grid{gap:6px}
+  .editor-panel{padding:10px 7px}
+  .editor-panel h2{font-size:15px}
+  .editor-actions button{font-size:9px}
+  .theme-picker button{font-size:8px}
 }
