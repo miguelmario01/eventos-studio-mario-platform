@@ -376,3 +376,8 @@
 .invite-card-cinematic>:not(.invite-cover){margin-left:8%;margin-right:8%}
 @media(max-width:800px){.invite-card-cinematic{padding-bottom:48px!important}.invite-card-cinematic>.invite-cover.cover-style-cinematic{height:clamp(410px,125vw,570px);margin-bottom:30px}.invite-card-cinematic>.invite-cover.cover-style-cinematic:before{inset:10px}.invite-card-cinematic>.invite-cover.cover-style-cinematic img{object-position:center 38%}.invite-card-cinematic>:not(.invite-cover){margin-left:7%;margin-right:7%}}
 @media(max-width:520px){.invite-card-cinematic>.invite-cover.cover-style-cinematic{height:clamp(390px,132vw,540px)}.invite-card-cinematic>.invite-cover.cover-style-cinematic .invite-cover-content{left:24px;right:24px;bottom:34px}}
+
+
+/* Data da capa cinematográfica: maior e centrada */
+.invite-card-cinematic>.invite-cover.cover-style-cinematic .invite-cover-content>.invite-cover-date{display:block;width:max-content;max-width:100%;margin:22px auto 0;padding:12px 24px;border-top:1px solid #f3d58dcc;border-bottom:1px solid #f3d58dcc;color:#fff2d4;font-family:'Cormorant Garamond','Playfair Display',serif;font-size:clamp(17px,2.4vw,23px);font-weight:500;line-height:1.25;letter-spacing:2px;text-align:center;text-transform:capitalize;text-shadow:0 2px 16px #000,0 0 20px #000;white-space:normal}
+@media(max-width:520px){.invite-card-cinematic>.invite-cover.cover-style-cinematic .invite-cover-content>.invite-cover-date{margin-top:16px;padding:10px 18px;font-size:clamp(16px,4.4vw,20px);letter-spacing:1.5px}}
