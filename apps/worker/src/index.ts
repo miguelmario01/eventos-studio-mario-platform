@@ -113,6 +113,49 @@ export default { async fetch(req:Request,env:Env) {
   await env.DB.prepare('INSERT INTO events(id,slug,name,category,subtitle,description,starts_at,ends_at,timezone,venue_name,address,city,province,country,status,info_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(id,slug,String(b.title),String(b.category),typeof b.subtitle==='string'?b.subtitle:null,typeof b.description==='string'?b.description:null,typeof b.date==='string'?b.date:null,typeof b.endTime==='string'?b.endTime:null,typeof b.timezone==='string'?b.timezone:'Africa/Luanda',typeof b.venue==='string'?b.venue:null,typeof b.address==='string'?b.address:null,typeof b.city==='string'?b.city:null,typeof b.province==='string'?b.province:null,'Angola','rascunho','{}').run();
   return reply({id,slug,status:'draft'},201)
  }
+
+ const seatingMatch=u.pathname.match(/^\\/api\\/admin\\/events\\/([a-f0-9-]+)\\/tables(?:\\/([a-f0-9-]+))?(?:\\/assignments(?:\\/([a-f0-9-]+))?)?$/);
+ if(seatingMatch){
+  const eventId=seatingMatch[1],tableId=seatingMatch[2],assignmentId=seatingMatch[3];
+  const event=await env.DB.prepare('SELECT id,category FROM events WHERE id=?').bind(eventId).first<{id:string;category:string}>();
+  if(!event)return reply({error:'Evento não encontrado.'},404);
+  const normalized=String(event.category||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
+  if(normalized!=='casamentos'&&normalized!=='casamento')return reply({error:'A organização de mesas está disponível apenas para eventos da categoria Casamentos.'},403);
+  if(req.method==='GET'&&!tableId){
+   const rows=await env.DB.prepare('SELECT t.id,t.name,t.capacity,t.created_at,COUNT(a.id) AS occupied FROM event_tables t LEFT JOIN table_assignments a ON a.table_id=t.id AND a.event_id=t.event_id WHERE t.event_id=? GROUP BY t.id ORDER BY t.created_at,t.name').bind(eventId).all();
+   const assignments=await env.DB.prepare('SELECT a.id,a.table_id,a.guest_id,a.seat_label,g.name AS guest_name FROM table_assignments a JOIN guests g ON g.id=a.guest_id WHERE a.event_id=? ORDER BY a.table_id,a.seat_label,g.name').bind(eventId).all();
+   const guests=await env.DB.prepare("SELECT g.id,g.name,r.status AS response FROM guests g LEFT JOIN rsvps r ON r.guest_id=g.id WHERE g.event_id=? ORDER BY g.name").bind(eventId).all();
+   return reply({tables:rows.results,assignments:assignments.results,guests:guests.results});
+  }
+  if(req.method==='POST'&&!tableId){
+   const b=await body(req);if(!b||!str(b.name,80)||!Number.isInteger(Number(b.capacity))||Number(b.capacity)<1||Number(b.capacity)>30)return reply({error:'Indique o nome da mesa e uma capacidade entre 1 e 30 lugares.'},422);
+   const id=uid();await env.DB.prepare('INSERT INTO event_tables(id,event_id,name,capacity,created_at) VALUES(?,?,?,?,?)').bind(id,eventId,String(b.name).trim(),Number(b.capacity),iso()).run();return reply({created:true,id},201);
+  }
+  if(tableId&&req.method==='PATCH'&&!assignmentId){
+   const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
+   const current=await env.DB.prepare('SELECT id FROM event_tables WHERE id=? AND event_id=?').bind(tableId,eventId).first();if(!current)return reply({error:'Mesa não encontrada.'},404);
+   const count=await env.DB.prepare('SELECT COUNT(*) AS n FROM table_assignments WHERE table_id=? AND event_id=?').bind(tableId,eventId).first<{n:number}>();
+   const capacity=b.capacity===undefined?null:Number(b.capacity);
+   if(capacity!==null&&(!Number.isInteger(capacity)||capacity<1||capacity>30||capacity<(count?.n||0)))return reply({error:'A capacidade não pode ser inferior aos lugares já ocupados (máximo 30).'},409);
+   if(b.name!==undefined&&!str(b.name,80))return reply({error:'Nome da mesa inválido.'},422);
+   if(b.name===undefined&&capacity===null)return reply({error:'Nenhuma alteração indicada.'},422);
+   await env.DB.prepare('UPDATE event_tables SET name=COALESCE(?,name),capacity=COALESCE(?,capacity) WHERE id=? AND event_id=?').bind(b.name===undefined?null:String(b.name).trim(),capacity,tableId,eventId).run();return reply({updated:true});
+  }
+  if(tableId&&req.method==='DELETE'&&!assignmentId){
+   const result=await env.DB.prepare('DELETE FROM event_tables WHERE id=? AND event_id=?').bind(tableId,eventId).run();if(!result.meta.changes)return reply({error:'Mesa não encontrada.'},404);return reply({deleted:true});
+  }
+  if(tableId&&req.method==='POST'&&!assignmentId){
+   const b=await body(req);if(!b||!str(b.guestId,64))return reply({error:'Selecione um convidado.'},422);
+   const seat=typeof b.seatLabel==='string'&&b.seatLabel.trim()?b.seatLabel.trim().slice(0,30):null;
+   const result=await env.DB.prepare("INSERT INTO table_assignments(id,event_id,table_id,guest_id,seat_label) SELECT ?,?,?,g.id,? FROM guests g JOIN event_tables t ON t.id=? AND t.event_id=? WHERE g.id=? AND g.event_id=? AND (SELECT COUNT(*) FROM table_assignments a WHERE a.table_id=t.id AND a.event_id=t.event_id)<t.capacity AND NOT EXISTS(SELECT 1 FROM table_assignments a WHERE a.event_id=? AND a.guest_id=g.id)").bind(uid(),eventId,tableId,seat,tableId,eventId,b.guestId,eventId,eventId).run();
+   if(!result.meta.changes)return reply({error:'Não foi possível atribuir: confirme se o convidado pertence ao evento, se ainda não tem mesa e se há lugares disponíveis.'},409);
+   return reply({assigned:true},201);
+  }
+  if(tableId&&assignmentId&&req.method==='DELETE'){
+   const result=await env.DB.prepare('DELETE FROM table_assignments WHERE id=? AND event_id=? AND table_id=?').bind(assignmentId,eventId,tableId).run();if(!result.meta.changes)return reply({error:'Atribuição não encontrada.'},404);return reply({removed:true});
+  }
+  return reply({error:'Operação de mesas não permitida.'},405);
+ }
  const eventMatch=u.pathname.match(/^\/api\/admin\/events\/([a-f0-9-]+)$/);
  if(eventMatch&&req.method==='GET'){const row=await env.DB.prepare('SELECT * FROM events WHERE id=?').bind(eventMatch[1]).first<Record<string,unknown>>();if(!row)return reply({error:'Evento não encontrado.'},404);const sections=await env.DB.prepare('SELECT id,kind AS type,enabled,position,content_json AS content FROM event_sections WHERE event_id=? ORDER BY position').bind(eventMatch[1]).all();const starts=typeof row.starts_at==='string'?row.starts_at:'';const ends=typeof row.ends_at==='string'?row.ends_at:'';return reply({event:{...row,title:row.name,category_slug:row.category,status:eventStatusOut(String(row.status)),event_date:starts.slice(0,10),start_time:starts.includes('T')?starts.slice(11,16):'',end_time:ends.includes('T')?ends.slice(11,16):'',latitude:row.lat,longitude:row.lng,settings_json:row.info_json},sections:sections.results})}
  if(eventMatch&&req.method==='PATCH'){const b=await body(req);if(!b)return reply({error:'JSON inválido.'},400);const current=await env.DB.prepare('SELECT starts_at,ends_at FROM events WHERE id=?').bind(eventMatch[1]).first<{starts_at:string|null;ends_at:string|null}>();if(!current)return reply({error:'Evento não encontrado.'},404);const combine=(dateValue:unknown,timeValue:unknown,fallback:string|null)=>{const date=typeof dateValue==='string'&&dateValue?dateValue.slice(0,10):(fallback?fallback.slice(0,10):'');const time=typeof timeValue==='string'&&timeValue?timeValue.slice(0,5):(fallback&&fallback.includes('T')?fallback.slice(11,16):'00:00');return date?date+'T'+time:null};const values:Record<string,unknown>={};const map:Record<string,string>={title:'name',category:'category',subtitle:'subtitle',description:'description',venue_name:'venue_name',address:'address',city:'city',province:'province',country:'country',map_url:'map_url',status:'status',settings_json:'info_json'};for(const [key,column] of Object.entries(map))if(b[key]!==undefined)values[column]=key==='status'?eventStatus(b[key]):key==='settings_json'?String(b[key]):b[key];if(b.event_date!==undefined||b.start_time!==undefined)values.starts_at=combine(b.event_date,b.start_time,current.starts_at);if(b.end_time!==undefined)values.ends_at=combine(b.event_date,b.end_time,current.ends_at||current.starts_at);const keys=Object.keys(values);if(!keys.length)return reply({error:'Nenhum campo editável enviado.'},422);await env.DB.prepare('UPDATE events SET '+keys.map(k=>k+'=?').join(',')+',updated_at=? WHERE id=?').bind(...keys.map(k=>values[k]),iso(),eventMatch[1]).run();return reply({updated:true})}
