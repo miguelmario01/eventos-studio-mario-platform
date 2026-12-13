@@ -112,13 +112,13 @@ export default { async fetch(req:Request,env:Env) {
   const id=uid();await env.DB.prepare('INSERT INTO galleries(id,event_id,name,collaborative) VALUES(?,?,?,?)').bind(id,b.eventId,String(b.name).trim(),b.collaborative?1:0).run();
   return reply({created:true,id},201)
  }
- const galleryMatch=u.pathname.match(/^\\/api\\/admin\\/galleries\\/([a-f0-9-]+)$/);
+ const galleryId=u.pathname.startsWith('/api/admin/galleries/')?u.pathname.slice('/api/admin/galleries/'.length):'';
  if(galleryMatch&&req.method==='PATCH'){
   const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
   if(b.name!==undefined&&!str(b.name,100))return reply({error:'Nome inválido.'},422);
   if(b.collaborative!==undefined&&typeof b.collaborative!=='boolean')return reply({error:'Estado colaborativo inválido.'},422);
-  const exists=await env.DB.prepare('SELECT id FROM galleries WHERE id=?').bind(galleryMatch[1]).first();if(!exists)return reply({error:'Galeria não encontrada.'},404);
-  await env.DB.prepare('UPDATE galleries SET name=COALESCE(?,name),collaborative=COALESCE(?,collaborative) WHERE id=?').bind(b.name===undefined?null:String(b.name).trim(),b.collaborative===undefined?null:(b.collaborative?1:0),galleryMatch[1]).run();
+  const exists=await env.DB.prepare('SELECT id FROM galleries WHERE id=?').bind(galleryId).first();if(!exists)return reply({error:'Galeria não encontrada.'},404);
+  await env.DB.prepare('UPDATE galleries SET name=COALESCE(?,name),collaborative=COALESCE(?,collaborative) WHERE id=?').bind(b.name===undefined?null:String(b.name).trim(),b.collaborative===undefined?null:(b.collaborative?1:0),galleryId).run();
   return reply({updated:true})
  }
  if(u.pathname==='/api/admin/clients'&&req.method==='GET'){
