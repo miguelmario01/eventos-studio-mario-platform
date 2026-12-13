@@ -9,7 +9,7 @@ async function digest(s:string){return b64(new Uint8Array(await crypto.subtle.di
 async function passwordHash(password:string){const salt=randomToken(16);const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},key,256);return 'pbkdf2$100000$'+salt+'$'+b64(new Uint8Array(bits))}
 async function verifyPassword(password:string,stored:string){const [alg,it,salt,hash]=stored.split('$');if(alg!=='pbkdf2'||!salt||!hash)return false;const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:Number(it),hash:'SHA-256'},key,256);return b64(new Uint8Array(bits))===hash}
 function cookie(req:Request,name:string){return (req.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)}
-function cookieHeader(value:string,maxAge:number,secure:boolean){return 'esm_session='+value+'; HttpOnly; SameSite=Lax; Path=/; Max-Age='+maxAge+(secure?'; Secure':'')}
+function cookieHeader(value:string,maxAge:number,secure:boolean){return 'esm_session='+value+'; HttpOnly; SameSite='+(secure?'None':'Lax')+'; Path=/; Max-Age='+maxAge+(secure?'; Secure':'')}
 async function body(req:Request){try{return await req.json() as Record<string,unknown>}catch{return null}}
 const str=(v:unknown,n:number)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=n;
 const iso=()=>new Date().toISOString();
