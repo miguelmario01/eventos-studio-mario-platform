@@ -102,6 +102,25 @@ export default { async fetch(req:Request,env:Env) {
  const user=await currentUser(req,env);
  if(u.pathname.startsWith('/api/admin/')&&!user)return reply({error:'Autenticação necessária.'},401);
  if(u.pathname.startsWith('/api/admin/')&&user&&!['admin','staff'].includes(user.role))return reply({error:'Sem permissão para aceder à administração.'},403);
+ if(u.pathname==='/api/admin/clients'&&req.method==='GET'){
+  const rows=await env.DB.prepare("SELECT c.id,c.name,c.phone,c.email,c.notes,c.created_at,COUNT(o.id) AS orders_count,SUM(CASE WHEN o.status NOT IN('concluido','cancelado') THEN 1 ELSE 0 END) AS active_orders,MAX(o.created_at) AS last_order_at FROM clients c LEFT JOIN orders o ON o.client_id=c.id GROUP BY c.id ORDER BY COALESCE(MAX(o.created_at),c.created_at) DESC LIMIT 500").all();
+  return reply(rows.results)
+ }
+ const clientMatch=u.pathname.match(/^\\/api\\/admin\\/clients\\/([a-f0-9-]+)$/);
+ if(clientMatch&&req.method==='GET'){
+  const client=await env.DB.prepare('SELECT id,name,phone,email,notes,created_at FROM clients WHERE id=?').bind(clientMatch[1]).first();
+  if(!client)return reply({error:'Cliente não encontrado.'},404);
+  const orders=await env.DB.prepare('SELECT id,category,status,details,created_at,updated_at FROM orders WHERE client_id=? ORDER BY created_at DESC LIMIT 100').bind(clientMatch[1]).all();
+  return reply({client,orders:orders.results})
+ }
+ if(clientMatch&&req.method==='PATCH'){
+  const b=await body(req);
+  if(!b||!str(b.name,120)||!str(b.phone,30)||!(b.email===null||b.email===''||str(b.email,254))||!(b.notes===null||b.notes===''||str(b.notes,2000)))return reply({error:'Nome, telefone, email ou notas inválidos.'},422);
+  const exists=await env.DB.prepare('SELECT id FROM clients WHERE id=?').bind(clientMatch[1]).first();
+  if(!exists)return reply({error:'Cliente não encontrado.'},404);
+  await env.DB.prepare('UPDATE clients SET name=?,phone=?,email=?,notes=? WHERE id=?').bind(String(b.name).trim(),String(b.phone).trim(),b.email?String(b.email).trim():null,b.notes?String(b.notes).trim():null,clientMatch[1]).run();
+  return reply({updated:true})
+ }
  if(u.pathname==='/api/admin/overview'&&req.method==='GET'){
   const [events,orders,guests,rsvp,checkins]=await Promise.all([
    env.DB.prepare('SELECT COUNT(*) n FROM events').first<{n:number}>(),env.DB.prepare("SELECT COUNT(*) n FROM orders WHERE status NOT IN('concluido','cancelado')").first<{n:number}>(),env.DB.prepare('SELECT COUNT(*) n FROM guests').first<{n:number}>(),env.DB.prepare("SELECT COUNT(*) n FROM rsvps WHERE status='confirmado'").first<{n:number}>(),env.DB.prepare('SELECT COUNT(*) n FROM checkins').first<{n:number}>()]);
