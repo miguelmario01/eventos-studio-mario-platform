@@ -484,3 +484,47 @@
   html { font-size: 13px !important; }
   #root button { padding: 7px 8px; }
 }
+
+
+/* Densidade responsiva global: aproveitar a largura do telemóvel sem reduzir a leitura. */
+@media screen and (max-width:600px){
+  .section{padding:42px 5%}
+  .section h2{font-size:clamp(25px,6vw,34px);margin:12px 0}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px}
+  .cards article{min-width:0;min-height:0;padding:14px 11px}
+  .cards h3{font-size:17px;margin:9px 0}
+  .cards p{font-size:11px;line-height:1.5}
+  .hero{padding:58px 5% 30px;min-height:0}
+  .hero h1{font-size:clamp(34px,8vw,46px);margin:17px 0}
+  .hero p{font-size:13px;line-height:1.6}
+  .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px;font-size:10px}
+  .proof span{min-width:0}
+  .envelope{width:68%;height:135px;margin:24px auto 0}
+  .envelope>svg{width:28px;height:28px;margin-bottom:8px}
+  .envelope>b{font-size:10px}
+  .envelope p{font-size:13px;margin:6px}
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .contact>.gold{padding:9px 11px;font-size:10px}
+  footer{padding:22px 5%;gap:12px;font-size:10px}
+  .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .guest-stats{gap:8px}
+  .guest-stats article{padding:10px;gap:5px 7px}
+  .guest-stats b{font-size:21px}
+  .guest-tools{display:grid;grid-template-columns:minmax(0,1fr) 115px;gap:7px}
+  .guest-tools select{width:100%;max-width:none}
+  .guest-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 0}
+  .guest-row>div{grid-column:auto;min-width:0}
+  .guest-row>div>b{overflow-wrap:anywhere}
+  .guest-row .editor-outline{padding:7px;font-size:10px}
+  .editor-shell{padding:12px 8px 35px}
+  .editor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .editor-panel{padding:10px 8px}
+  .editor-panel h2{font-size:16px}
+}
+@media screen and (max-width:380px){
+  .cards article{padding:11px 8px}
+  .cards h3{font-size:15px}
+  .guest-grid{gap:6px}
+  .guest-tools{grid-template-columns:minmax(0,1fr) 100px}
+  .editor-grid{gap:5px}
+}
