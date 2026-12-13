@@ -125,6 +125,12 @@ export default { async fetch(req:Request,env:Env) {
   if(!event)return reply({error:'Evento não encontrado.'},404);
   const normalized=String(event.category||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   if(normalized!=='casamentos'&&normalized!=='casamento')return reply({error:'A organização de mesas está disponível apenas para eventos da categoria Casamentos.'},403);
+  // Cria apenas as duas tabelas desta funcionalidade caso ainda não existam.
+  // Operação idempotente: não altera nem apaga dados das restantes tabelas.
+  await env.DB.batch([
+   env.DB.prepare('CREATE TABLE IF NOT EXISTS event_tables (id TEXT PRIMARY KEY,event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,name TEXT NOT NULL,capacity INTEGER NOT NULL CHECK(capacity>0),created_at TEXT NOT NULL)'),
+   env.DB.prepare('CREATE TABLE IF NOT EXISTS table_assignments (id TEXT PRIMARY KEY,event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,table_id TEXT NOT NULL REFERENCES event_tables(id) ON DELETE CASCADE,guest_id TEXT NOT NULL REFERENCES guests(id) ON DELETE CASCADE,seat_label TEXT,UNIQUE(event_id,guest_id))')
+  ]);
   if(req.method==='GET'&&!tableId){
    const rows=await env.DB.prepare('SELECT t.id,t.name,t.capacity,t.created_at,COUNT(a.id) AS occupied FROM event_tables t LEFT JOIN table_assignments a ON a.table_id=t.id AND a.event_id=t.event_id WHERE t.event_id=? GROUP BY t.id ORDER BY t.created_at,t.name').bind(eventId).all();
    const assignments=await env.DB.prepare('SELECT a.id,a.table_id,a.guest_id,a.seat_label,g.name AS guest_name FROM table_assignments a JOIN guests g ON g.id=a.guest_id WHERE a.event_id=? ORDER BY a.table_id,a.seat_label,g.name').bind(eventId).all();
