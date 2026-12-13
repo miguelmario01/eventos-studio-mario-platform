@@ -567,3 +567,5 @@
   .editor-actions button{font-size:12px}
   .photo-manager{grid-template-columns:minmax(0,1fr)}
 }
+
+.invite-music-toggle{position:absolute;top:16px;right:16px;z-index:5;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--theme-accent,#d9ad58);border-radius:50%;background:#17100beF;color:var(--theme-accent,#e5bd6b);cursor:pointer;box-shadow:0 4px 16px #0005;transition:background .2s,transform .2s}.invite-music-toggle:hover{background:#3a2818;transform:scale(1.05)}.invite-music-toggle:focus-visible{outline:2px solid var(--theme-accent,#e5bd6b);outline-offset:3px}
