@@ -8,7 +8,7 @@ export default function WeddingSeating({eventId}:{eventId:string}){
  const [tables,setTables]=useState<Table[]>([]),[guests,setGuests]=useState<Guest[]>([]),[assignments,setAssignments]=useState<Assignment[]>([]);
  const [name,setName]=useState(''),[capacity,setCapacity]=useState('8'),[guestByTable,setGuestByTable]=useState<Record<string,string>>({}),[seatByTable,setSeatByTable]=useState<Record<string,string>>({});
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
- const api=useCallback(async(path:string,init:RequestInit={})=>{const r=await fetch(API+path,{...init,credentials:'include',headers:{'content-type':'application/json',...init.headers}});const d=await r.json();if(!r.ok)throw Error(d.error||'Não foi possível concluir.');return d},[]);
+ const api=useCallback(async(path:string,init:RequestInit={})=>{const r=await fetch(API+path,{...init,credentials:'include',headers:{'content-type':'application/json',...init.headers}});const d=await r.json();if(!r.ok)throw Error([d.error||'Não foi possível concluir.',d.detail?('Detalhe técnico: '+d.detail):''].filter(Boolean).join(' '));return d},[]);
  const refresh=useCallback(async()=>{const d=await api('/api/admin/events/'+eventId+'/tables');setTables(d.tables||[]);setGuests(d.guests||[]);setAssignments(d.assignments||[])},[api,eventId]);
  useEffect(()=>{void refresh().catch(e=>setError(e instanceof Error?e.message:'Erro ao carregar mesas.'))},[refresh]);
  const assigned=useMemo(()=>new Set(assignments.map(a=>a.guest_id)),[assignments]);
