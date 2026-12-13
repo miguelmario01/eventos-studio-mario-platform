@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {useNavigate,useParams} from 'react-router-dom';
 import {QRCodeSVG} from 'qrcode.react';
 import {ArrowLeft,Download,Plus,Search,Upload,Users,CheckCircle2,Clock,UserCheck,Copy,ExternalLink} from 'lucide-react';
-const API=import.meta.env.VITE_API_BASE_URL||'http://localhost:8787';
+const API=import.meta.env.VITE_API_BASE_URL||'https://eventos-studio-mario-api.miguelmaio132.workers.dev';
 type Guest={id:string;full_name:string;phone:string|null;email:string|null;plus_one_limit:number;is_vip:number;response:string|null;plus_ones:number|null;responded_at:string|null;checked_in_at:string|null};
 type NewLink={id:string;name:string;token:string};
 async function request(path:string,init:RequestInit={}){const r=await fetch(API+path,{...init,credentials:'include',headers:{'content-type':'application/json',...init.headers}});const d=await r.json();if(!r.ok)throw Error(d.error||'Não foi possível concluir.');return d}
