@@ -1,12 +1,12 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowLeft,CalendarDays,MessageCircle,RefreshCw,Search,Send,Users,Copy,Check} from 'lucide-react';
+import {ArrowLeft,MessageCircle,RefreshCw,Search,Users,Copy} from 'lucide-react';
 import {useNavigate} from 'react-router-dom';
 const API=import.meta.env.VITE_API_BASE_URL||'https://eventos-studio-mario-api.miguelmaio132.workers.dev';
 type EventRow={id:string;title:string;slug:string;category_slug:string;status:string;event_date?:string|null};
 type Guest={id:string;full_name:string;phone:string|null;email:string|null;response:string|null;plus_ones:number|null;checked_in_at:string|null};
 const templates=[{id:'reminder',name:'Lembrete de confirmação',text:'Olá, {{nome}}! Estamos a preparar o evento {{evento}}. Gostaríamos de saber se poderemos contar com a sua presença. Consulte o convite e confirme a sua participação: {{link}}\n\nObrigado!'},{id:'event',name:'Informações do evento',text:'Olá, {{nome}}! Partilhamos consigo o convite de {{evento}}. Consulte todos os detalhes e informações neste link: {{link}}\n\nSerá um prazer contar consigo!'},{id:'thanks',name:'Agradecimento pós-evento',text:'Olá, {{nome}}! Muito obrigado por ter feito parte de {{evento}}. A sua presença tornou este momento ainda mais especial. Esperamos voltar a celebrar consigo!'},{id:'custom',name:'Mensagem personalizada',text:'Olá, {{nome}}!'}];
 async function api(path:string){const r=await fetch(API+path,{credentials:'include'});const d=await r.json();if(!r.ok)throw Error(d.error||'Não foi possível carregar os dados.');return d}
-function phoneDigits(value:string){let n=value.replace(/\\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n=n.slice(1);if(n.length===9)n='244'+n;return n}
+function phoneDigits(value:string){let n=value.replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n=n.slice(1);if(n.length===9)n='244'+n;return n}
 export default function AdminCommunications(){const nav=useNavigate();const[events,setEvents]=useState<EventRow[]>([]),[eventId,setEventId]=useState(''),[guests,setGuests]=useState<Guest[]>([]),[template,setTemplate]=useState('reminder'),[message,setMessage]=useState(templates[0].text),[filter,setFilter]=useState('all'),[search,setSearch]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[prepared,setPrepared]=useState(0);
 const event=events.find(x=>x.id===eventId);const current=templates.find(x=>x.id===template)||templates[0];
 useEffect(()=>{void api('/api/admin/events').then((rows:EventRow[])=>{setEvents(rows);if(rows.length)setEventId(rows[0].id)}).catch(e=>setError(e.message))},[]);
