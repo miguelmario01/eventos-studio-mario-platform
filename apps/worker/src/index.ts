@@ -21,9 +21,12 @@ const eventStatusOut=(s:string)=>s==='publicado'?'published':s==='arquivado'?'ar
 const rsvpStatus=(s:unknown)=>s==='confirmed'?'confirmado':s==='declined'?'recusado':s;
 export default { async fetch(req:Request,env:Env) {
  const u=new URL(req.url),secure=u.protocol==='https:';
- if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'access-control-allow-origin':env.PUBLIC_APP_ORIGIN,'access-control-allow-methods':'GET,POST,PUT,PATCH,DELETE,OPTIONS','access-control-allow-headers':'content-type','access-control-allow-credentials':'true','vary':'Origin'}});
- const origin=req.headers.get('origin');if(origin&&origin!==env.PUBLIC_APP_ORIGIN)return json({error:'Origem não autorizada.'},403);
- const reply=(data:unknown,status=200)=>json(data,status,env.PUBLIC_APP_ORIGIN);
+ const origin=req.headers.get('origin');
+ const allowedOrigins=new Set([env.PUBLIC_APP_ORIGIN,'https://eventos-studio-mario-web.miguelmaio132.workers.dev'].filter(Boolean));
+ const corsOrigin=origin&&allowedOrigins.has(origin)?origin:env.PUBLIC_APP_ORIGIN;
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'access-control-allow-origin':corsOrigin,'access-control-allow-methods':'GET,POST,PUT,PATCH,DELETE,OPTIONS','access-control-allow-headers':'content-type, authorization','access-control-allow-credentials':'true','vary':'Origin'}});
+ if(origin&&!allowedOrigins.has(origin))return json({error:'Origem não autorizada.'},403);
+ const reply=(data:unknown,status=200)=>json(data,status,corsOrigin);
  if(u.pathname==='/api/health'&&req.method==='GET'){try{await env.DB.prepare('SELECT 1').first();return reply({status:'ok',database:'connected',environment:env.APP_ENV})}catch{return reply({status:'degraded',database:'unavailable'},503)}}
  if(u.pathname==='/api/setup'&&req.method==='POST'){
   if(!env.ADMIN_SETUP_KEY)return reply({error:'Configuração inicial desativada: falta ADMIN_SETUP_KEY.'},503);
