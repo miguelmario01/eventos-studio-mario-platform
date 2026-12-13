@@ -113,7 +113,7 @@ export default { async fetch(req:Request,env:Env) {
   return reply({created:true,id},201)
  }
  const galleryId=u.pathname.startsWith('/api/admin/galleries/')?u.pathname.slice('/api/admin/galleries/'.length):'';
- if(galleryMatch&&req.method==='PATCH'){
+ if(galleryId&&req.method==='PATCH'){
   const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
   if(b.name!==undefined&&!str(b.name,100))return reply({error:'Nome inválido.'},422);
   if(b.collaborative!==undefined&&typeof b.collaborative!=='boolean')return reply({error:'Estado colaborativo inválido.'},422);
