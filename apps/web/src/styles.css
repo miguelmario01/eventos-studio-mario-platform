@@ -402,3 +402,51 @@
 .invite-card>.invite-map{display:table;margin:0 auto 28px}
 .invite-card>.invite-section,.invite-card>.invite-section h3,.invite-card>.invite-section p,.invite-card>.invite-gallery h3{text-align:center}
 @media(max-width:600px){.invite-card>.invite-details{grid-template-columns:1fr;max-width:420px;gap:10px;margin:24px auto}.invite-card>.invite-details>.invite-detail-card{min-height:unset;padding:16px 14px}.invite-card>.invite-details>.invite-location-card{grid-column:auto}.invite-card>.invite-description{padding:17px 12px;margin:22px auto 26px}}
+
+
+/* Restaurar o painel de edição em cartões organizados no telemóvel */
+@media(max-width:800px){
+  .editor-shell{padding:18px 14px 54px}
+  .editor-head{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:20px;margin-bottom:20px}
+  .editor-head>div:nth-child(2){order:0;width:auto}
+  .editor-head h1{font-size:clamp(27px,7vw,34px)}
+  .editor-back{width:max-content}
+  .editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:9px}
+  .editor-actions button{min-width:0;width:100%;min-height:44px;justify-content:center;padding:10px 8px;font-size:12px}
+  .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+  .editor-panel{width:100%;min-width:0;padding:19px 15px;border-radius:13px;box-shadow:0 10px 28px #0004}
+  .editor-panel h2{font-size:22px;margin:10px 0 17px}
+  .theme-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .theme-picker button{min-width:0;padding:9px;font-size:11px}
+  .theme-swatch{width:29px;height:29px;flex:0 0 29px}
+  .editor-preview{min-height:190px;padding:25px 15px}
+  .editor-preview b{font-size:clamp(23px,6vw,30px)}
+  .advanced-controls{grid-template-columns:minmax(0,1fr);gap:11px}
+  .font-picker-current,.background-picker-current{gap:10px;align-items:center}
+  .font-picker-open,.background-picker-open{white-space:nowrap;font-size:11px}
+  .font-picker-panel,.background-picker-panel{width:100%;max-width:100%;min-width:0}
+  .font-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .font-row-sample{grid-column:1/-1;text-align:left}
+  .background-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editor-sections{grid-column:auto}
+  .section-config{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:13px 0}
+  .section-fields{grid-column:2/-1;width:100%;min-width:0}
+  .section-config>button{min-width:30px;min-height:34px}
+  .section-config .toggle{grid-column:2;justify-self:start}
+  .section-config>button:last-child{grid-column:4;grid-row:2}
+  .section-config>svg{grid-column:1;grid-row:1}
+  .add-section{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .add-section select{max-width:none}
+  .photo-actions{grid-template-columns:minmax(0,1fr)}
+  .photo-manager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .photo-item{width:100%;min-width:0}
+  .photo-item img{width:100%;height:125px}
+}
+@media(max-width:420px){
+  .editor-shell{padding-left:11px;padding-right:11px}
+  .editor-panel{padding:16px 12px}
+  .theme-picker{grid-template-columns:1fr 1fr}
+  .theme-picker button{gap:7px;font-size:10px}
+  .editor-actions{grid-template-columns:1fr 1fr}
+  .photo-manager{grid-template-columns:1fr 1fr}
+}
