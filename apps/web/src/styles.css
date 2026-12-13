@@ -203,3 +203,17 @@
 .font-row-check{color:#f1c66f;font-weight:800;text-align:center}
 .editor-preview{transition:font-family .2s ease,background .35s ease,color .35s ease}
 @media(max-width:600px){.font-picker-heading{align-items:flex-start;flex-direction:column}.font-picker-heading input{width:100%}.font-row{grid-template-columns:100px minmax(0,1fr) 16px;gap:7px;padding:9px 7px}.font-row-sample{font-size:18px}}
+
+/* Seletor de fontes compacto e pré-visualização tipográfica */
+.font-picker{margin-top:14px}
+.font-picker-current{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #493b29;border-radius:10px;background:#100d09;color:#f5ead8}
+.font-picker-current>div{display:flex;flex-direction:column;gap:4px}
+.font-picker-current strong{font-size:12px}
+.font-picker-current small{font-size:12px;color:#d8b979}
+.font-picker-open{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #a9864c;border-radius:8px;background:#21190f;color:#f5ead8;font-size:12px}
+.font-picker-open span{font-size:17px;line-height:1}
+.font-picker-panel{margin-top:9px;padding:12px;border:1px solid #493b29;border-radius:10px;background:#17120c}
+.font-picker-panel .font-picker-heading{align-items:center}
+.font-picker-panel .font-picker-list{max-height:260px}
+.editor-preview[class*="invite-font-"] *{font-family:inherit!important}
+@media(max-width:600px){.font-picker-current{align-items:flex-start}.font-picker-open{white-space:nowrap}.font-picker-panel{padding:9px}}
