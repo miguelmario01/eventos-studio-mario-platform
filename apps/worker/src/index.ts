@@ -201,7 +201,7 @@ export default { async fetch(req:Request,env:Env) {
    for(let i=0;i<input.length;i++){const t=input[i] as Record<string,unknown>;if(!t||!str(t.id,80)||!str(t.name,120)||!str(t.category,60)||!str(t.description,500))return reply({error:'Cada modelo precisa de identificador, nome, categoria e descrição.'},422);const design={paper:typeof t.paper==='string'?t.paper:'#eee4d4',dark:typeof t.dark==='string'?t.dark:'#6c5845',accent:typeof t.accent==='string'?t.accent:'#f7e9ce',wax:typeof t.wax==='string'?t.wax:'#9b4b43',ornament:typeof t.ornament==='string'?t.ornament:'minimal',shape:typeof t.shape==='string'?t.shape:'classic'};statements.push(env.DB.prepare('INSERT INTO envelope_themes(id,name,category,description,design_json,active,position,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(String(t.id),String(t.name).trim(),String(t.category),String(t.description).trim(),JSON.stringify(design),t.active===false?0:1,Number.isInteger(t.position)?Number(t.position):i,iso(),iso()))}
    await env.DB.batch(statements);return reply({created:statements.length},201);
   }
-  const themeMatch=u.pathname.match(/^\\/api\\/admin\\/envelope-themes\\/([a-zA-Z0-9_-]+)$/);
+  const themeMatch=u.pathname.match(/^\/api\/admin\/envelope-themes\/([a-zA-Z0-9_-]+)$/);
   if(themeMatch&&req.method==='PATCH'){
    const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
    const current=await env.DB.prepare('SELECT * FROM envelope_themes WHERE id=?').bind(themeMatch[1]).first<any>();if(!current)return reply({error:'Modelo não encontrado.'},404);
