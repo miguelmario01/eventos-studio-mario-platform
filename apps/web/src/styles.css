@@ -1269,3 +1269,25 @@
   .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{transform:rotateX(180deg)!important}
   .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-48%)!important}
 }
+
+/* Novas coleções de envelopes por categoria */
+.invite-envelope-gate.envelope-style-african .envelope-atmosphere{background:radial-gradient(ellipse at 50% 45%,#c47a4e,#59301f 58%,#1b100c)}
+.invite-envelope-gate.envelope-style-african .envelope-fullscreen-paper{background:repeating-linear-gradient(45deg,#0000 0 13px,#7b3f2a22 14px 17px),linear-gradient(145deg,#e7b987,#a85f3e 55%,#693622);border:5px double #e9c58c}
+.invite-envelope-gate.envelope-style-emerald .envelope-atmosphere,.invite-envelope-gate.envelope-style-party-tropical .envelope-atmosphere{background:radial-gradient(ellipse at center,#4f986d,#143e32 68%,#091a16)}
+.invite-envelope-gate.envelope-style-emerald .envelope-fullscreen-paper{background:linear-gradient(145deg,#4e8b70,#17483e 55%,#0c2924);border-color:#d5b36d}
+.invite-envelope-gate[class*="envelope-style-birthday-"] .envelope-atmosphere,.invite-envelope-gate.envelope-style-party-pop .envelope-atmosphere{background:radial-gradient(circle at 25% 20%,#ffd77c,#ed8c9f 45%,#6a4da2 100%)}
+.invite-envelope-gate.envelope-style-birthday-rose .envelope-fullscreen-paper{background:linear-gradient(145deg,#ffe8ed,#f0b9c8 52%,#b44d79);border-color:#fff0f3}
+.invite-envelope-gate.envelope-style-birthday-neon .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-concert-neon .envelope-fullscreen-paper{background:linear-gradient(145deg,#39245d,#17233e 55%,#0a1028);border:2px solid #73e5f2;box-shadow:0 0 30px #73e5f288,0 25px 90px #0009}
+.invite-envelope-gate.envelope-style-birthday-gold .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-grad-gold .envelope-fullscreen-paper{background:linear-gradient(145deg,#59401f,#bd8b36 48%,#392714);border-color:#f8d67a}
+.invite-envelope-gate[class*="envelope-style-grad-"] .envelope-atmosphere{background:radial-gradient(ellipse at center,#52677f,#17283b 65%,#090e18)}
+.invite-envelope-gate.envelope-style-grad-classic .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-grad-academic .envelope-fullscreen-paper{background:linear-gradient(145deg,#fff8e8,#e9dfcc 55%,#bba47e);border:5px double #8a6a3d}
+.invite-envelope-gate[class*="envelope-style-baptism-"] .envelope-atmosphere{background:radial-gradient(ellipse at center,#e7f3fb,#9bbbd4 62%,#516d89)}
+.invite-envelope-gate.envelope-style-baptism-pearl .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-baptism-angel .envelope-fullscreen-paper{background:linear-gradient(145deg,#fffdf7,#f2eadb 55%,#d4c4a5);border-color:#c5b28e}
+.invite-envelope-gate[class*="envelope-style-business-"] .envelope-atmosphere{background:radial-gradient(ellipse at center,#667581,#1e2b35 65%,#0a1015)}
+.invite-envelope-gate.envelope-style-business-clean .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-business-metal .envelope-fullscreen-paper{background:linear-gradient(145deg,#aab1b5,#59616a 55%,#252d34);border-color:#d3bd91}
+.invite-envelope-gate.envelope-style-business-black .envelope-fullscreen-paper{background:linear-gradient(145deg,#333,#111 55%,#050505);border-color:#d3b36e}
+.invite-envelope-gate[class*="envelope-style-concert-"] .envelope-atmosphere{background:radial-gradient(ellipse at 50% 30%,#49376b,#171326 65%,#070711)}
+.invite-envelope-gate.envelope-style-concert-velvet .envelope-fullscreen-paper{background:linear-gradient(145deg,#51435e,#18151d 55%,#09080d);border-color:#d7b56d}
+.invite-envelope-gate.envelope-style-concert-glitch .envelope-fullscreen-paper{background:repeating-linear-gradient(0deg,#0000 0 8px,#57d4e822 9px 10px),linear-gradient(145deg,#17233e,#241746 60%,#0a1028);border-color:#57d4e8}
+.invite-envelope-gate.envelope-style-party-midnight .envelope-atmosphere{background:radial-gradient(ellipse at center,#343d73,#151b36 65%,#070a18)}
+.invite-envelope-gate.envelope-style-party-elegant .envelope-fullscreen-paper{background:linear-gradient(145deg,#fff2df,#e9d9c2 55%,#98734a);border-color:#d7b66f}
