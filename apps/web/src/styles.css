@@ -966,3 +966,18 @@
 @media(prefers-reduced-motion:reduce){
   .invite-envelope-gate .envelope-seal-trigger{animation:none !important}
 }
+
+
+/* Abertura controlada: o selo M fica preso e imóvel; só a aba roda no vinco. */
+.invite-envelope-gate .envelope-atmosphere:before,
+.invite-envelope-gate .envelope-atmosphere:after,
+.invite-envelope-gate .envelope-illustration{animation:none!important}
+.invite-envelope-gate .envelope-fullscreen-paper{transform:none!important;opacity:1!important}
+.invite-envelope-gate .envelope-side-left,
+.invite-envelope-gate .envelope-side-right,
+.invite-envelope-gate .envelope-bottom-fold{transform:none!important;transition:none!important}
+.invite-envelope-gate .envelope-seal-trigger,
+.invite-envelope-gate .envelope-seal-ring{animation:none!important;transition:none!important}
+.invite-envelope-gate.is-opening .envelope-seal-trigger{transform:translate(-50%,-50%)!important;opacity:1!important}
+.invite-envelope-gate .envelope-flap{transform-origin:50% 0;transform-style:preserve-3d;backface-visibility:hidden}
+.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg)!important;transition:transform 1.25s cubic-bezier(.2,.7,.15,1)!important}
