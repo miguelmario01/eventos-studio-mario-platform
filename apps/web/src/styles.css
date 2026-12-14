@@ -786,3 +786,78 @@
 .invite-envelope-gate.envelope-style-kids-jungle .envelope-atmosphere{background:linear-gradient(135deg,#8dcf83,#d7e878 48%,#459b6e)}
 .invite-envelope-gate.envelope-style-corporate-slate .envelope-atmosphere{background:radial-gradient(ellipse at center,#697782,#171d23 75%)}
 .invite-envelope-gate.envelope-style-modern-white .envelope-atmosphere{background:radial-gradient(ellipse at center,#b9b1a4,#37332d 75%)}
+
+
+/* Construção individual: cada tema tem proporções, aba e fecho próprios */
+.theme-envelope-art[class*="shape-"] .theme-envelope-paper{transition:all .7s ease}
+.theme-envelope-art.shape-square .theme-envelope-paper{width:67%;height:82%;aspect-ratio:1;border-radius:2px;transform:rotate(0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.theme-envelope-art.shape-square .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 48%);height:52%}
+.theme-envelope-art.shape-pocket .theme-envelope-paper{width:79%;height:68%;border-radius:12px 12px 3px 3px;transform:rotate(1deg)}
+.theme-envelope-art.shape-pocket .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);height:58%;border-radius:12px 12px 0 0}
+.theme-envelope-art.shape-euro .theme-envelope-paper{width:82%;height:62%;transform:rotate(-1deg);border-radius:2px}
+.theme-envelope-art.shape-euro .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 78%);height:66%}
+.theme-envelope-art.shape-shield .theme-envelope-paper{width:73%;height:79%;border:5px double var(--ink);border-radius:3px;transform:rotate(0)}
+.theme-envelope-art.shape-shield .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 82%);height:68%}
+.theme-envelope-art.shape-slim .theme-envelope-paper{width:88%;height:53%;border-radius:2px;transform:rotate(-3deg)}
+.theme-envelope-art.shape-slim .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 65%);height:58%}
+.theme-envelope-art.shape-booklet .theme-envelope-paper{width:68%;height:83%;border-radius:5px;transform:rotate(0);box-shadow:12px 12px 0 -5px color-mix(in srgb,var(--paper),var(--ink) 28%),0 20px 30px #0008}
+.theme-envelope-art.shape-booklet .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 100%,0 78%);height:100%;width:45%;border-right:2px solid #fff5}
+.theme-envelope-art.shape-side-open .theme-envelope-paper{width:78%;height:65%;transform:rotate(0)}
+.theme-envelope-art.shape-side-open .theme-paper-flap{clip-path:polygon(0 0,100% 0,70% 100%,0 75%);height:100%;width:55%;border-right:2px solid #fff5}
+.theme-envelope-art.shape-scallop .theme-envelope-paper{width:75%;height:75%;border-radius:20px 20px 5px 5px;transform:rotate(0)}
+.theme-envelope-art.shape-scallop .theme-paper-flap{clip-path:polygon(0 0,100% 0,94% 58%,80% 68%,65% 58%,50% 72%,35% 58%,20% 68%,6% 58%);height:65%}
+.theme-envelope-art.shape-square-pocket .theme-envelope-paper{width:68%;height:78%;border-radius:8px;transform:rotate(0)}
+.theme-envelope-art.shape-square-pocket .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);height:64%}
+.theme-envelope-art.shape-arched .theme-envelope-paper{width:74%;height:75%;border-radius:42% 42% 3px 3px / 18% 18% 3px 3px;transform:rotate(0)}
+.theme-envelope-art.shape-arched .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);height:62%;border-radius:45% 45% 0 0}
+.theme-envelope-art.shape-folder .theme-envelope-paper{width:79%;height:67%;border-radius:10px;transform:rotate(0)}
+.theme-envelope-art.shape-folder .theme-paper-flap{clip-path:polygon(0 0,72% 0,100% 25%,100% 100%,0 100%);height:100%;width:100%;border-radius:10px}
+.theme-envelope-art.shape-leaf .theme-envelope-paper{width:76%;height:73%;border-radius:4px;transform:rotate(0)}
+.theme-envelope-art.shape-leaf .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 100%);height:76%;background:radial-gradient(ellipse at 50% 15%,var(--shine),var(--paper) 70%)}
+.theme-envelope-art.shape-dl .theme-envelope-paper{width:91%;height:49%;border-radius:1px;transform:rotate(-2deg)}
+.theme-envelope-art.shape-dl .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 78%);height:75%}
+.theme-envelope-art.shape-belly-band .theme-envelope-paper{width:75%;height:75%;border-radius:3px;transform:rotate(0)}
+.theme-envelope-art.shape-belly-band:after{content:"";position:absolute;z-index:6;width:75%;height:25%;top:47%;background:linear-gradient(90deg,var(--ink),var(--shine),var(--ink));border-top:1px solid #fff9;border-bottom:1px solid #0003;box-shadow:0 4px 8px #0003}
+.theme-envelope-art.shape-belly-band .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 60%);height:55%}
+.theme-envelope-art .theme-wax-seal{z-index:9}
+.theme-envelope-art .theme-wax-seal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0008)}
+.theme-envelope-art.is-open.shape-booklet .theme-paper-flap,.theme-envelope-art.is-open.shape-side-open .theme-paper-flap{transform:translateX(115%) rotateY(65deg)}
+.theme-envelope-art.is-open.shape-folder .theme-paper-flap{transform:translateY(-110%) rotateX(80deg)}
+.theme-envelope-art.is-open.shape-belly-band:after{transform:translateX(120%);transition:transform .8s}
+.theme-envelope-art.is-open.shape-slim .theme-paper-flap{transform:rotateX(180deg)}
+.invite-envelope-gate[class*="envelope-shape-"] .envelope-fullscreen-paper{border-radius:4px}
+.invite-envelope-gate.envelope-shape-square .envelope-fullscreen-paper{inset:7% 6%;border-radius:3px}
+.invite-envelope-gate.envelope-shape-square .envelope-flap{height:49%;clip-path:polygon(0 0,100% 0,50% 48%)}
+.invite-envelope-gate.envelope-shape-pocket .envelope-fullscreen-paper{inset:16% 4%;border-radius:24px 24px 5px 5px}
+.invite-envelope-gate.envelope-shape-pocket .envelope-flap{height:59%;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);border-radius:24px 24px 0 0}
+.invite-envelope-gate.envelope-shape-euro .envelope-fullscreen-paper{inset:21% 2%;border-radius:2px}
+.invite-envelope-gate.envelope-shape-euro .envelope-flap{height:67%;clip-path:polygon(0 0,100% 0,50% 78%)}
+.invite-envelope-gate.envelope-shape-shield .envelope-fullscreen-paper{inset:8% 9%;border:7px double var(--theme-ink);border-radius:4px}
+.invite-envelope-gate.envelope-shape-shield .envelope-flap{height:70%;clip-path:polygon(0 0,100% 0,50% 82%)}
+.invite-envelope-gate.envelope-shape-slim .envelope-fullscreen-paper{inset:27% 1%;border-radius:2px}
+.invite-envelope-gate.envelope-shape-slim .envelope-flap{height:60%;clip-path:polygon(0 0,100% 0,50% 65%)}
+.invite-envelope-gate.envelope-shape-booklet .envelope-fullscreen-paper{inset:7% 14%;border-radius:8px;box-shadow:inset 0 0 0 5px #fff4,15px 16px 0 -6px var(--theme-shadow),0 28px 90px #0009}
+.invite-envelope-gate.envelope-shape-booklet .envelope-flap{left:0;right:auto;width:48%;height:100%;clip-path:polygon(0 0,100% 0,100% 100%,0 78%);transform-origin:left}
+.invite-envelope-gate.envelope-shape-side-open .envelope-fullscreen-paper{inset:17% 5%;border-radius:5px}
+.invite-envelope-gate.envelope-shape-side-open .envelope-flap{left:0;right:auto;width:58%;height:100%;clip-path:polygon(0 0,100% 0,70% 100%,0 75%);transform-origin:left}
+.invite-envelope-gate.envelope-shape-scallop .envelope-fullscreen-paper{inset:11% 8%;border-radius:28px 28px 4px 4px}
+.invite-envelope-gate.envelope-shape-scallop .envelope-flap{height:66%;clip-path:polygon(0 0,100% 0,94% 58%,80% 68%,65% 58%,50% 72%,35% 58%,20% 68%,6% 58%)}
+.invite-envelope-gate.envelope-shape-square-pocket .envelope-fullscreen-paper{inset:9% 12%;border-radius:10px}
+.invite-envelope-gate.envelope-shape-square-pocket .envelope-flap{height:66%;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)}
+.invite-envelope-gate.envelope-shape-arched .envelope-fullscreen-paper{inset:10% 8%;border-radius:42% 42% 3px 3px / 18% 18% 3px 3px}
+.invite-envelope-gate.envelope-shape-arched .envelope-flap{height:64%;border-radius:45% 45% 0 0;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.invite-envelope-gate.envelope-shape-folder .envelope-fullscreen-paper{inset:18% 3%;border-radius:10px}
+.invite-envelope-gate.envelope-shape-folder .envelope-flap{height:100%;clip-path:polygon(0 0,72% 0,100% 25%,100% 100%,0 100%)}
+.invite-envelope-gate.envelope-shape-leaf .envelope-fullscreen-paper{inset:12% 8%;border-radius:5px}
+.invite-envelope-gate.envelope-shape-leaf .envelope-flap{height:76%;clip-path:polygon(0 0,100% 0,50% 100%)}
+.invite-envelope-gate.envelope-shape-dl .envelope-fullscreen-paper{inset:28% 1%;border-radius:1px}
+.invite-envelope-gate.envelope-shape-dl .envelope-flap{height:76%;clip-path:polygon(0 0,100% 0,50% 78%)}
+.invite-envelope-gate.envelope-shape-belly-band .envelope-fullscreen-paper{inset:11% 8%;border-radius:4px}
+.invite-envelope-gate.envelope-shape-belly-band:after{content:"";position:absolute;z-index:6;left:8%;right:8%;top:48%;height:13%;background:linear-gradient(90deg,var(--theme-ink),var(--theme-shine),var(--theme-ink));box-shadow:0 5px 15px #0005;border-top:2px solid #fff8;border-bottom:2px solid #0004}
+.invite-envelope-gate.envelope-shape-belly-band .envelope-flap{height:57%;clip-path:polygon(0 0,100% 0,50% 60%)}
+.invite-envelope-gate .envelope-seal-ring{background:none!important;border:0!important;box-shadow:none!important;width:clamp(105px,25vw,170px);height:clamp(105px,25vw,170px);padding:0;filter:drop-shadow(0 12px 14px #0008)}
+.invite-envelope-gate .envelope-seal-ring svg{width:100%;height:100%;overflow:visible}
+.invite-envelope-gate .envelope-seal-trigger{z-index:12}
+.invite-envelope-gate.is-opening.envelope-shape-booklet .envelope-flap,.invite-envelope-gate.is-opening.envelope-shape-side-open .envelope-flap{transform:rotateY(-115deg)}
+.invite-envelope-gate.is-opening.envelope-shape-folder .envelope-flap{transform:translateY(-105%) rotateX(80deg)}
+.invite-envelope-gate.is-opening.envelope-shape-belly-band:after{transform:translateX(120%);transition:transform .8s}
