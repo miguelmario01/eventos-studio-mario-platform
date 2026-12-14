@@ -132,7 +132,7 @@ export default { async fetch(req:Request,env:Env) {
   catch(error){await env.MEDIA.delete(key);console.error('Music upload error:',error);return reply({error:'Não foi possível guardar a música do evento.'},500)}
  }
  const publicEvent=u.pathname.match(/^\/api\/public\/events\/([a-z0-9-]+)$/);
- if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,name AS title,category AS category_slug,subtitle,description,hosts,honorees,message,substr(starts_at,1,10) AS event_date,CASE WHEN instr(starts_at,'T')>0 THEN substr(starts_at,12,5) ELSE NULL END AS start_time,CASE WHEN instr(ends_at,'T')>0 THEN substr(ends_at,12,5) ELSE NULL END AS end_time,timezone,venue_name,address,city,province,country,lat AS latitude,lng AS longitude,map_url,info_json AS settings_json FROM events WHERE slug=? AND status='publicado'").bind(publicEvent[1]).first<Record<string,unknown>>();if(!event)return reply({error:'Convite não encontrado.'},404);const sections=await env.DB.prepare('SELECT kind AS section_type,content_json,position AS sort_order,enabled AS is_enabled FROM event_sections WHERE event_id=? AND enabled=1 ORDER BY position').bind(event.id).all<{section_type:string;content_json:string;sort_order:number;is_enabled:number}>();const mapped=sections.results.map(s=>{let content:Record<string,unknown>={};try{content=JSON.parse(s.content_json||'{}')}catch{}return {...s,title:typeof content.title==='string'?content.title:'',content_json:JSON.stringify(content)}});return reply({event,sections:mapped})}
+ if(publicEvent&&req.method==='GET'){const event=await env.DB.prepare("SELECT id,slug,name AS title,category AS category_slug,subtitle,description,hosts,honorees,message,substr(starts_at,1,10) AS event_date,CASE WHEN instr(starts_at,'T')>0 THEN substr(starts_at,12,5) ELSE NULL END AS start_time,CASE WHEN instr(ends_at,'T')>0 THEN substr(ends_at,12,5) ELSE NULL END AS end_time,timezone,venue_name,address,city,province,country,lat AS latitude,lng AS longitude,map_url,info_json AS settings_json FROM events WHERE slug=? AND status='publicado'").bind(publicEvent[1]).first<Record<string,unknown>>();if(!event)return reply({error:'Convite não encontrado.'},404);let envelopeTheme=null;try{const settings=JSON.parse(String(event.settings_json||'{}'));if(typeof settings.envelopeStyle==='string'){const row=await env.DB.prepare('SELECT id,name,category,description,design_json FROM envelope_themes WHERE id=? AND active=1').bind(settings.envelopeStyle).first<Record<string,unknown>>();if(row){let design={};try{design=JSON.parse(String(row.design_json||'{}'))}catch{}envelopeTheme={...row,...design}}}}catch{}const sections=await env.DB.prepare('SELECT kind AS section_type,content_json,position AS sort_order,enabled AS is_enabled FROM event_sections WHERE event_id=? AND enabled=1 ORDER BY position').bind(event.id).all<{section_type:string;content_json:string;sort_order:number;is_enabled:number}>();const mapped=sections.results.map(s=>{let content:Record<string,unknown>={};try{content=JSON.parse(s.content_json||'{}')}catch{}return {...s,title:typeof content.title==='string'?content.title:'',content_json:JSON.stringify(content)}});return reply({event,sections:mapped,envelope_theme:envelopeTheme})}
  const user=await currentUser(req,env);
  if(u.pathname.startsWith('/api/admin/')&&!user)return reply({error:'Autenticação necessária.'},401);
  if(u.pathname.startsWith('/api/admin/')&&user&&!['admin','staff'].includes(user.role))return reply({error:'Sem permissão para aceder à administração.'},403);
@@ -185,6 +185,33 @@ export default { async fetch(req:Request,env:Env) {
    (SELECT COALESCE(SUM(c.people),0) FROM checkins c WHERE c.event_id=e.id) AS people_checked_in
    FROM events e ORDER BY e.created_at DESC LIMIT 300`).all();
   return reply(rows.results)
+ }
+ if(u.pathname.startsWith('/api/admin/envelope-themes')){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS envelope_themes (id TEXT PRIMARY KEY,name TEXT NOT NULL,category TEXT NOT NULL,description TEXT NOT NULL,design_json TEXT NOT NULL DEFAULT '{}',active INTEGER NOT NULL DEFAULT 1,position INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)").run();
+  if(u.pathname==='/api/admin/envelope-themes'&&req.method==='GET'){
+   const rows=await env.DB.prepare('SELECT id,name,category,description,design_json,active,position,created_at,updated_at FROM envelope_themes ORDER BY position,name').all();
+   return reply(rows.results.map((row:any)=>{let design={};try{design=JSON.parse(String(row.design_json||'{}'))}catch{}return {...row,...design,active:Boolean(row.active)}}));
+  }
+  if(u.pathname==='/api/admin/envelope-themes'&&req.method==='POST'){
+   const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
+   const input=Array.isArray(b.themes)?b.themes:[b];if(input.length<1||input.length>100)return reply({error:'Envie entre 1 e 100 modelos.'},422);
+   const existing=await env.DB.prepare('SELECT COUNT(*) AS n FROM envelope_themes').first<{n:number}>();
+   if(Array.isArray(b.themes)&&Number(existing?.n||0)>0)return reply({error:'A biblioteca já contém modelos.'},409);
+   const statements=[];
+   for(let i=0;i<input.length;i++){const t=input[i] as Record<string,unknown>;if(!t||!str(t.id,80)||!str(t.name,120)||!str(t.category,60)||!str(t.description,500))return reply({error:'Cada modelo precisa de identificador, nome, categoria e descrição.'},422);const design={paper:typeof t.paper==='string'?t.paper:'#eee4d4',dark:typeof t.dark==='string'?t.dark:'#6c5845',accent:typeof t.accent==='string'?t.accent:'#f7e9ce',wax:typeof t.wax==='string'?t.wax:'#9b4b43',ornament:typeof t.ornament==='string'?t.ornament:'minimal',shape:typeof t.shape==='string'?t.shape:'classic'};statements.push(env.DB.prepare('INSERT INTO envelope_themes(id,name,category,description,design_json,active,position,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(String(t.id),String(t.name).trim(),String(t.category),String(t.description).trim(),JSON.stringify(design),t.active===false?0:1,Number.isInteger(t.position)?Number(t.position):i,iso(),iso()))}
+   await env.DB.batch(statements);return reply({created:statements.length},201);
+  }
+  const themeMatch=u.pathname.match(/^\/api\/admin\/envelope-themes\/([a-zA-Z0-9_-]+)$/);
+  if(themeMatch&&req.method==='PATCH'){
+   const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
+   const current=await env.DB.prepare('SELECT * FROM envelope_themes WHERE id=?').bind(themeMatch[1]).first<any>();if(!current)return reply({error:'Modelo não encontrado.'},404);
+   for(const k of ['name','category','description'])if(b[k]!==undefined&&!str(b[k],k==='description'?500:120))return reply({error:'Campo '+k+' inválido.'},422);
+   const design:Record<string,unknown>={};try{Object.assign(design,JSON.parse(String(current.design_json||'{}')))}catch{}for(const k of ['paper','dark','accent','wax','ornament','shape'])if(typeof b[k]==='string')design[k]=b[k];
+   const active=b.active===undefined?Number(current.active):(b.active?1:0);
+   await env.DB.prepare('UPDATE envelope_themes SET name=?,category=?,description=?,design_json=?,active=?,updated_at=? WHERE id=?').bind(b.name===undefined?current.name:String(b.name).trim(),b.category===undefined?current.category:String(b.category),b.description===undefined?current.description:String(b.description).trim(),JSON.stringify(design),active,iso(),themeMatch[1]).run();return reply({updated:true});
+  }
+  if(themeMatch&&req.method==='DELETE'){const result=await env.DB.prepare('DELETE FROM envelope_themes WHERE id=?').bind(themeMatch[1]).run();if(!result.meta.changes)return reply({error:'Modelo não encontrado.'},404);return reply({deleted:true})}
+  return reply({error:'Operação da biblioteca não permitida.'},405);
  }
  if(u.pathname==='/api/admin/overview'&&req.method==='GET'){
   const [events,orders,guests,rsvp,checkins]=await Promise.all([
