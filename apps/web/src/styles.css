@@ -688,3 +688,66 @@
 @media(prefers-reduced-motion:reduce){
  .invite-envelope-gate .envelope-side-fold,.invite-envelope-gate .envelope-bottom-fold,.invite-envelope-gate .envelope-flap{transition:none!important}
 }
+
+
+/* Galeria de 15 envelopes: papel com profundidade, dobras e lacre de cera */
+.envelope-themes-shell{padding:0;display:flex;min-height:100vh;background:#0c0a08}
+.envelope-themes-main{min-width:0;flex:1;padding:34px clamp(18px,3vw,48px) 70px}
+.envelope-themes-main .admin-head{align-items:flex-start}
+.envelope-themes-main .admin-head p{color:#b9ad9c;max-width:560px;line-height:1.6}
+.envelope-theme-toolbar{display:grid;gap:18px;margin:24px 0}
+.envelope-theme-toolbar label{display:grid;gap:8px;max-width:420px;color:#d8cbb6;font-size:12px}
+.envelope-theme-toolbar select{background:#090807;border:1px solid #59472b;padding:13px;color:#fff;border-radius:8px}
+.envelope-theme-filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
+.envelope-theme-filters button{white-space:nowrap;border:1px solid #59472b;background:#15100b;color:#cdbd9e;border-radius:30px;padding:8px 13px;font-size:11px}
+.envelope-theme-filters button.active{background:#d8ad5d;color:#211606;border-color:#d8ad5d}
+.envelope-theme-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+.envelope-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.envelope-theme-card{border:1px solid #49391f;background:#14100c;border-radius:12px;overflow:hidden;min-width:0}
+.envelope-theme-card.is-selected{border-color:#e1bd72;box-shadow:0 0 0 1px #e1bd7244}
+.envelope-theme-card-preview{display:block;width:100%;padding:0;border:0;background:#201810;overflow:hidden}
+.theme-envelope-art{position:relative;display:grid;place-items:center;min-height:205px;height:205px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--paper),white 25%),#15100d 80%);perspective:900px}
+.theme-envelope-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#fff2,transparent 70%)}
+.theme-envelope-paper{position:relative;width:72%;height:76%;border:1px solid color-mix(in srgb,var(--ink),white 20%);border-radius:5px;overflow:hidden;background:repeating-linear-gradient(12deg,transparent 0 5px,#0000000a 6px 7px),linear-gradient(145deg,var(--shine),var(--paper) 45%,color-mix(in srgb,var(--paper),var(--ink) 18%));box-shadow:0 17px 35px #0009,inset 0 0 0 4px #ffffff28,inset 0 -15px 25px #00000016;transform:rotate(-2deg);transition:transform .8s cubic-bezier(.2,.7,.15,1)}
+.theme-envelope-paper:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(90deg,#fff0 0 8px,#ffffff12 9px 10px),linear-gradient(90deg,#00000010,transparent 16%,transparent 84%,#00000014)}
+.theme-paper-letter{position:absolute;z-index:1;left:12%;right:12%;top:8%;height:88%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#fffdf5,#e9dfcc);color:#6d5739;box-shadow:0 0 15px #0002;transition:transform .9s .1s}
+.theme-paper-letter span{font:8px 'DM Sans';letter-spacing:2px}
+.theme-paper-letter b{font:italic 15px 'Playfair Display';font-weight:500}
+.theme-paper-letter i{font:italic 10px 'Playfair Display'}
+.theme-paper-left,.theme-paper-right,.theme-paper-bottom,.theme-paper-flap{position:absolute;inset:0;z-index:2;pointer-events:none}
+.theme-paper-left{clip-path:polygon(0 35%,50% 65%,0 100%);background:linear-gradient(100deg,var(--shine),var(--paper) 70%,color-mix(in srgb,var(--paper),var(--ink) 20%));filter:drop-shadow(2px 0 3px #0003)}
+.theme-paper-right{clip-path:polygon(100% 35%,50% 65%,100% 100%);background:linear-gradient(260deg,var(--shine),var(--paper) 70%,color-mix(in srgb,var(--paper),var(--ink) 20%));filter:drop-shadow(-2px 0 3px #0003)}
+.theme-paper-bottom{clip-path:polygon(0 100%,50% 58%,100% 100%);background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--paper),var(--ink) 22%));filter:drop-shadow(0 -3px 4px #0003)}
+.theme-paper-flap{z-index:4;clip-path:polygon(0 0,100% 0,50% 66%);background:linear-gradient(160deg,var(--shine),var(--paper) 62%,color-mix(in srgb,var(--paper),var(--ink) 18%));filter:drop-shadow(0 6px 5px #0005);transform-origin:top;transition:transform .9s cubic-bezier(.2,.7,.15,1)}
+.theme-wax-seal{position:absolute;z-index:7;left:50%;top:54%;width:clamp(44px,6vw,68px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:5px;background:radial-gradient(circle at 28% 20%,color-mix(in srgb,var(--wax),white 45%),var(--wax) 55%,color-mix(in srgb,var(--wax),black 45%));box-shadow:0 7px 13px #0008,inset 0 2px 3px #ffffff88,inset 0 -5px 8px #0005;filter:drop-shadow(0 2px 2px #0005)}
+.wax-edge{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #ffffff70;box-shadow:inset 0 0 0 2px #0002,inset 0 0 9px #ffffff40;color:#fff0d0;background:radial-gradient(circle at 35% 25%,#ffffff25,transparent 50%)}
+.wax-edge b{font:italic 30px 'Playfair Display';text-shadow:0 2px 2px #0008,0 -1px 1px #fff8;transform:translateY(-1px)}
+.theme-ornament{position:absolute;z-index:3;inset:8px;pointer-events:none;color:var(--ink);opacity:.58}
+.theme-ornament span{position:absolute;font-size:18px;text-shadow:0 1px #fff8}
+.theme-ornament span:first-child{top:0;left:7px}.theme-ornament span:nth-child(2){bottom:4px;left:8px;font-size:28px}.theme-ornament span:last-child{right:7px;bottom:6px}
+.ornament-floral span:nth-child(2),.ornament-leaf span:nth-child(2){font-size:34px}
+.ornament-confetti span:first-child{color:#df5574}.ornament-confetti span:nth-child(2){color:#4b91c7}.ornament-confetti span:last-child{color:#e6a72e}
+.ornament-stars span{color:#f4dc91}.ornament-cloud span{color:#fff}
+.ornament-minimal{opacity:.22}.ornament-geo span{font-size:25px}
+.theme-art-caption{position:absolute;bottom:8px;color:#fff9;font:8px 'DM Sans';letter-spacing:3px}
+.theme-envelope-art.is-open .theme-paper-flap{transform:rotateX(180deg)}
+.theme-envelope-art.is-open .theme-paper-left{transform:translateX(-105%) rotate(-8deg);transition:transform .8s}
+.theme-envelope-art.is-open .theme-paper-right{transform:translateX(105%) rotate(8deg);transition:transform .8s}
+.theme-envelope-art.is-open .theme-paper-bottom{transform:translateY(110%);transition:transform .8s}
+.theme-envelope-art.is-open .theme-paper-letter{transform:translateY(-12%);transition:transform .8s .1s}
+.envelope-theme-card-info{padding:14px;display:grid;gap:12px}
+.envelope-theme-card-info small{font-size:9px;letter-spacing:2px}
+.envelope-theme-card-info h3{font:17px 'Playfair Display';margin:5px 0}
+.envelope-theme-card-info p{font-size:11px;line-height:1.5;color:#b9ad9c;margin:0;min-height:48px}
+.envelope-theme-card-actions{display:flex;gap:8px}
+.envelope-theme-card-actions button{font-size:10px;padding:9px 12px}
+.theme-selected-button{border:1px solid #d8ad5d;background:#342818;color:#f1d18b;border-radius:30px;padding:9px 12px;display:inline-flex;align-items:center;gap:6px}
+.envelope-theme-preview-panel{position:sticky;top:18px;border:1px solid #624a27;border-radius:13px;background:linear-gradient(145deg,#1d1710,#100d09);padding:18px}
+.envelope-theme-preview-panel h2{font:24px 'Playfair Display';margin:9px 0}
+.envelope-theme-preview-panel>p{color:#b9ad9c;font-size:12px;line-height:1.6}
+.envelope-theme-preview-panel .theme-envelope-art{height:250px;margin:15px 0;border-radius:8px}
+.envelope-animation-button,.envelope-save-button{width:100%;justify-content:center;margin-top:10px;font-size:12px}
+.envelope-preview-note{display:flex;gap:7px;align-items:center;color:#d5b978!important}
+.envelope-theme-message{padding:10px;border:1px solid #6d5832;border-radius:7px;color:#f1d18b!important}
+@media(max-width:1050px){.envelope-theme-layout{grid-template-columns:1fr}.envelope-theme-preview-panel{position:relative;top:auto;grid-row:1}.envelope-theme-preview-panel .theme-envelope-art{max-width:480px;margin:16px auto}}
+@media(max-width:600px){.envelope-themes-shell{display:block}.envelope-themes-shell .admin-side{display:none}.envelope-themes-main{padding:22px 14px 50px}.envelope-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.envelope-theme-card-info{padding:10px}.envelope-theme-card-info h3{font-size:14px}.envelope-theme-card-info p{font-size:10px;min-height:65px}.envelope-theme-card-actions{flex-direction:column}.envelope-theme-card-actions button{justify-content:center}.envelope-theme-card .theme-envelope-art{height:150px;min-height:150px}.theme-envelope-paper{width:80%;height:72%}.envelope-theme-preview-panel .theme-envelope-art{height:230px}}
