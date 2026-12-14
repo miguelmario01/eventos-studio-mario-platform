@@ -206,7 +206,7 @@ export default { async fetch(req:Request,env:Env) {
    const b=await body(req);if(!b)return reply({error:'Dados inválidos.'},422);
    const current=await env.DB.prepare('SELECT * FROM envelope_themes WHERE id=?').bind(themeMatch[1]).first<any>();if(!current)return reply({error:'Modelo não encontrado.'},404);
    for(const k of ['name','category','description'])if(b[k]!==undefined&&!str(b[k],k==='description'?500:120))return reply({error:'Campo '+k+' inválido.'},422);
-   const design={};try{Object.assign(design,JSON.parse(String(current.design_json||'{}')))}catch{}for(const k of ['paper','dark','accent','wax','ornament','shape'])if(typeof b[k]==='string')design[k]=b[k];
+   const design:Record<string,unknown>={};try{Object.assign(design,JSON.parse(String(current.design_json||'{}')))}catch{}for(const k of ['paper','dark','accent','wax','ornament','shape'])if(typeof b[k]==='string')design[k]=b[k];
    const active=b.active===undefined?Number(current.active):(b.active?1:0);
    await env.DB.prepare('UPDATE envelope_themes SET name=?,category=?,description=?,design_json=?,active=?,updated_at=? WHERE id=?').bind(b.name===undefined?current.name:String(b.name).trim(),b.category===undefined?current.category:String(b.category),b.description===undefined?current.description:String(b.description).trim(),JSON.stringify(design),active,iso(),themeMatch[1]).run();return reply({updated:true});
   }
