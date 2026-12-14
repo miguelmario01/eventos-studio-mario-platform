@@ -954,7 +954,7 @@
 .invite-envelope-gate .envelope-bottom-fold{display:none !important}
 .invite-envelope-gate .envelope-seal-trigger{
   left:50% !important;top:50% !important;
-  width:100% !important;height:100% !important;
+  width:28% !important;height:28% !important;
   border-radius:0 !important;
   background:transparent !important;
   filter:none !important;
