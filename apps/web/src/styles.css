@@ -916,3 +916,53 @@
 .theme-envelope-art.shape-folder.is-open .theme-paper-flap{transform:translateY(-110%) rotateX(80deg)}
 .theme-envelope-art.shape-belly-band.is-open:after{transform:translateX(120%);transition:transform .8s}
 @media(max-width:600px){.theme-envelope-paper{max-width:90%}.theme-paper-letter b{font-size:12px}}
+
+
+/* Envelopes fotográficos: papel e lacre estáticos, sem pulsação */
+.theme-envelope-art{
+  background-image:url("https://images.unsplash.com/photo-1791002598748-864166619c09?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800") !important;
+  background-size:cover !important;
+  background-position:center 54% !important;
+  background-repeat:no-repeat !important;
+  perspective:none !important;
+}
+.theme-envelope-art>.theme-envelope-glow,
+.theme-envelope-art>.theme-envelope-paper,
+.theme-envelope-art>.theme-art-caption{display:none !important}
+.envelope-theme-card-preview{background:#17120e !important}
+.envelope-theme-preview-panel .theme-envelope-art{min-height:260px;height:260px}
+.invite-envelope-gate .envelope-atmosphere{display:none !important}
+.invite-envelope-gate .envelope-fullscreen-paper{
+  width:min(88vw,760px) !important;
+  height:auto !important;
+  aspect-ratio:1/1 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background-color:transparent !important;
+  background-image:url("https://images.unsplash.com/photo-1791002598748-864166619c09?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800") !important;
+  background-size:contain !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  overflow:visible !important;
+  transform:none !important;
+}
+.invite-envelope-gate .envelope-flap,
+.invite-envelope-gate .envelope-fold,
+.invite-envelope-gate .envelope-letter,
+.invite-envelope-gate .envelope-side-fold,
+.invite-envelope-gate .envelope-bottom-fold{display:none !important}
+.invite-envelope-gate .envelope-seal-trigger{
+  left:50% !important;top:50% !important;
+  width:100% !important;height:100% !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  filter:none !important;
+  animation:none !important;
+  cursor:pointer !important;
+}
+.invite-envelope-gate .envelope-seal-ring{display:none !important}
+.invite-envelope-gate .envelope-particle{display:none !important}
+@media(prefers-reduced-motion:reduce){
+  .invite-envelope-gate .envelope-seal-trigger{animation:none !important}
+}
