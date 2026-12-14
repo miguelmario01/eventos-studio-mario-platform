@@ -36,7 +36,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: d1 migrations apply eventos_studio --remote --config apps/worker/wrangler.toml
+          command: d1 execute eventos_studio --remote --file apps/worker/migrations/0003_envelope_themes.sql --config apps/worker/wrangler.toml
 
       - name: Deploy API to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
