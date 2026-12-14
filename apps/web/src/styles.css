@@ -1319,3 +1319,17 @@
 @keyframes envelope-scene-dim{0%{filter:brightness(1)}45%{filter:brightness(1.35)}100%{filter:brightness(.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){.invite-envelope-gate *,.theme-envelope-art *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:600px){.envelope-library-actions{display:grid;grid-template-columns:1fr 1fr}.envelope-library-editor{padding:11px}}
+
+
+/* Photographic envelope opening sequence */
+.envelope-fullscreen-paper{isolation:isolate;perspective:1400px}
+.envelope-photo-base{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.35s cubic-bezier(.2,.7,.15,1),opacity .95s ease,filter .95s ease}
+.envelope-fullscreen-paper:has(.envelope-photo-base){background:transparent!important}
+.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-flap{background:linear-gradient(145deg,#fffaf0ed,#c6a36bdc);backdrop-filter:blur(1px)}
+.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-fold{background:linear-gradient(35deg,#a77d43aa 0 49.7%,transparent 50%),linear-gradient(-35deg,#c49a62aa 0 49.7%,transparent 50%);}
+.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-letter{z-index:2;background:linear-gradient(145deg,#fffdf5,#f2e5ce);border:1px solid #d6bd8c;box-shadow:0 18px 42px #3c281d66}
+.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-seal-trigger{top:49%}
+.invite-envelope-gate.is-opening .envelope-photo-base{transform:scale(1.12) translateY(-2%);opacity:.22;filter:brightness(1.2) blur(2px)}
+.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg);transform-style:preserve-3d;backface-visibility:hidden}
+.invite-envelope-gate.is-opening .envelope-letter{transform:translateY(-18%) scale(1.02);transition-delay:.18s}
+@media(prefers-reduced-motion:reduce){.envelope-photo-base,.envelope-flap,.envelope-letter,.envelope-fullscreen-paper{transition-duration:.01ms!important;animation-duration:.01ms!important}}
