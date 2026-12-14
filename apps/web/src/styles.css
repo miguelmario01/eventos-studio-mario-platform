@@ -751,3 +751,38 @@
 .envelope-theme-message{padding:10px;border:1px solid #6d5832;border-radius:7px;color:#f1d18b!important}
 @media(max-width:1050px){.envelope-theme-layout{grid-template-columns:1fr}.envelope-theme-preview-panel{position:relative;top:auto;grid-row:1}.envelope-theme-preview-panel .theme-envelope-art{max-width:480px;margin:16px auto}}
 @media(max-width:600px){.envelope-themes-shell{display:block}.envelope-themes-shell .admin-side{display:none}.envelope-themes-main{padding:22px 14px 50px}.envelope-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.envelope-theme-card-info{padding:10px}.envelope-theme-card-info h3{font-size:14px}.envelope-theme-card-info p{font-size:10px;min-height:65px}.envelope-theme-card-actions{flex-direction:column}.envelope-theme-card-actions button{justify-content:center}.envelope-theme-card .theme-envelope-art{height:150px;min-height:150px}.theme-envelope-paper{width:80%;height:72%}.envelope-theme-preview-panel .theme-envelope-art{height:230px}}
+
+
+/* 15 acabamentos da galeria aplicados também aos convites públicos */
+.invite-envelope-gate[class*="envelope-style-"] .envelope-fullscreen-paper{background-color:var(--theme-paper,#ead8b9);background-image:repeating-linear-gradient(17deg,transparent 0 6px,#0000000d 7px 8px),repeating-linear-gradient(103deg,transparent 0 9px,#ffffff22 10px 11px),radial-gradient(ellipse at 50% 25%,#ffffff55 0,transparent 62%),linear-gradient(145deg,var(--theme-shine,#fff1d8),var(--theme-paper,#ead8b9) 52%,var(--theme-shadow,#c9a477));border-color:var(--theme-ink,#b18a50)}
+.invite-envelope-gate[class*="envelope-style-"] .envelope-flap{background:linear-gradient(155deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 58%,var(--theme-shadow,#c7a071));filter:drop-shadow(0 13px 13px #0005)}
+.invite-envelope-gate[class*="envelope-style-"] .envelope-side-left{background:linear-gradient(110deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 68%,var(--theme-shadow,#c6a071))}
+.invite-envelope-gate[class*="envelope-style-"] .envelope-side-right{background:linear-gradient(250deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 68%,var(--theme-shadow,#c6a071))}
+.invite-envelope-gate[class*="envelope-style-"] .envelope-bottom-fold{background:linear-gradient(180deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 58%,var(--theme-shadow,#c49b68))}
+.invite-envelope-gate[class*="envelope-style-"] .envelope-seal-ring{border-color:#fff0d0;background:radial-gradient(circle at 28% 20%,var(--theme-wax-light,#e7a18f),var(--theme-wax,#a83e32) 52%,var(--theme-wax-dark,#54201b));box-shadow:inset 0 0 0 5px #0002,inset 0 0 22px #ffffff55,0 0 0 8px #ffffff25,0 10px 25px #0007;color:#fff0d0;text-shadow:0 2px 3px #0008}
+.invite-envelope-gate.envelope-style-champagne{--theme-paper:#ead7b4;--theme-shine:#f8e8c8;--theme-shadow:#a77d43;--theme-ink:#a77d43;--theme-wax:#a83e32;--theme-wax-light:#e58b78;--theme-wax-dark:#5a1c1c}
+.invite-envelope-gate.envelope-style-ivory-pearl{--theme-paper:#f2eadb;--theme-shine:#fffaf0;--theme-shadow:#b9a27b;--theme-ink:#b9a27b;--theme-wax:#b8a58a;--theme-wax-light:#e8ddc7;--theme-wax-dark:#75634b}
+.invite-envelope-gate.envelope-style-rose-garden{--theme-paper:#e9c2c5;--theme-shine:#fae8e5;--theme-shadow:#a76b78;--theme-ink:#a76b78;--theme-wax:#9f4058;--theme-wax-light:#e58ca1;--theme-wax-dark:#5b1c32}
+.invite-envelope-gate.envelope-style-botanical{--theme-paper:#c9d1bd;--theme-shine:#eef0e4;--theme-shadow:#687b5d;--theme-ink:#687b5d;--theme-wax:#536c50;--theme-wax-light:#9eb58a;--theme-wax-dark:#253d2c}
+.invite-envelope-gate.envelope-style-royal-burgundy{--theme-paper:#682c3c;--theme-shine:#9b5963;--theme-shadow:#35121d;--theme-ink:#d8b46c;--theme-wax:#6e172b;--theme-wax-light:#c45a68;--theme-wax-dark:#310a16}
+.invite-envelope-gate.envelope-style-midnight-gold{--theme-paper:#252321;--theme-shine:#5a4a32;--theme-shadow:#090807;--theme-ink:#d3b36e;--theme-wax:#9a6a2c;--theme-wax-light:#e0b96e;--theme-wax-dark:#43280e}
+.invite-envelope-gate.envelope-style-emerald{--theme-paper:#17483e;--theme-shine:#397265;--theme-shadow:#092c26;--theme-ink:#d5b36d;--theme-wax:#a56b37;--theme-wax-light:#e4b46d;--theme-wax-dark:#4c2b17}
+.invite-envelope-gate.envelope-style-blue-sky{--theme-paper:#c4d8e8;--theme-shine:#edf5fa;--theme-shadow:#668aa8;--theme-ink:#668aa8;--theme-wax:#6685a2;--theme-wax-light:#b9d4e8;--theme-wax-dark:#314e68}
+.invite-envelope-gate.envelope-style-lavender{--theme-paper:#d9cce8;--theme-shine:#f4eff9;--theme-shadow:#8f78a9;--theme-ink:#8f78a9;--theme-wax:#80619b;--theme-wax-light:#c5a9e0;--theme-wax-dark:#49345d}
+.invite-envelope-gate.envelope-style-birthday-confetti{--theme-paper:#f4c86f;--theme-shine:#fff0c6;--theme-shadow:#df785f;--theme-ink:#df785f;--theme-wax:#d84c68;--theme-wax-light:#ff9eb0;--theme-wax-dark:#7e1d3c}
+.invite-envelope-gate.envelope-style-birthday-rose{--theme-paper:#f0b9c8;--theme-shine:#ffe8ed;--theme-shadow:#b44d79;--theme-ink:#b44d79;--theme-wax:#a52e60;--theme-wax-light:#f08caf;--theme-wax-dark:#5d1638}
+.invite-envelope-gate.envelope-style-kids-rainbow{--theme-paper:#a9ddec;--theme-shine:#fff2cf;--theme-shadow:#5c91b9;--theme-ink:#5c91b9;--theme-wax:#d95b79;--theme-wax-light:#ffafbd;--theme-wax-dark:#79304a}
+.invite-envelope-gate.envelope-style-kids-jungle{--theme-paper:#b9d4a0;--theme-shine:#eaf1d8;--theme-shadow:#668b56;--theme-ink:#668b56;--theme-wax:#b66d3e;--theme-wax-light:#e8a46f;--theme-wax-dark:#63331c}
+.invite-envelope-gate.envelope-style-corporate-slate{--theme-paper:#59616a;--theme-shine:#aab1b5;--theme-shadow:#252a30;--theme-ink:#d3bd91;--theme-wax:#a27b4d;--theme-wax-light:#d6b17a;--theme-wax-dark:#50361e}
+.invite-envelope-gate.envelope-style-modern-white{--theme-paper:#f3f0e9;--theme-shine:#fffdf8;--theme-shadow:#9b8d79;--theme-ink:#9b8d79;--theme-wax:#a64d42;--theme-wax-light:#e7a095;--theme-wax-dark:#5b211d}
+.invite-envelope-gate.envelope-style-royal-burgundy .envelope-atmosphere{background:radial-gradient(ellipse at center,#7e3a4c,#1e0b12 72%)}
+.invite-envelope-gate.envelope-style-midnight-gold .envelope-atmosphere{background:radial-gradient(ellipse at center,#6b542e,#090807 72%)}
+.invite-envelope-gate.envelope-style-emerald .envelope-atmosphere{background:radial-gradient(ellipse at center,#397b68,#071b16 72%)}
+.invite-envelope-gate.envelope-style-blue-sky .envelope-atmosphere{background:radial-gradient(ellipse at center,#9fc8e4,#29475f 75%)}
+.invite-envelope-gate.envelope-style-lavender .envelope-atmosphere{background:radial-gradient(ellipse at center,#b5a0d2,#413452 75%)}
+.invite-envelope-gate.envelope-style-birthday-confetti .envelope-atmosphere{background:radial-gradient(ellipse at center,#f3bb6c,#8e4665 75%)}
+.invite-envelope-gate.envelope-style-birthday-rose .envelope-atmosphere{background:radial-gradient(ellipse at center,#f0a6c0,#65304e 75%)}
+.invite-envelope-gate.envelope-style-kids-rainbow .envelope-atmosphere{background:linear-gradient(135deg,#70c8e8,#9ee3c7 48%,#ffe08a)}
+.invite-envelope-gate.envelope-style-kids-jungle .envelope-atmosphere{background:linear-gradient(135deg,#8dcf83,#d7e878 48%,#459b6e)}
+.invite-envelope-gate.envelope-style-corporate-slate .envelope-atmosphere{background:radial-gradient(ellipse at center,#697782,#171d23 75%)}
+.invite-envelope-gate.envelope-style-modern-white .envelope-atmosphere{background:radial-gradient(ellipse at center,#b9b1a4,#37332d 75%)}
