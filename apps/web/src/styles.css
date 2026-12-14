@@ -1068,3 +1068,113 @@
   .invite-envelope-gate .envelope-flap,
   .invite-envelope-gate .envelope-letter{transition:none!important}
 }
+
+
+/* WEDDING ENVELOPE PHYSICAL OPENING */
+.invite-envelope-gate.envelope-style-romantic .envelope-atmosphere{
+  background:
+    radial-gradient(ellipse at 50% 18%,#fff9f1 0,#f1e5d5 34%,#d9c2a9 72%,#b49a7e 100%)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
+  background-color:#f7f0e6!important;
+  background-image:
+    repeating-linear-gradient(0deg,#8e765014 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,#ffffff55 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse at 24% 18%,#fff 0,transparent 52%),
+    linear-gradient(145deg,#fffdf8 0%,#f0e5d5 58%,#d8c2a6 100%)!important;
+  border:1px solid #c4a879!important;
+  box-shadow:0 35px 85px #4a34264d,inset 0 0 0 7px #fff9,inset 0 0 45px #8c6b4733!important;
+  transform:none!important;
+  opacity:1!important;
+  perspective:1400px;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper:after{
+  content:"";
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(135deg,transparent 49.5%,#b69b7655 49.9%,#fff9 50.2%,transparent 50.7%),
+    linear-gradient(225deg,transparent 49.5%,#b69b7655 49.9%,#fff9 50.2%,transparent 50.7%);
+  opacity:.75;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-fold{
+  display:block!important;z-index:3!important;inset:0!important;opacity:1!important;
+  background:
+    linear-gradient(35deg,transparent 49.3%,#b99b735c 49.8%,#fff9 50.1%,transparent 50.7%),
+    linear-gradient(-35deg,transparent 49.3%,#b99b735c 49.8%,#fff9 50.1%,transparent 50.7%)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-side-fold{
+  display:block!important;position:absolute;inset:0 auto 0 0;width:51%;z-index:3;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+  background:linear-gradient(110deg,#fffdf8 0%,#eee1cf 70%,#cdb594 100%);
+  filter:drop-shadow(5px 3px 7px #72563833);
+  transform:translateX(0);transition:transform .9s cubic-bezier(.2,.7,.15,1);
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-side-right{
+  left:auto;right:0;transform:translateX(0);
+  clip-path:polygon(100% 0,0 50%,100% 100%);
+  background:linear-gradient(250deg,#fffdf8 0%,#eee1cf 70%,#cdb594 100%);
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{
+  display:block!important;position:absolute;inset:auto 0 0;height:53%;z-index:4;
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+  background:linear-gradient(180deg,#fffaf1 0%,#e8dac6 70%,#c7ad8b 100%);
+  filter:drop-shadow(0 -5px 8px #7256382b);
+  transform:translateY(0);transition:transform .9s cubic-bezier(.2,.7,.15,1);
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter{
+  display:block!important;z-index:2!important;left:8%!important;right:8%!important;top:15%!important;height:72%!important;
+  border:1px solid #d8c7ac!important;border-radius:2px!important;
+  background:linear-gradient(145deg,#fffefa,#f5eee2)!important;
+  box-shadow:0 8px 24px #72563835!important;
+  transform:translateY(34%)!important;
+  transition:transform 1.05s .12s cubic-bezier(.2,.7,.15,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-flap{
+  display:block!important;z-index:6!important;top:0!important;left:0!important;width:100%!important;height:54%!important;
+  clip-path:polygon(0 0,100% 0,50% 100%)!important;
+  background:linear-gradient(145deg,#fffefa 0%,#f1e6d6 58%,#cdb493 100%)!important;
+  filter:drop-shadow(0 13px 12px #4b342455)!important;
+  transform-origin:50% 0!important;transform:rotateX(0deg)!important;
+  transform-style:preserve-3d!important;backface-visibility:hidden!important;
+  transition:transform 1.25s cubic-bezier(.2,.7,.15,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
+  z-index:12!important;left:50%!important;top:49%!important;
+  transform:translate(-50%,-50%)!important;animation:none!important;
+  filter:drop-shadow(0 9px 12px #3b211a66)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring{
+  width:100%!important;height:100%!important;border:0!important;background:none!important;box-shadow:none!important;
+  filter:drop-shadow(0 5px 7px #48231f66)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring svg{width:100%!important;height:100%!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
+  animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-ring{animation:none!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{
+  transform:rotateX(180deg)!important;z-index:8!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-side-left{transform:translateX(-105%) rotate(-7deg)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-side-right{transform:translateX(105%) rotate(7deg)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-bottom-fold{transform:translateY(105%)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-7%)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-fullscreen-paper{
+  transform:translateY(12px) scale(1.015)!important;opacity:0!important;
+  transition:transform 1.35s 0.15s ease,opacity .85s 0.65s ease!important;
+}
+@keyframes wax-seal-release{
+  0%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  35%{transform:translate(-50%,-54%) scale(1.12);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(.35);opacity:0}
+}
+@media(max-width:600px){
+  .invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{inset:7% 3%!important}
+  .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{width:112px!important;height:112px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .invite-envelope-gate.envelope-style-romantic .envelope-flap,
+  .invite-envelope-gate.envelope-style-romantic .envelope-letter,
+  .invite-envelope-gate.envelope-style-romantic .envelope-side-fold,
+  .invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{transition-duration:.01ms!important}
+}
