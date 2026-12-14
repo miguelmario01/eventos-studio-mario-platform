@@ -1178,3 +1178,94 @@
   .invite-envelope-gate.envelope-style-romantic .envelope-side-fold,
   .invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{transition-duration:.01ms!important}
 }
+
+
+/* Wedding envelope: reveal the invitation card, then lower the empty envelope. */
+.invite-envelope-gate.envelope-style-romantic .envelope-letter{
+  overflow:visible!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:clamp(14px,3vw,28px)!important;
+  background:linear-gradient(110deg,#e8dcc8 0%,#fffdf7 18%,#f8f0e4 82%,#e3d5bf 100%)!important;
+  transform:translateY(38%)!important;
+  transition:transform .86s .78s cubic-bezier(.2,.72,.18,1)!important;
+}
+.envelope-letter-card{
+  position:relative;
+  display:flex;
+  width:100%;
+  min-height:78%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(8px,1.8vh,18px);
+  padding:clamp(16px,4vw,34px);
+  border:1px solid #c8ad7c;
+  background:
+    radial-gradient(ellipse at 50% 0,#fff 0,transparent 60%),
+    linear-gradient(145deg,#fffefa,#f5eddf);
+  box-shadow:0 12px 28px #5843292b,inset 0 0 0 5px #fff9,inset 0 0 0 6px #d9c7a6;
+  color:#4c3b2a;
+  text-align:center;
+}
+.envelope-letter-card:before,.envelope-letter-card:after{
+  content:"✧";
+  position:absolute;
+  color:#b08b50;
+  font-size:clamp(18px,3vw,28px);
+}
+.envelope-letter-card:before{top:12px;left:14px}
+.envelope-letter-card:after{right:14px;bottom:10px}
+.envelope-letter-kicker{
+  color:#98794b;
+  font:600 clamp(8px,1.3vw,11px)/1.4 Georgia,serif;
+  letter-spacing:.2em;
+}
+.envelope-letter-card strong{
+  max-width:100%;
+  color:#5b4128;
+  font:italic 500 clamp(23px,5vw,46px)/1.08 "Playfair Display",Georgia,serif;
+  overflow-wrap:anywhere;
+}
+.envelope-letter-subtitle{
+  color:#806746;
+  font:italic clamp(12px,2vw,17px)/1.4 Georgia,serif;
+}
+.envelope-letter-date{
+  color:#786044;
+  font:500 clamp(10px,1.7vw,14px)/1.4 Georgia,serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.envelope-letter-ornament{color:#b18a4c;font-size:22px}
+.invite-envelope-gate.envelope-style-romantic .envelope-flap{
+  transition:transform 1.05s .34s cubic-bezier(.18,.72,.16,1)!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{
+  transform:translateY(-48%)!important;
+  transition:transform .86s .78s cubic-bezier(.2,.72,.18,1)!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-fullscreen-paper{
+  transform:translate3d(0,115vh,0) scale(.94)!important;
+  opacity:0!important;
+  transition:transform 1s 1.48s cubic-bezier(.62,0,.82,.32),opacity .55s 1.85s ease!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
+  animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
+}
+@media(max-width:600px){
+  .envelope-letter-card{min-height:82%;gap:9px;padding:17px 13px}
+  .envelope-letter-card strong{font-size:clamp(21px,7vw,34px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .invite-envelope-gate.envelope-style-romantic .envelope-flap,
+  .invite-envelope-gate.envelope-style-romantic .envelope-letter,
+  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-fullscreen-paper{
+    transition:none!important;
+  }
+  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
+    animation:none!important;opacity:0!important;
+  }
+  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{transform:rotateX(180deg)!important}
+  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-48%)!important}
+}
