@@ -1501,3 +1501,169 @@
   }
   .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{top:50%!important}
 }
+
+
+/* RESET DEFINITIVO — envelope físico em camadas, conforme os vídeos de referência.
+   Remove os fundos fotográficos de stock que escondiam as dobras reais. */
+.theme-envelope-art{
+  display:grid!important;isolation:isolate!important;perspective:1000px!important;
+  background:radial-gradient(ellipse at 50% 45%,#66513b 0,#292017 62%,#120e0a 100%)!important;
+  background-image:none!important;overflow:hidden!important;
+}
+.theme-envelope-art>.theme-envelope-glow{display:block!important}
+.theme-envelope-art>.theme-envelope-paper{display:block!important}
+.theme-envelope-art>.theme-art-caption{display:block!important}
+.theme-envelope-paper{
+  width:76%!important;height:78%!important;overflow:visible!important;
+  clip-path:none!important;border:1px solid #c4ad8c!important;border-radius:3px!important;
+  transform:none!important;transform-style:preserve-3d!important;
+  background:linear-gradient(145deg,#fffaf0 0%,#eee2d0 54%,#d2bea0 100%)!important;
+  box-shadow:0 22px 38px #0009,inset 0 0 0 4px #fff8,inset 0 -12px 22px #9a795133!important;
+}
+.theme-envelope-back{display:block!important;z-index:0!important;background:linear-gradient(145deg,#fffaf0,#eadbc5 60%,#c7ad89)!important}
+.theme-paper-letter{
+  display:flex!important;z-index:1!important;left:9%!important;right:9%!important;top:5%!important;height:92%!important;
+  transform:translateY(72%)!important;transition:transform .9s .12s cubic-bezier(.2,.7,.15,1)!important;
+  background:linear-gradient(105deg,#e9dfcc,#fffdf6 22%,#f7f0e3 78%,#ded1bc)!important;
+}
+.theme-paper-lining{display:block!important;z-index:2!important}
+.theme-paper-left,.theme-paper-right,.theme-paper-bottom{
+  display:block!important;position:absolute!important;inset:0!important;z-index:3!important;
+  clip-path:none!important;filter:drop-shadow(0 3px 4px #0005)!important;
+}
+.theme-paper-left{
+  clip-path:polygon(0 0,100% 50%,0 100%)!important;
+  background:linear-gradient(105deg,#fffaf0,#eadbc5 72%,#c5aa83)!important;
+}
+.theme-paper-right{
+  clip-path:polygon(100% 0,0 50%,100% 100%)!important;
+  background:linear-gradient(255deg,#fffaf0,#eadbc5 72%,#c5aa83)!important;
+}
+.theme-paper-bottom{
+  clip-path:polygon(0 100%,50% 42%,100% 100%)!important;
+  background:linear-gradient(180deg,#fff9ed,#e6d5bc 72%,#c3a77f)!important;
+}
+.theme-paper-flap{
+  display:block!important;z-index:5!important;inset:0!important;
+  clip-path:polygon(0 0,100% 0,50% 58%)!important;
+  height:100%!important;transform-origin:50% 0!important;
+  transform:rotateX(0deg)!important;transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  background:linear-gradient(155deg,#fffdf7 0%,#f0e4d1 62%,#cdb38b 100%)!important;
+  transition:transform 1s cubic-bezier(.2,.7,.15,1)!important;
+}
+.theme-paper-edge{display:block!important;z-index:6!important;pointer-events:none!important}
+.theme-wax-seal{display:block!important;z-index:9!important;left:50%!important;top:57%!important}
+.theme-envelope-art.is-open .theme-paper-flap{transform:rotateX(178deg)!important}
+.theme-envelope-art.is-open .theme-paper-left{transform:translateX(-105%) rotate(-7deg)!important;transition:transform .7s!important}
+.theme-envelope-art.is-open .theme-paper-right{transform:translateX(105%) rotate(7deg)!important;transition:transform .7s!important}
+.theme-envelope-art.is-open .theme-paper-bottom{transform:translateY(105%)!important;transition:transform .7s!important}
+.theme-envelope-art.is-open .theme-paper-letter{transform:translateY(-12%)!important;transition:transform .8s .55s!important}
+.theme-envelope-art.is-open .theme-wax-seal{opacity:0!important;transform:translate(-50%,-50%) scale(.35)!important;transition:all .35s!important}
+.theme-envelope-art.shape-classic .theme-envelope-paper{width:76%!important;height:78%!important}
+.envelope-theme-preview-panel .theme-envelope-art{min-height:260px!important;height:260px!important}
+.envelope-theme-card .theme-envelope-art{min-height:205px!important;height:205px!important}
+@media(max-width:600px){
+ .envelope-theme-card .theme-envelope-art{min-height:150px!important;height:150px!important}
+ .envelope-theme-preview-panel .theme-envelope-art{height:230px!important}
+ .theme-envelope-paper{width:76%!important;height:78%!important}
+}
+
+/* Convite público: envelope quadrado de papel texturado com abas reais. */
+.invite-envelope-gate.envelope-style-romantic .envelope-atmosphere{
+ display:block!important;background:radial-gradient(ellipse at 50% 45%,#806b54 0,#3b2b20 58%,#120d09 100%)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-atmosphere:before,
+.invite-envelope-gate.envelope-style-romantic .envelope-atmosphere:after,
+.invite-envelope-gate.envelope-style-romantic .envelope-illustration,
+.invite-envelope-gate.envelope-style-romantic .envelope-particle{display:none!important;animation:none!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
+ position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;
+ width:min(84vw,440px)!important;height:min(94vw,520px,66dvh)!important;min-height:0!important;max-height:66dvh!important;
+ aspect-ratio:auto!important;transform:translate(-50%,-50%)!important;opacity:1!important;
+ overflow:hidden!important;isolation:isolate!important;perspective:1500px!important;
+ border:1px solid #c6ad88!important;border-radius:4px 4px 13px 13px!important;
+ background:repeating-linear-gradient(0deg,#8e765014 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#ffffff35 0 1px,transparent 1px 5px),linear-gradient(145deg,#fffaf0 0%,#eee2d0 55%,#cdb493 100%)!important;
+ box-shadow:0 30px 70px #0009,inset 0 0 0 6px #fff8,inset 0 -15px 30px #8c6b4733!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse at 22% 10%,#fff9,transparent 52%),repeating-linear-gradient(115deg,transparent 0 16px,#fff2 17px 18px)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper:after{display:none!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-fold{
+ position:absolute!important;inset:0!important;z-index:3!important;display:block!important;opacity:1!important;
+ background:none!important;pointer-events:none!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-side-fold{
+ display:block!important;position:absolute!important;inset:0 auto 0 0!important;width:51%!important;height:100%!important;z-index:3!important;
+ clip-path:polygon(0 0,100% 50%,0 100%)!important;
+ background:linear-gradient(105deg,#fffaf0 0%,#eee1cf 70%,#c8ae89 100%)!important;
+ filter:drop-shadow(2px 0 5px #72563844)!important;transform:none!important;transition:transform .8s cubic-bezier(.2,.7,.15,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-side-right{
+ left:auto!important;right:0!important;clip-path:polygon(100% 0,0 50%,100% 100%)!important;
+ background:linear-gradient(255deg,#fffaf0 0%,#eee1cf 70%,#c8ae89 100%)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{
+ display:block!important;position:absolute!important;inset:auto 0 0!important;width:100%!important;height:55%!important;z-index:5!important;
+ clip-path:polygon(0 100%,50% 0,100% 100%)!important;
+ background:linear-gradient(180deg,#fff9ed 0%,#e7d7c0 72%,#c6aa82 100%)!important;
+ filter:drop-shadow(0 -5px 8px #72563833)!important;transform:none!important;transition:transform .8s cubic-bezier(.2,.7,.15,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-flap{
+ display:block!important;position:absolute!important;top:0!important;left:0!important;width:100%!important;height:54%!important;z-index:8!important;
+ clip-path:polygon(0 0,100% 0,50% 100%)!important;
+ background:linear-gradient(155deg,#fffdf7 0%,#f1e6d6 58%,#cdb493 100%)!important;
+ border:0!important;filter:drop-shadow(0 12px 12px #4b342455)!important;
+ transform:rotateX(0deg)!important;transform-origin:50% 0!important;transform-style:preserve-3d!important;
+ backface-visibility:visible!important;transition:transform 1.15s cubic-bezier(.2,.7,.15,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter{
+ display:block!important;position:absolute!important;left:8%!important;right:8%!important;top:7%!important;height:86%!important;z-index:2!important;
+ border:1px solid #cdbb9d!important;border-radius:2px!important;
+ background:linear-gradient(105deg,#e9dfcc,#fffdf6 22%,#f7f0e3 78%,#ded1bc)!important;
+ box-shadow:0 8px 24px #72563855,inset 0 0 0 5px #fff9!important;
+ transform:translateY(112%)!important;transition:transform .95s .5s cubic-bezier(.2,.7,.15,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter-card{
+ position:absolute!important;inset:7%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+ border:1px solid #bba77e!important;background:linear-gradient(145deg,#fffefa,#f5eee2)!important;color:#67533a!important;
+ text-align:center!important;padding:18px 12px!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter-kicker{font-size:9px!important;letter-spacing:2px!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter-card strong{font:italic clamp(20px,5vw,30px) 'Playfair Display',serif!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter-subtitle{font:italic 14px 'Playfair Display',serif!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter-date{font:11px 'DM Sans',sans-serif!important;letter-spacing:2px!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
+ display:grid!important;position:absolute!important;z-index:12!important;left:50%!important;top:53%!important;
+ width:clamp(76px,21vw,112px)!important;height:clamp(76px,21vw,112px)!important;
+ transform:translate(-50%,-50%)!important;animation:none!important;filter:drop-shadow(0 9px 12px #3b211a77)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring{
+ display:grid!important;width:100%!important;height:100%!important;border:0!important;padding:0!important;
+ background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 4px 5px #48231f66)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring svg{display:block!important;width:100%!important;height:100%!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{
+ transform:rotateX(178deg)!important;z-index:9!important;transition-delay:.18s!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{
+ transform:translateY(-13%)!important;z-index:10!important;transition-delay:.72s!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-side-left{transform:translateX(-105%) rotate(-6deg)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-side-right{transform:translateX(105%) rotate(6deg)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-bottom-fold{transform:translateY(105%)!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
+ animation:wax-seal-release .48s .05s cubic-bezier(.2,.7,.15,1) forwards!important;
+}
+@media(max-width:600px){
+ .invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{width:84vw!important;height:min(94vw,66dvh)!important}
+ .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{width:clamp(74px,22vw,98px)!important;height:clamp(74px,22vw,98px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .invite-envelope-gate.envelope-style-romantic .envelope-flap,
+ .invite-envelope-gate.envelope-style-romantic .envelope-letter,
+ .invite-envelope-gate.envelope-style-romantic .envelope-side-fold,
+ .invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{transition-duration:.01ms!important}
+}
