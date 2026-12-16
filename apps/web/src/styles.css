@@ -1333,3 +1333,53 @@
 .invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg);transform-style:preserve-3d;backface-visibility:hidden}
 .invite-envelope-gate.is-opening .envelope-letter{transform:translateY(-18%) scale(1.02);transition-delay:.18s}
 @media(prefers-reduced-motion:reduce){.envelope-photo-base,.envelope-flap,.envelope-letter,.envelope-fullscreen-paper{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* REAL FLORAL WEDDING ART — development branch only */
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
+  overflow:hidden!important;
+  isolation:isolate!important;
+  background:#f6efe4!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-photo-base{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:fill!important;opacity:1!important;filter:none!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{
+  position:absolute!important;inset:0!important;z-index:7!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:fill!important;transform-origin:50% 0!important;
+  transform:rotateX(0deg)!important;transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  transition:transform 1.05s .28s cubic-bezier(.18,.72,.16,1)!important;
+  pointer-events:none!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-flap,
+.invite-envelope-gate.envelope-style-romantic .envelope-fold{display:none!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter{z-index:5!important}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
+  z-index:12!important;left:50%!important;top:49%!important;
+  width:34%!important;height:auto!important;aspect-ratio:1!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  transform:translate(-50%,-50%)!important;animation:none!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring{
+  display:block!important;width:100%!important;height:100%!important;
+  border:0!important;padding:0!important;background:transparent!important;
+  box-shadow:none!important;filter:drop-shadow(0 5px 7px #48231f55)!important;
+}
+.envelope-photo-seal{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-photo-flap{
+  transform:rotateX(175deg)!important;z-index:7!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger,
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-ring{
+  animation:none!important;opacity:1!important;transform:translate(-50%,-50%)!important;
+}
+@media(max-width:600px){
+ .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{width:34%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{transition:none!important}
+}
