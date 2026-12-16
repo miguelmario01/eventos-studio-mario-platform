@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Allura&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap');:root{font-family:'DM Sans',sans-serif;color:#f7f0e4;background:#0b0908;font-synthesis:none}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.top{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #5a482b;position:sticky;top:0;background:#0b0908ed;z-index:4}.brand{display:flex;align-items:center;gap:10px;color:#d9ae58;letter-spacing:3px;font-family:'Playfair Display';font-size:18px}.brand small{display:block;font:9px 'DM Sans';letter-spacing:4px;color:#f6ead1}.nav{display:flex;gap:28px;color:#d9cfbf;font-size:13px}.nav a:hover{color:#e4bb68}.gold{border:0;border-radius:30px;background:linear-gradient(110deg,#b47b25,#f4d58a,#b47b25);color:#211606;padding:14px 23px;font-weight:700;display:inline-flex;gap:10px;align-items:center}.menubtn{display:none;background:none;color:#d9ae58;border:0}.hero{min-height:660px;padding:130px 9%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 50%,#4c301b 0,#17100c 35%,#0b0908 70%)}.hero:after{content:'✦';position:absolute;right:13%;top:20%;font-size:260px;color:#b17b2b18}.eyebrow,small{letter-spacing:3px;color:#d8ad5d;font-size:11px}.hero h1{font:clamp(42px,6vw,76px)/1.12 'Playfair Display';margin:28px 0}.hero em,h2 em{color:#d8ad5d;font-weight:500}.hero p{max-width:470px;color:#c7bba9;line-height:1.8;margin-bottom:30px}.proof{display:flex;gap:25px;margin-top:50px;color:#c6b99f;font-size:12px}.proof span{display:flex;align-items:center;gap:8px}.proof svg{width:16px;color:#d8ad5d}.envelope{position:absolute;right:10%;top:25%;width:32%;height:300px;border:1px solid #b98b3e;box-shadow:0 0 80px #bd852744;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e4c47f;background:linear-gradient(140deg,#4a2e17,#160f0a);transform:rotate(3deg)}.envelope svg{width:45px;height:45px;margin-bottom:20px}.envelope p{font:italic 18px 'Playfair Display'}.section{padding:100px 9%;border-top:1px solid #302517}.section h2{font:clamp(32px,4vw,52px) 'Playfair Display';max-width:700px;margin:20px 0}.section>p{color:#b9ad9c;max-width:640px;line-height:1.8}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}.cards article{padding:28px;border:1px solid #49391f;background:linear-gradient(140deg,#17120d,#0e0b08);min-height:175px}.cards article svg{color:#d8ad5d}.cards h3{font:22px 'Playfair Display'}.cards p{color:#b9ad9c;line-height:1.7;font-size:13px}.cards b,.themes span{color:#d8ad5d}.circle{border:1px solid #9e783a;background:none;color:#e1b95f;border-radius:50%;padding:9px}.themes{max-width:700px}.themes div{padding:18px 0;border-bottom:1px solid #49391f;display:flex;justify-content:space-between}.contact{display:flex;align-items:center;justify-content:space-between;gap:20px}footer{padding:35px 9%;border-top:1px solid #49391f;display:flex;align-items:center;justify-content:space-between;color:#b9ad9c;font-size:12px}footer a:last-child{display:flex;gap:8px;align-items:center}.overlay{position:fixed;inset:0;background:#000c;z-index:8;display:grid;place-items:center;padding:20px}.modal{width:min(500px,100%);background:#15100b;border:1px solid #8d6a34;padding:35px;position:relative;display:grid;gap:15px}.modal h2{font:32px 'Playfair Display';margin:0 0 10px}.modal label{display:grid;gap:7px;font-size:12px;color:#d8cbb6}.modal input,.modal select,.modal textarea{background:#090807;border:1px solid #59472b;padding:12px;color:#fff;font:inherit}.modal textarea{min-height:80px}.close{position:absolute;right:15px;top:15px;background:none;border:0;color:#d8ad5d}.modal>small:last-child{font-size:9px;letter-spacing:1px;color:#b9ad9c}.modal .gold{justify-content:center}@media(max-width:800px){.top{padding:0 5%}.nav{display:none;position:absolute;top:80px;left:0;right:0;background:#100c08;padding:25px;flex-direction:column}.nav.show{display:flex}.top>.gold{margin-left:auto;margin-right:12px;padding:10px 13px;font-size:11px}.menubtn{display:block}.hero{padding:90px 7%;min-height:620px}.envelope{position:relative;right:auto;top:auto;width:85%;height:190px;margin:50px auto 0}.proof{flex-direction:column;gap:12px}.section{padding:70px 7%}.cards{grid-template-columns:1fr}.contact,footer{align-items:flex-start;flex-direction:column}footer{gap:20px}}
 /* Visual invitation editor */
 .editor-shell{min-height:100vh;background:#0c0a08;color:#f7f0e4;padding:34px 5% 80px}.editor-head{display:flex;align-items:center;gap:28px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #49391f;padding-bottom:26px;margin-bottom:28px}.editor-head h1{font:36px 'Playfair Display';margin:8px 0}.editor-head em{color:#d8ad5d}.editor-back,.editor-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #765c31;color:#e4d4b6;padding:11px 15px;border-radius:5px}.editor-actions{display:flex;gap:9px;flex-wrap:wrap}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.editor-panel{border:1px solid #49391f;background:#15110c;padding:25px}.editor-panel h2{font:25px 'Playfair Display';margin:12px 0 22px}.editor-panel>label{display:grid;gap:7px;margin:13px 0;color:#cfc2ad;font-size:12px}.editor-panel input,.editor-panel textarea,.add-section select{width:100%;background:#090807;border:1px solid #58472e;padding:12px;color:#f8edda;font:inherit}.editor-panel textarea{min-height:100px;resize:vertical}.theme-picker{display:grid;grid-template-columns:1fr 1fr;gap:9px}.theme-picker button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px;background:#0c0a08;border:1px solid #42341f;color:#e5d7bd}.theme-picker button.selected{border-color:#e0b85f;box-shadow:0 0 0 1px #e0b85f}.theme-swatch{width:35px;height:35px;border-radius:4px;background:linear-gradient(135deg,#fff2d8,#b88a42)}.swatch-1{background:linear-gradient(135deg,#171313,#bb8c44)}.swatch-2{background:linear-gradient(135deg,#eac8d2,#a45b6e)}.swatch-3{background:linear-gradient(135deg,#31533d,#c8a76b)}.swatch-4{background:linear-gradient(135deg,#20202a,#e0bb66)}.swatch-5{background:linear-gradient(135deg,#123c75,#e4bd6c)}.editor-preview{margin-top:25px;min-height:220px;padding:30px 20px;border:1px solid #9c773d;background:radial-gradient(circle at center,#493018,#100b07 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}.editor-preview span,.editor-preview small{font-size:9px;letter-spacing:2px;color:#d8ad5d}.editor-preview b{font:30px 'Playfair Display';color:#f4dfb4}.editor-preview em{font:italic 17px 'Playfair Display';color:#d8ad5d}.editor-sections{grid-column:1/-1}.editor-sections>p{color:#b9ad9c;font-size:13px}.section-config{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #392d1c}.section-config>svg{color:#947a50}.section-config>input{flex:1;min-width:0}.section-config button{background:none;border:0;color:#bc8e56}.toggle{font-size:11px;color:#c8b99e;white-space:nowrap}.toggle input{width:auto}.add-section{display:flex;gap:10px;margin-top:18px}.add-section select{max-width:280px}.editor-success{color:#b6d9a6}.invite-page{--invite-gold:#d9ad58;min-height:100vh;background:radial-gradient(ellipse at top,#3a2818,#0b0806 65%);color:#f4ead8;padding:35px 18px 70px;position:relative;overflow:hidden}.invite-page.invite-black-luxury,.invite-page.invite-black-gold{background:radial-gradient(ellipse at top,#30251b,#080707 70%)}.invite-page.invite-rose-elegance{background:radial-gradient(ellipse at top,#623d45,#1a0f13 70%)}.invite-page.invite-african-wedding{background:radial-gradient(ellipse at top,#49301b,#100c08 70%)}.invite-home{display:flex;gap:8px;align-items:center;max-width:800px;margin:0 auto 22px;color:#d5b878;font-size:12px}.invite-card{position:relative;max-width:760px;margin:auto;padding:65px 8%;text-align:center;border:1px solid #9a763d;background:linear-gradient(150deg,#17100beF,#080706f5);box-shadow:0 20px 100px #0009}.invite-crown{font-size:45px;color:#e3bd70}.invite-card>small{font-size:10px;letter-spacing:4px}.invite-rule{height:1px;max-width:300px;background:linear-gradient(90deg,transparent,#c69b50,transparent);margin:25px auto}.invite-welcome{font:italic 18px 'Playfair Display';color:#d8c9ac}.invite-card h1{font:clamp(36px,7vw,66px) 'Playfair Display';color:#e5bd6b;margin:16px 0}.invite-card h2{font:italic 22px 'Playfair Display';color:#f4e6cc}.invite-description{max-width:540px;margin:20px auto;color:#cdbfa8;line-height:1.8}.invite-details{display:grid;gap:17px;max-width:480px;margin:35px auto}.invite-details div{display:flex;justify-content:center;align-items:center;gap:12px;color:#e5d7bf}.invite-details svg{color:#d8ad5d;flex-shrink:0}.invite-map{display:inline-block;border:1px solid #9b783e;padding:11px 22px;color:#e3bd70}.invite-section{padding:16px 0;border-bottom:1px solid #45351f}.invite-section h3{font:22px 'Playfair Display';color:#e4bd6d}.invite-section p{color:#cdbfa8;line-height:1.7}.invite-heart{margin:25px;color:#d9ad58}.invite-state{min-height:100vh;background:#100c08;color:#f5e8d1;display:grid;place-content:center;text-align:center;padding:25px}
 @media(max-width:800px){.editor-shell{padding:22px 4% 60px}.editor-head{align-items:flex-start}.editor-head>div:nth-child(2){order:-1;width:100%}.editor-grid{grid-template-columns:1fr}.editor-sections{grid-column:auto}.editor-actions{width:100%}.editor-actions button{flex:1;justify-content:center}.section-config{gap:7px}.section-config input{padding:9px}.toggle{font-size:10px}.invite-card{padding:45px 7%}.invite-details div{font-size:13px}}
@@ -475,10 +474,6 @@
   .hero p{font-size:13px;line-height:1.6}
   .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px;font-size:10px}
   .proof span{min-width:0}
-  .envelope{width:68%;height:135px;margin:24px auto 0}
-  .envelope>svg{width:28px;height:28px;margin-bottom:8px}
-  .envelope>b{font-size:10px}
-  .envelope p{font-size:13px;margin:6px}
   .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
   .contact>.gold{padding:9px 11px;font-size:10px}
   footer{padding:22px 5%;gap:12px;font-size:10px}
@@ -574,56 +569,12 @@
 .invite-music-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 35%,#49351f 0,#17100b 48%,#090706 100%);color:#f8edda;text-align:center}.invite-music-gate-card{width:min(100%,420px);padding:38px 28px;border:1px solid #9b783e;border-radius:22px;background:linear-gradient(145deg,#21180f,#100c08);box-shadow:0 22px 70px #0009}.invite-music-gate-icon{width:68px;height:68px;margin:0 auto 20px;display:grid;place-items:center;border:1px solid #b88e4b;border-radius:50%;color:#e5bd6b}.invite-music-gate-eyebrow{margin:0 0 10px;color:#d8ad5d;font-size:10px;letter-spacing:3px}.invite-music-gate-card h2{margin:8px 0 14px;color:#f3d79e;font:italic 28px 'Playfair Display',serif}.invite-music-gate-card>p:not(.invite-music-gate-eyebrow){color:#d0c0a8;line-height:1.7;font-size:14px}.invite-music-gate-card button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:24px 0 14px;border:1px solid #e5bd6b;border-radius:999px;background:linear-gradient(135deg,#d8ad5d,#9b7134);color:#17100b;font-weight:700;font-size:16px;cursor:pointer}.invite-music-gate-card button:focus-visible{outline:3px solid #fff;outline-offset:4px}.invite-music-gate-card>small{color:#a99a83;font-size:11px}
 
 
-/* Biblioteca de envelopes animados */
-.editor-envelope-panel{grid-column:1/-1}.envelope-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.envelope-style-choice{display:flex;min-width:0;min-height:142px;flex-direction:column;align-items:flex-start;gap:7px;padding:14px;border:1px solid #b99a6644;border-radius:13px;background:linear-gradient(145deg,#fffdf8,#f4eee3);color:#34291c;text-align:left;cursor:pointer;transition:.2s}.envelope-style-choice:hover{transform:translateY(-2px);border-color:#b88e4b}.envelope-style-choice.selected{border:2px solid #b88e4b;box-shadow:0 5px 18px #9c753322}.envelope-style-art{display:grid;width:44px;height:44px;place-items:center;border-radius:12px;background:#e9dfce;font-size:27px}.envelope-style-choice strong{font-size:13px}.envelope-style-choice small{font-size:11px;line-height:1.45;color:#746b5f}.envelope-style-check{margin-top:auto;color:#88652e;font-size:11px;font-weight:700}.invite-envelope-gate{background:radial-gradient(circle at 50% 38%,#57452e 0,#17100b 52%,#090706 100%)}.invite-envelope-card{position:relative;overflow:hidden;isolation:isolate}.envelope-art{position:relative;width:min(100%,270px);height:154px;margin:0 auto 28px;display:grid;place-items:center;overflow:hidden;border:1px solid #d7b66f;border-radius:12px;background:linear-gradient(145deg,#f8edda,#c9a66c);box-shadow:0 15px 35px #0006;animation:envelope-float 3s ease-in-out infinite}.envelope-art:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.5%,#b18c53 50%,transparent 50.7%),linear-gradient(220deg,transparent 49.5%,#d7bd8e 50%,transparent 50.7%);opacity:.85}.envelope-art:after{content:"";position:absolute;inset:0 0 auto;height:65%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#fff5df,#c8a66d);transform-origin:top;animation:envelope-flap 1.1s ease-in-out both}.envelope-seal{position:relative;z-index:2;display:grid;width:43px;height:43px;place-items:center;border:2px solid #f3d99e;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9b86e,#795022);color:#fff0ce;font-size:23px;box-shadow:0 3px 10px #0004}.envelope-decoration{position:absolute;z-index:3;top:12px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:5px}.invite-envelope-gate .invite-music-gate-card{animation:envelope-reveal .7s ease both}.envelope-style-romantic .envelope-art{background:linear-gradient(145deg,#fff0f1,#d9aab7);border-color:#e7b6c2}.envelope-style-romantic .envelope-seal{background:radial-gradient(circle at 35% 30%,#e7a6b8,#9c455d)}.envelope-style-luxury .envelope-art{background:linear-gradient(145deg,#3b3028,#090807);border-color:#c7a15b}.envelope-style-luxury .envelope-art:after{background:linear-gradient(145deg,#51402e,#17100b)}.envelope-style-minimal .envelope-art{background:#f7f7f4;border-color:#d7d7d0}.envelope-style-minimal .envelope-art:after{background:#ecece7}.envelope-style-3d .envelope-art{box-shadow:0 20px 0 -8px #8e6c3c,0 27px 35px #0007;transform:perspective(500px) rotateX(5deg)}.envelope-style-royal .envelope-art{background:linear-gradient(145deg,#651f35,#270d19);border-color:#e4c27a}.envelope-style-royal .envelope-art:after{background:linear-gradient(145deg,#7b2c43,#3d1423)}.envelope-style-kids-cartoons,.envelope-style-kids-heroes,.envelope-style-kids-space,.envelope-style-kids-dinosaurs,.envelope-style-kids-princess,.envelope-style-kids-cars,.envelope-style-kids-ocean,.envelope-style-kids-jungle{background:radial-gradient(circle at 50% 30%,#fff5bb 0,#b9e9ff 55%,#9bd5c5 100%);color:#24334b}.envelope-style-kids-cartoons .invite-music-gate-card,.envelope-style-kids-heroes .invite-music-gate-card,.envelope-style-kids-space .invite-music-gate-card,.envelope-style-kids-dinosaurs .invite-music-gate-card,.envelope-style-kids-princess .invite-music-gate-card,.envelope-style-kids-cars .invite-music-gate-card,.envelope-style-kids-ocean .invite-music-gate-card,.envelope-style-kids-jungle .invite-music-gate-card{border:3px solid #fff;border-radius:28px;background:linear-gradient(145deg,#fffdf0,#e5f6ff);box-shadow:0 20px 60px #426d8c55;color:#25334a}.envelope-style-kids-cartoons .envelope-art,.envelope-style-kids-heroes .envelope-art,.envelope-style-kids-space .envelope-art,.envelope-style-kids-dinosaurs .envelope-art,.envelope-style-kids-princess .envelope-art,.envelope-style-kids-cars .envelope-art,.envelope-style-kids-ocean .envelope-art,.envelope-style-kids-jungle .envelope-art{width:min(100%,300px);height:170px;border:3px solid #fff;border-radius:22px;background:linear-gradient(135deg,#ffcf72,#ff8fb0 48%,#76d6ed);box-shadow:0 12px 24px #426d8c33}.envelope-style-kids-heroes .envelope-art{background:linear-gradient(135deg,#f94d4d,#f8c94f 52%,#397de5)}.envelope-style-kids-space .envelope-art{background:linear-gradient(135deg,#172c67,#784ac4 55%,#37bde0)}.envelope-style-kids-dinosaurs .envelope-art,.envelope-style-kids-jungle .envelope-art{background:linear-gradient(135deg,#8fdc8a,#e9d66f 55%,#6cc8a0)}.envelope-style-kids-princess .envelope-art{background:linear-gradient(135deg,#f9c7ed,#c8a4ff 55%,#8bcaf7)}.envelope-style-kids-cars .envelope-art{background:linear-gradient(135deg,#ff9b55,#ffe36c 55%,#67baf4)}.envelope-style-kids-ocean .envelope-art{background:linear-gradient(135deg,#75d9ee,#398ec9 55%,#9be7ce)}.envelope-style-kids-heroes .envelope-seal{background:#e83c3c;border:3px solid #ffdc63}.envelope-style-kids-heroes .invite-music-gate-card h2,.envelope-style-kids-cartoons .invite-music-gate-card h2,.envelope-style-kids-space .invite-music-gate-card h2,.envelope-style-kids-dinosaurs .invite-music-gate-card h2,.envelope-style-kids-princess .invite-music-gate-card h2,.envelope-style-kids-cars .invite-music-gate-card h2,.envelope-style-kids-ocean .invite-music-gate-card h2,.envelope-style-kids-jungle .invite-music-gate-card h2{color:#36537a;font-style:normal;font-weight:800}.envelope-style-kids-heroes .invite-music-gate-card button,.envelope-style-kids-cartoons .invite-music-gate-card button,.envelope-style-kids-space .invite-music-gate-card button,.envelope-style-kids-dinosaurs .invite-music-gate-card button,.envelope-style-kids-princess .invite-music-gate-card button,.envelope-style-kids-cars .invite-music-gate-card button,.envelope-style-kids-ocean .invite-music-gate-card button,.envelope-style-kids-jungle .invite-music-gate-card button{border:0;background:linear-gradient(100deg,#ffcf63,#ff8cae,#79c9ee);color:#24334b}.envelope-style-kids-heroes .envelope-art:after,.envelope-style-kids-cartoons .envelope-art:after,.envelope-style-kids-space .envelope-art:after,.envelope-style-kids-dinosaurs .envelope-art:after,.envelope-style-kids-princess .envelope-art:after,.envelope-style-kids-cars .envelope-art:after,.envelope-style-kids-ocean .envelope-art:after,.envelope-style-kids-jungle .envelope-art:after{background:linear-gradient(145deg,#ffffffd9,#d9f0ffbb)}@keyframes envelope-float{0%,100%{translate:0 0}50%{translate:0 -7px}}@keyframes envelope-flap{0%{transform:rotateX(0deg)}100%{transform:rotateX(0deg)}}@keyframes envelope-reveal{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:600px){.envelope-style-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.envelope-style-choice{min-height:135px;padding:12px}.envelope-style-choice strong{font-size:12px}.envelope-style-choice small{font-size:11px}.invite-envelope-card{padding:28px 18px}.envelope-art{height:140px}}
 
-/* Envelopes imersivos de ecrã inteiro; selo como único controlo */
-.invite-envelope-gate{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;min-height:100vh!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;overflow:hidden!important;background:#17100c!important}.envelope-atmosphere{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#80623c 0,#3d2a1c 54%,#120d09 100%)}.envelope-atmosphere:before,.envelope-atmosphere:after{content:"";position:absolute;inset:-35%;background-image:radial-gradient(circle,#f8d99a 0 1px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 2px);background-size:67px 73px,103px 97px;background-position:0 0,35px 25px;opacity:.48;animation:envelope-stars-drift 24s linear infinite}.envelope-atmosphere:after{opacity:.24;animation-duration:38s;animation-direction:reverse}.envelope-illustration{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 9px #0002);animation:envelope-side-float 7s ease-in-out infinite}.envelope-fullscreen-paper{position:absolute;inset:5.5% 3.5%;overflow:hidden;border:2px solid #d8b779;border-radius:22px;background:linear-gradient(145deg,#f7e8c9,#d8b783 48%,#b98d57);box-shadow:0 25px 90px #0009,inset 0 0 0 7px #fff3,inset 0 0 70px #76502b55;transition:transform 1.15s cubic-bezier(.2,.7,.15,1),opacity .9s}.envelope-fullscreen-paper:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff0 0 17px,#fff2 18px 19px),radial-gradient(ellipse at 50% 20%,#fff8,transparent 60%);pointer-events:none}.envelope-flap{position:absolute;z-index:3;top:-1px;left:0;width:100%;height:55%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#fff1d3,#d4ae73);border-bottom:2px solid #a77d43;filter:drop-shadow(0 8px 8px #6e4b2855);transform-origin:top;transition:transform 1.1s cubic-bezier(.2,.7,.15,1)}.envelope-fold{position:absolute;inset:38% 0 0;background:linear-gradient(35deg,#b88d55 0 49.7%,transparent 50%),linear-gradient(-35deg,#c49a62 0 49.7%,transparent 50%);opacity:.65}.envelope-letter{position:absolute;z-index:1;left:10%;right:10%;top:22%;height:65%;border:1px solid #fff8;border-radius:12px;background:linear-gradient(#fff9e9,#f2dfbd);box-shadow:0 0 30px #62411d33;transform:translateY(38%);transition:transform 1.1s .1s cubic-bezier(.2,.7,.15,1)}.envelope-seal-trigger{position:absolute;z-index:5;left:50%;top:49%;transform:translate(-50%,-50%);width:clamp(94px,22vw,150px);height:clamp(94px,22vw,150px);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;filter:drop-shadow(0 12px 18px #3d210b88);animation:seal-pulse 2.2s ease-in-out infinite}.envelope-seal-ring{width:100%;height:100%;display:grid;place-items:center;border:5px double #fff0c2;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f9df9b,#b77a2e 58%,#75441e);box-shadow:inset 0 0 0 5px #805020,inset 0 0 20px #fff8,0 0 0 8px #f4d99a66;color:#fff1bd}.envelope-seal-ring svg{width:58%;height:58%;filter:drop-shadow(0 2px 2px #54300c)}.envelope-seal-trigger:focus-visible{outline:4px solid white;outline-offset:12px}.envelope-particle{position:absolute;z-index:2;width:13px;height:13px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 22px 8px #ffe6a366;animation:envelope-particle-float 5s ease-in-out infinite}.particle-one{left:12%;top:25%}.particle-two{right:13%;top:32%;animation-delay:-1.5s}.particle-three{left:19%;bottom:19%;animation-delay:-2.8s}.particle-four{right:18%;bottom:23%;animation-delay:-.7s}.invite-envelope-gate.envelope-style-romantic .envelope-atmosphere{background:radial-gradient(ellipse at center,#f7c6d2,#9c526e 58%,#381d31)}.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{background:linear-gradient(145deg,#fff0f1,#e9b7c5 48%,#bd778e);border-color:#ffe0e7}.invite-envelope-gate.envelope-style-luxury .envelope-atmosphere{background:radial-gradient(ellipse at center,#6d5734,#18130e 65%)}.invite-envelope-gate.envelope-style-luxury .envelope-fullscreen-paper{background:linear-gradient(145deg,#3b3028,#090807 55%,#6d512b);border-color:#d7b76d}.invite-envelope-gate.envelope-style-luxury .envelope-flap{background:linear-gradient(145deg,#6d5535,#17110c)}.invite-envelope-gate.envelope-style-royal .envelope-atmosphere{background:radial-gradient(ellipse at center,#80334b,#240d1a 70%)}.invite-envelope-gate.envelope-style-royal .envelope-fullscreen-paper{background:linear-gradient(145deg,#742d43,#341322 60%,#9a6a35);border-color:#e5c77c}.invite-envelope-gate.envelope-style-minimal .envelope-atmosphere{background:linear-gradient(135deg,#e9e9e3,#a8aaa6)}.invite-envelope-gate.envelope-style-minimal .envelope-fullscreen-paper{background:linear-gradient(145deg,#fff,#e7e7e0);border-color:#c7c7be}.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-atmosphere{background:linear-gradient(145deg,#73c9e8,#9ee3c7 48%,#ffe08a)}.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-atmosphere:before{background-image:radial-gradient(circle,#fff 0 3px,transparent 4px),radial-gradient(circle,#ffe16a 0 4px,transparent 5px);background-size:80px 85px,120px 110px;opacity:.75}.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-fullscreen-paper{inset:4% 2.5%;border:5px solid white;border-radius:30px;background:linear-gradient(145deg,#fff1b9,#ffc3dc 48%,#9de4f1);box-shadow:0 25px 90px #255b8c55,inset 0 0 0 7px #fff8}.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-flap{background:linear-gradient(145deg,#fff9dc,#8edbf0);border-color:#fff}.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-seal-ring{background:radial-gradient(circle at 32% 25%,#fff4a8,#ff8d9e 58%,#627fe0);border-color:#fff;box-shadow:inset 0 0 0 5px #fff8,inset 0 0 20px #fff8,0 0 0 8px #fff9;color:#fff}.invite-envelope-gate.envelope-style-kids-heroes .envelope-atmosphere{background:linear-gradient(135deg,#f45e68,#ffcf58 48%,#397ee0)}.invite-envelope-gate.envelope-style-kids-space .envelope-atmosphere{background:radial-gradient(ellipse at 50% 45%,#6956bd,#17265d 72%)}.invite-envelope-gate.envelope-style-kids-dinosaurs .envelope-atmosphere,.invite-envelope-gate.envelope-style-kids-jungle .envelope-atmosphere{background:linear-gradient(145deg,#91d989,#d7e878 48%,#50b98d)}.invite-envelope-gate.envelope-style-kids-princess .envelope-atmosphere{background:linear-gradient(145deg,#f6bce5,#bda2f4 48%,#80d6f0)}.invite-envelope-gate.envelope-style-kids-cars .envelope-atmosphere{background:linear-gradient(145deg,#ff9b55,#ffe36c 48%,#67baf4)}.invite-envelope-gate.envelope-style-kids-ocean .envelope-atmosphere{background:linear-gradient(145deg,#83e3ee,#398ec9 55%,#9be7ce)}.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg);z-index:6}.invite-envelope-gate.is-opening .envelope-letter{transform:translateY(-8%)}.invite-envelope-gate.is-opening .envelope-fullscreen-paper{transform:perspective(1200px) rotateX(-9deg) scale(1.06);opacity:.15}.invite-envelope-gate.is-opening .envelope-seal-trigger{animation:seal-burst .55s ease forwards}.invite-envelope-gate.is-opening .envelope-atmosphere:before{animation:envelope-stars-burst .9s ease forwards}@keyframes envelope-stars-drift{from{transform:translateY(0)}to{transform:translateY(-150px)}}@keyframes envelope-side-float{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes envelope-particle-float{0%,100%{transform:translateY(0) scale(.8);opacity:.45}50%{transform:translateY(-30px) scale(1.2);opacity:1}}@keyframes seal-pulse{0%,100%{scale:1}50%{scale:1.08}}@keyframes seal-burst{to{transform:translate(-50%,-50%) scale(2.4);opacity:0}}@keyframes envelope-stars-burst{to{transform:scale(1.5);opacity:0}}@media(max-width:600px){.envelope-fullscreen-paper{inset:3% 2%;border-radius:18px}.envelope-seal-trigger{width:112px;height:112px}}
 
 
 /* Convite aberto em apresentação editorial de ecrã inteiro, inspirado na referência enviada */
-.invite-page-envelope-mode{padding:0!important;min-height:100dvh;background:#f8f6f1!important;color:#26211c!important;overflow-x:hidden}
-.invite-page-envelope-mode .invite-glow{display:none}
-.invite-page-envelope-mode .invite-toolbar{position:fixed;z-index:100;top:12px;left:12px;right:12px;max-width:none;margin:0;pointer-events:none}
-.invite-page-envelope-mode .invite-toolbar>*{pointer-events:auto}
-.invite-page-envelope-mode .invite-toolbar .invite-home{width:38px;height:38px;overflow:hidden;white-space:nowrap;flex:0 0 38px;border-radius:50%;background:#17110dcc;backdrop-filter:blur(8px);padding:0;justify-content:center;color:#fff}
-.invite-page-envelope-mode .invite-toolbar .invite-home{font-size:0}
-.invite-page-envelope-mode .invite-toolbar .invite-home svg{flex:0 0 16px}
-.invite-page-envelope-mode .invite-music-toggle{background:#17110dcc;color:#f0d49b;border-color:#d7b56c}
-.invite-card-envelope-open{width:100%;max-width:none;min-height:100dvh;margin:0;padding:0 0 54px;border:0;border-radius:0;box-shadow:none;background:#fff;color:#29231f;text-align:center;overflow:hidden}
-.invite-card-envelope-open .invite-cover{position:relative;width:100%;height:62dvh;min-height:390px;max-height:720px;margin:0 0 0;border:0;background:#d7c5a8;overflow:hidden}
-.invite-card-envelope-open .invite-cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent 0%,#fff8 35%,#fff 88%);pointer-events:none}
-.invite-card-envelope-open .invite-cover img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.invite-card-envelope-open .invite-cover-content{position:absolute;z-index:2;inset:auto 7% 7%;color:#29231f;text-align:center}
-.invite-card-envelope-open .invite-cover-content small{color:#4b4038;letter-spacing:2px}
-.invite-card-envelope-open .invite-cover-content p{color:#65594f}
-.invite-card-envelope-open .invite-cover-content h1{color:#29231f;font-size:clamp(30px,7vw,54px);margin:8px 0}
-.invite-card-envelope-open .invite-cover-content h2{color:#51463e}
-.invite-card-envelope-open .invite-cover-date{color:#51463e}
-.invite-card-envelope-open>.invite-crown{margin-top:12px;color:#a77d43;font-size:30px}
-.invite-card-envelope-open>small{display:block;color:#8d714b;letter-spacing:2.5px}
-.invite-card-envelope-open .invite-rule{background:linear-gradient(90deg,transparent,#c9a66e,transparent);margin:18px auto}
-.invite-card-envelope-open .invite-welcome{color:#6e5b4a;font-size:15px}
-.invite-card-envelope-open h1,.invite-card-envelope-open h2{color:#302720}
-.invite-card-envelope-open .invite-description{color:#5b5148}
-.invite-card-envelope-open .invite-details{margin:24px auto;color:#3f352d}
-.invite-card-envelope-open .invite-details div{color:#3f352d}
-.invite-card-envelope-open .invite-details svg{color:#a77d43}
-.invite-card-envelope-open .invite-section,.invite-card-envelope-open .invite-gallery{color:#40372f}
-.invite-card-envelope-open .invite-section h3,.invite-card-envelope-open .invite-gallery h3{color:#6e512c}
-.invite-card-envelope-open .invite-heart{color:#a77d43}
-.invite-card-envelope-open .invite-map{border-color:#b28c54;color:#795b32}
-.invite-envelope-gate.envelope-style-classic .envelope-atmosphere,.invite-envelope-gate.envelope-style-luxury .envelope-atmosphere{background:radial-gradient(ellipse at center,#cda982 0,#8d6552 62%,#5b4036 100%)}
-.invite-envelope-gate.envelope-style-classic .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-luxury .envelope-fullscreen-paper{inset:0;border:0;border-radius:0;background-color:#ead8b9;background-image:repeating-linear-gradient(18deg,#fff0 0 5px,#9b70421a 6px 7px),repeating-linear-gradient(102deg,#fff0 0 8px,#fff8 9px 10px),radial-gradient(ellipse at 50% 45%,#fff4df 0,#e9d2ad 68%,#c9a477 100%);box-shadow:inset 0 0 70px #79502b44}
-.invite-envelope-gate.envelope-style-classic .envelope-fullscreen-paper:before,.invite-envelope-gate.envelope-style-luxury .envelope-fullscreen-paper:before{background:linear-gradient(42deg,transparent 49.6%,#9d774c77 49.8%,#fff8 50%,transparent 50.5%),linear-gradient(-42deg,transparent 49.6%,#9d774c66 49.8%,#fff8 50%,transparent 50.5%),repeating-linear-gradient(0deg,#fff0 0 3px,#8b684018 4px 5px)}
-.invite-envelope-gate.envelope-style-classic .envelope-flap,.invite-envelope-gate.envelope-style-luxury .envelope-flap{height:52%;background:linear-gradient(145deg,#fff1d8,#d7b98d 75%);filter:drop-shadow(0 12px 12px #75502d66)}
-.invite-envelope-gate.envelope-style-classic .envelope-fold,.invite-envelope-gate.envelope-style-luxury .envelope-fold{inset:0;background:linear-gradient(35deg,transparent 49.4%,#9a714a66 49.8%,#fff5 50%,transparent 50.6%),linear-gradient(-35deg,transparent 49.4%,#9a714a66 49.8%,#fff5 50%,transparent 50.6%)}
-@media(max-width:600px){.invite-card-envelope-open .invite-cover{height:58dvh;min-height:350px}.invite-card-envelope-open{padding-bottom:38px}.invite-card-envelope-open .invite-cover img{object-position:center 30%}}
-@media(min-width:601px){.invite-card-envelope-open{max-width:760px;min-height:100vh;margin:0 auto;box-shadow:0 0 55px #0001}.invite-page-envelope-mode{background:#e8ded1!important}.invite-card-envelope-open .invite-cover{height:58vh}}
 
 
-/* Envelope físico de luxo: três dobras reais, papel texturado e aba com profundidade */
-.invite-envelope-gate .envelope-fullscreen-paper{
   overflow:hidden;
   background-color:#ead8b9;
   background-image:
@@ -633,35 +584,28 @@
     linear-gradient(145deg,#f8edda 0%,#e8d3ae 52%,#c9a477 100%);
   box-shadow:inset 0 0 0 1px #fff8,inset 0 0 90px #80572c44,0 28px 90px #160d08aa;
 }
-.invite-envelope-gate .envelope-fullscreen-paper:before{
   z-index:1;
   background:
     repeating-linear-gradient(0deg,transparent 0 4px,#805a3210 5px 6px),
     linear-gradient(90deg,#fff5,transparent 12%,transparent 88%,#79512b22);
 }
-.invite-envelope-gate .envelope-fold{
   position:absolute;inset:0;z-index:2;overflow:hidden;
   background:none;opacity:1;pointer-events:none;
 }
-.invite-envelope-gate .envelope-side-fold{
   position:absolute;top:35%;bottom:0;width:52%;
   filter:drop-shadow(0 -5px 8px #76502b22);
 }
-.invite-envelope-gate .envelope-side-left{
   left:0;clip-path:polygon(0 0,100% 50%,0 100%);
   background:linear-gradient(110deg,#f7e8ca 0%,#dfc092 68%,#c6a071 100%);
 }
-.invite-envelope-gate .envelope-side-right{
   right:0;clip-path:polygon(100% 0,0 50%,100% 100%);
   background:linear-gradient(250deg,#f8ebd0 0%,#ddbd8e 68%,#bd925e 100%);
 }
-.invite-envelope-gate .envelope-bottom-fold{
   position:absolute;left:0;right:0;bottom:0;height:66%;
   clip-path:polygon(0 100%,50% 0,100% 100%);
   background:linear-gradient(180deg,#f6e5c5 0%,#e2c79d 58%,#c49b68 100%);
   filter:drop-shadow(0 -7px 12px #6d492733);
 }
-.invite-envelope-gate .envelope-flap{
   z-index:4;height:54%;
   clip-path:polygon(0 0,100% 0,50% 100%);
   background:linear-gradient(155deg,#fff5df 0%,#e8d1a8 58%,#c7a071 100%);
@@ -669,47 +613,15 @@
   filter:drop-shadow(0 13px 13px #62401f66);
   backface-visibility:visible;
 }
-.invite-envelope-gate .envelope-seal-trigger{z-index:7}
-.invite-envelope-gate .envelope-seal-ring{
   border:5px double #fff0c2;
   background:radial-gradient(circle at 30% 22%,#f9e6b5 0%,#d4a653 43%,#9b6429 76%,#70431e 100%);
   box-shadow:inset 0 0 0 5px #815326,inset 0 0 22px #fff9,0 0 0 8px #f4d99a66,0 10px 25px #44270d77;
   text-shadow:0 2px 2px #593512;
 }
-.invite-envelope-gate.is-opening .envelope-side-left{transform:translateX(-105%) rotate(-8deg);transition:transform .9s ease}
-.invite-envelope-gate.is-opening .envelope-side-right{transform:translateX(105%) rotate(8deg);transition:transform .9s ease}
-.invite-envelope-gate.is-opening .envelope-bottom-fold{transform:translateY(105%);transition:transform .9s ease}
-.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg);transition:transform 1.1s cubic-bezier(.2,.7,.15,1)}
-.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{background-image:repeating-linear-gradient(17deg,transparent 0 6px,#9c526e18 7px 8px),linear-gradient(145deg,#fff0f1,#e9b7c5 52%,#bd778e)}
-.invite-envelope-gate.envelope-style-royal .envelope-fullscreen-paper{background-image:repeating-linear-gradient(17deg,transparent 0 6px,#e5c77c18 7px 8px),linear-gradient(145deg,#f0d4d8,#8d4054 55%,#4b1d2b)}
-.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-side-left{background:linear-gradient(110deg,#fff9dc,#ffc6d9)}
-.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-side-right{background:linear-gradient(250deg,#fff9dc,#9de4f1)}
-.invite-envelope-gate[class*="envelope-style-kids-"] .envelope-bottom-fold{background:linear-gradient(180deg,#fff0b8,#ffc4d9 60%,#9de4f1)}
 @media(prefers-reduced-motion:reduce){
- .invite-envelope-gate .envelope-side-fold,.invite-envelope-gate .envelope-bottom-fold,.invite-envelope-gate .envelope-flap{transition:none!important}
 }
 
 
-/* Galeria de 15 envelopes: papel com profundidade, dobras e lacre de cera */
-.envelope-themes-shell{padding:0;display:flex;min-height:100vh;background:#0c0a08}
-.envelope-themes-main{min-width:0;flex:1;padding:34px clamp(18px,3vw,48px) 70px}
-.envelope-themes-main .admin-head{align-items:flex-start}
-.envelope-themes-main .admin-head p{color:#b9ad9c;max-width:560px;line-height:1.6}
-.envelope-theme-toolbar{display:grid;gap:18px;margin:24px 0}
-.envelope-theme-toolbar label{display:grid;gap:8px;max-width:420px;color:#d8cbb6;font-size:12px}
-.envelope-theme-toolbar select{background:#090807;border:1px solid #59472b;padding:13px;color:#fff;border-radius:8px}
-.envelope-theme-filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
-.envelope-theme-filters button{white-space:nowrap;border:1px solid #59472b;background:#15100b;color:#cdbd9e;border-radius:30px;padding:8px 13px;font-size:11px}
-.envelope-theme-filters button.active{background:#d8ad5d;color:#211606;border-color:#d8ad5d}
-.envelope-theme-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
-.envelope-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.envelope-theme-card{border:1px solid #49391f;background:#14100c;border-radius:12px;overflow:hidden;min-width:0}
-.envelope-theme-card.is-selected{border-color:#e1bd72;box-shadow:0 0 0 1px #e1bd7244}
-.envelope-theme-card-preview{display:block;width:100%;padding:0;border:0;background:#201810;overflow:hidden}
-.theme-envelope-art{position:relative;display:grid;place-items:center;min-height:205px;height:205px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--paper),white 25%),#15100d 80%);perspective:900px}
-.theme-envelope-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#fff2,transparent 70%)}
-.theme-envelope-paper{position:relative;width:72%;height:76%;border:1px solid color-mix(in srgb,var(--ink),white 20%);border-radius:5px;overflow:hidden;background:repeating-linear-gradient(12deg,transparent 0 5px,#0000000a 6px 7px),linear-gradient(145deg,var(--shine),var(--paper) 45%,color-mix(in srgb,var(--paper),var(--ink) 18%));box-shadow:0 17px 35px #0009,inset 0 0 0 4px #ffffff28,inset 0 -15px 25px #00000016;transform:rotate(-2deg);transition:transform .8s cubic-bezier(.2,.7,.15,1)}
-.theme-envelope-paper:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(90deg,#fff0 0 8px,#ffffff12 9px 10px),linear-gradient(90deg,#00000010,transparent 16%,transparent 84%,#00000014)}
 .theme-paper-letter{position:absolute;z-index:1;left:12%;right:12%;top:8%;height:88%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#fffdf5,#e9dfcc);color:#6d5739;box-shadow:0 0 15px #0002;transition:transform .9s .1s}
 .theme-paper-letter span{font:8px 'DM Sans';letter-spacing:2px}
 .theme-paper-letter b{font:italic 15px 'Playfair Display';font-weight:500}
@@ -730,145 +642,15 @@
 .ornament-stars span{color:#f4dc91}.ornament-cloud span{color:#fff}
 .ornament-minimal{opacity:.22}.ornament-geo span{font-size:25px}
 .theme-art-caption{position:absolute;bottom:8px;color:#fff9;font:8px 'DM Sans';letter-spacing:3px}
-.theme-envelope-art.is-open .theme-paper-flap{transform:rotateX(180deg)}
-.theme-envelope-art.is-open .theme-paper-left{transform:translateX(-105%) rotate(-8deg);transition:transform .8s}
-.theme-envelope-art.is-open .theme-paper-right{transform:translateX(105%) rotate(8deg);transition:transform .8s}
-.theme-envelope-art.is-open .theme-paper-bottom{transform:translateY(110%);transition:transform .8s}
-.theme-envelope-art.is-open .theme-paper-letter{transform:translateY(-12%);transition:transform .8s .1s}
-.envelope-theme-card-info{padding:14px;display:grid;gap:12px}
-.envelope-theme-card-info small{font-size:9px;letter-spacing:2px}
-.envelope-theme-card-info h3{font:17px 'Playfair Display';margin:5px 0}
-.envelope-theme-card-info p{font-size:11px;line-height:1.5;color:#b9ad9c;margin:0;min-height:48px}
-.envelope-theme-card-actions{display:flex;gap:8px}
-.envelope-theme-card-actions button{font-size:10px;padding:9px 12px}
 .theme-selected-button{border:1px solid #d8ad5d;background:#342818;color:#f1d18b;border-radius:30px;padding:9px 12px;display:inline-flex;align-items:center;gap:6px}
-.envelope-theme-preview-panel{position:sticky;top:18px;border:1px solid #624a27;border-radius:13px;background:linear-gradient(145deg,#1d1710,#100d09);padding:18px}
-.envelope-theme-preview-panel h2{font:24px 'Playfair Display';margin:9px 0}
-.envelope-theme-preview-panel>p{color:#b9ad9c;font-size:12px;line-height:1.6}
-.envelope-theme-preview-panel .theme-envelope-art{height:250px;margin:15px 0;border-radius:8px}
-.envelope-animation-button,.envelope-save-button{width:100%;justify-content:center;margin-top:10px;font-size:12px}
-.envelope-preview-note{display:flex;gap:7px;align-items:center;color:#d5b978!important}
-.envelope-theme-message{padding:10px;border:1px solid #6d5832;border-radius:7px;color:#f1d18b!important}
-@media(max-width:1050px){.envelope-theme-layout{grid-template-columns:1fr}.envelope-theme-preview-panel{position:relative;top:auto;grid-row:1}.envelope-theme-preview-panel .theme-envelope-art{max-width:480px;margin:16px auto}}
-@media(max-width:600px){.envelope-themes-shell{display:block}.envelope-themes-shell .admin-side{display:none}.envelope-themes-main{padding:22px 14px 50px}.envelope-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.envelope-theme-card-info{padding:10px}.envelope-theme-card-info h3{font-size:14px}.envelope-theme-card-info p{font-size:10px;min-height:65px}.envelope-theme-card-actions{flex-direction:column}.envelope-theme-card-actions button{justify-content:center}.envelope-theme-card .theme-envelope-art{height:150px;min-height:150px}.theme-envelope-paper{width:80%;height:72%}.envelope-theme-preview-panel .theme-envelope-art{height:230px}}
 
 
 /* 15 acabamentos da galeria aplicados também aos convites públicos */
-.invite-envelope-gate[class*="envelope-style-"] .envelope-fullscreen-paper{background-color:var(--theme-paper,#ead8b9);background-image:repeating-linear-gradient(17deg,transparent 0 6px,#0000000d 7px 8px),repeating-linear-gradient(103deg,transparent 0 9px,#ffffff22 10px 11px),radial-gradient(ellipse at 50% 25%,#ffffff55 0,transparent 62%),linear-gradient(145deg,var(--theme-shine,#fff1d8),var(--theme-paper,#ead8b9) 52%,var(--theme-shadow,#c9a477));border-color:var(--theme-ink,#b18a50)}
-.invite-envelope-gate[class*="envelope-style-"] .envelope-flap{background:linear-gradient(155deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 58%,var(--theme-shadow,#c7a071));filter:drop-shadow(0 13px 13px #0005)}
-.invite-envelope-gate[class*="envelope-style-"] .envelope-side-left{background:linear-gradient(110deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 68%,var(--theme-shadow,#c6a071))}
-.invite-envelope-gate[class*="envelope-style-"] .envelope-side-right{background:linear-gradient(250deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 68%,var(--theme-shadow,#c6a071))}
-.invite-envelope-gate[class*="envelope-style-"] .envelope-bottom-fold{background:linear-gradient(180deg,var(--theme-shine,#fff5df),var(--theme-paper,#e8d1a8) 58%,var(--theme-shadow,#c49b68))}
-.invite-envelope-gate[class*="envelope-style-"] .envelope-seal-ring{border-color:#fff0d0;background:radial-gradient(circle at 28% 20%,var(--theme-wax-light,#e7a18f),var(--theme-wax,#a83e32) 52%,var(--theme-wax-dark,#54201b));box-shadow:inset 0 0 0 5px #0002,inset 0 0 22px #ffffff55,0 0 0 8px #ffffff25,0 10px 25px #0007;color:#fff0d0;text-shadow:0 2px 3px #0008}
-.invite-envelope-gate.envelope-style-champagne{--theme-paper:#ead7b4;--theme-shine:#f8e8c8;--theme-shadow:#a77d43;--theme-ink:#a77d43;--theme-wax:#a83e32;--theme-wax-light:#e58b78;--theme-wax-dark:#5a1c1c}
-.invite-envelope-gate.envelope-style-ivory-pearl{--theme-paper:#f2eadb;--theme-shine:#fffaf0;--theme-shadow:#b9a27b;--theme-ink:#b9a27b;--theme-wax:#b8a58a;--theme-wax-light:#e8ddc7;--theme-wax-dark:#75634b}
-.invite-envelope-gate.envelope-style-rose-garden{--theme-paper:#e9c2c5;--theme-shine:#fae8e5;--theme-shadow:#a76b78;--theme-ink:#a76b78;--theme-wax:#9f4058;--theme-wax-light:#e58ca1;--theme-wax-dark:#5b1c32}
-.invite-envelope-gate.envelope-style-botanical{--theme-paper:#c9d1bd;--theme-shine:#eef0e4;--theme-shadow:#687b5d;--theme-ink:#687b5d;--theme-wax:#536c50;--theme-wax-light:#9eb58a;--theme-wax-dark:#253d2c}
-.invite-envelope-gate.envelope-style-royal-burgundy{--theme-paper:#682c3c;--theme-shine:#9b5963;--theme-shadow:#35121d;--theme-ink:#d8b46c;--theme-wax:#6e172b;--theme-wax-light:#c45a68;--theme-wax-dark:#310a16}
-.invite-envelope-gate.envelope-style-midnight-gold{--theme-paper:#252321;--theme-shine:#5a4a32;--theme-shadow:#090807;--theme-ink:#d3b36e;--theme-wax:#9a6a2c;--theme-wax-light:#e0b96e;--theme-wax-dark:#43280e}
-.invite-envelope-gate.envelope-style-emerald{--theme-paper:#17483e;--theme-shine:#397265;--theme-shadow:#092c26;--theme-ink:#d5b36d;--theme-wax:#a56b37;--theme-wax-light:#e4b46d;--theme-wax-dark:#4c2b17}
-.invite-envelope-gate.envelope-style-blue-sky{--theme-paper:#c4d8e8;--theme-shine:#edf5fa;--theme-shadow:#668aa8;--theme-ink:#668aa8;--theme-wax:#6685a2;--theme-wax-light:#b9d4e8;--theme-wax-dark:#314e68}
-.invite-envelope-gate.envelope-style-lavender{--theme-paper:#d9cce8;--theme-shine:#f4eff9;--theme-shadow:#8f78a9;--theme-ink:#8f78a9;--theme-wax:#80619b;--theme-wax-light:#c5a9e0;--theme-wax-dark:#49345d}
-.invite-envelope-gate.envelope-style-birthday-confetti{--theme-paper:#f4c86f;--theme-shine:#fff0c6;--theme-shadow:#df785f;--theme-ink:#df785f;--theme-wax:#d84c68;--theme-wax-light:#ff9eb0;--theme-wax-dark:#7e1d3c}
-.invite-envelope-gate.envelope-style-birthday-rose{--theme-paper:#f0b9c8;--theme-shine:#ffe8ed;--theme-shadow:#b44d79;--theme-ink:#b44d79;--theme-wax:#a52e60;--theme-wax-light:#f08caf;--theme-wax-dark:#5d1638}
-.invite-envelope-gate.envelope-style-kids-rainbow{--theme-paper:#a9ddec;--theme-shine:#fff2cf;--theme-shadow:#5c91b9;--theme-ink:#5c91b9;--theme-wax:#d95b79;--theme-wax-light:#ffafbd;--theme-wax-dark:#79304a}
-.invite-envelope-gate.envelope-style-kids-jungle{--theme-paper:#b9d4a0;--theme-shine:#eaf1d8;--theme-shadow:#668b56;--theme-ink:#668b56;--theme-wax:#b66d3e;--theme-wax-light:#e8a46f;--theme-wax-dark:#63331c}
-.invite-envelope-gate.envelope-style-corporate-slate{--theme-paper:#59616a;--theme-shine:#aab1b5;--theme-shadow:#252a30;--theme-ink:#d3bd91;--theme-wax:#a27b4d;--theme-wax-light:#d6b17a;--theme-wax-dark:#50361e}
-.invite-envelope-gate.envelope-style-modern-white{--theme-paper:#f3f0e9;--theme-shine:#fffdf8;--theme-shadow:#9b8d79;--theme-ink:#9b8d79;--theme-wax:#a64d42;--theme-wax-light:#e7a095;--theme-wax-dark:#5b211d}
-.invite-envelope-gate.envelope-style-royal-burgundy .envelope-atmosphere{background:radial-gradient(ellipse at center,#7e3a4c,#1e0b12 72%)}
-.invite-envelope-gate.envelope-style-midnight-gold .envelope-atmosphere{background:radial-gradient(ellipse at center,#6b542e,#090807 72%)}
-.invite-envelope-gate.envelope-style-emerald .envelope-atmosphere{background:radial-gradient(ellipse at center,#397b68,#071b16 72%)}
-.invite-envelope-gate.envelope-style-blue-sky .envelope-atmosphere{background:radial-gradient(ellipse at center,#9fc8e4,#29475f 75%)}
-.invite-envelope-gate.envelope-style-lavender .envelope-atmosphere{background:radial-gradient(ellipse at center,#b5a0d2,#413452 75%)}
-.invite-envelope-gate.envelope-style-birthday-confetti .envelope-atmosphere{background:radial-gradient(ellipse at center,#f3bb6c,#8e4665 75%)}
-.invite-envelope-gate.envelope-style-birthday-rose .envelope-atmosphere{background:radial-gradient(ellipse at center,#f0a6c0,#65304e 75%)}
-.invite-envelope-gate.envelope-style-kids-rainbow .envelope-atmosphere{background:linear-gradient(135deg,#70c8e8,#9ee3c7 48%,#ffe08a)}
-.invite-envelope-gate.envelope-style-kids-jungle .envelope-atmosphere{background:linear-gradient(135deg,#8dcf83,#d7e878 48%,#459b6e)}
-.invite-envelope-gate.envelope-style-corporate-slate .envelope-atmosphere{background:radial-gradient(ellipse at center,#697782,#171d23 75%)}
-.invite-envelope-gate.envelope-style-modern-white .envelope-atmosphere{background:radial-gradient(ellipse at center,#b9b1a4,#37332d 75%)}
 
 
 /* Construção individual: cada tema tem proporções, aba e fecho próprios */
-.theme-envelope-art[class*="shape-"] .theme-envelope-paper{transition:all .7s ease}
-.theme-envelope-art.shape-square .theme-envelope-paper{width:67%;height:82%;aspect-ratio:1;border-radius:2px;transform:rotate(0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.theme-envelope-art.shape-square .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 48%);height:52%}
-.theme-envelope-art.shape-pocket .theme-envelope-paper{width:79%;height:68%;border-radius:12px 12px 3px 3px;transform:rotate(1deg)}
-.theme-envelope-art.shape-pocket .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);height:58%;border-radius:12px 12px 0 0}
-.theme-envelope-art.shape-euro .theme-envelope-paper{width:82%;height:62%;transform:rotate(-1deg);border-radius:2px}
-.theme-envelope-art.shape-euro .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 78%);height:66%}
-.theme-envelope-art.shape-shield .theme-envelope-paper{width:73%;height:79%;border:5px double var(--ink);border-radius:3px;transform:rotate(0)}
-.theme-envelope-art.shape-shield .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 82%);height:68%}
-.theme-envelope-art.shape-slim .theme-envelope-paper{width:88%;height:53%;border-radius:2px;transform:rotate(-3deg)}
-.theme-envelope-art.shape-slim .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 65%);height:58%}
-.theme-envelope-art.shape-booklet .theme-envelope-paper{width:68%;height:83%;border-radius:5px;transform:rotate(0);box-shadow:12px 12px 0 -5px color-mix(in srgb,var(--paper),var(--ink) 28%),0 20px 30px #0008}
-.theme-envelope-art.shape-booklet .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 100%,0 78%);height:100%;width:45%;border-right:2px solid #fff5}
-.theme-envelope-art.shape-side-open .theme-envelope-paper{width:78%;height:65%;transform:rotate(0)}
-.theme-envelope-art.shape-side-open .theme-paper-flap{clip-path:polygon(0 0,100% 0,70% 100%,0 75%);height:100%;width:55%;border-right:2px solid #fff5}
-.theme-envelope-art.shape-scallop .theme-envelope-paper{width:75%;height:75%;border-radius:20px 20px 5px 5px;transform:rotate(0)}
-.theme-envelope-art.shape-scallop .theme-paper-flap{clip-path:polygon(0 0,100% 0,94% 58%,80% 68%,65% 58%,50% 72%,35% 58%,20% 68%,6% 58%);height:65%}
-.theme-envelope-art.shape-square-pocket .theme-envelope-paper{width:68%;height:78%;border-radius:8px;transform:rotate(0)}
-.theme-envelope-art.shape-square-pocket .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);height:64%}
-.theme-envelope-art.shape-arched .theme-envelope-paper{width:74%;height:75%;border-radius:42% 42% 3px 3px / 18% 18% 3px 3px;transform:rotate(0)}
-.theme-envelope-art.shape-arched .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);height:62%;border-radius:45% 45% 0 0}
-.theme-envelope-art.shape-folder .theme-envelope-paper{width:79%;height:67%;border-radius:10px;transform:rotate(0)}
-.theme-envelope-art.shape-folder .theme-paper-flap{clip-path:polygon(0 0,72% 0,100% 25%,100% 100%,0 100%);height:100%;width:100%;border-radius:10px}
-.theme-envelope-art.shape-leaf .theme-envelope-paper{width:76%;height:73%;border-radius:4px;transform:rotate(0)}
-.theme-envelope-art.shape-leaf .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 100%);height:76%;background:radial-gradient(ellipse at 50% 15%,var(--shine),var(--paper) 70%)}
-.theme-envelope-art.shape-dl .theme-envelope-paper{width:91%;height:49%;border-radius:1px;transform:rotate(-2deg)}
-.theme-envelope-art.shape-dl .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 78%);height:75%}
-.theme-envelope-art.shape-belly-band .theme-envelope-paper{width:75%;height:75%;border-radius:3px;transform:rotate(0)}
-.theme-envelope-art.shape-belly-band:after{content:"";position:absolute;z-index:6;width:75%;height:25%;top:47%;background:linear-gradient(90deg,var(--ink),var(--shine),var(--ink));border-top:1px solid #fff9;border-bottom:1px solid #0003;box-shadow:0 4px 8px #0003}
-.theme-envelope-art.shape-belly-band .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 60%);height:55%}
-.theme-envelope-art .theme-wax-seal{z-index:9}
-.theme-envelope-art .theme-wax-seal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0008)}
-.theme-envelope-art.is-open.shape-booklet .theme-paper-flap,.theme-envelope-art.is-open.shape-side-open .theme-paper-flap{transform:translateX(115%) rotateY(65deg)}
-.theme-envelope-art.is-open.shape-folder .theme-paper-flap{transform:translateY(-110%) rotateX(80deg)}
-.theme-envelope-art.is-open.shape-belly-band:after{transform:translateX(120%);transition:transform .8s}
-.theme-envelope-art.is-open.shape-slim .theme-paper-flap{transform:rotateX(180deg)}
-.invite-envelope-gate[class*="envelope-shape-"] .envelope-fullscreen-paper{border-radius:4px}
-.invite-envelope-gate.envelope-shape-square .envelope-fullscreen-paper{inset:7% 6%;border-radius:3px}
-.invite-envelope-gate.envelope-shape-square .envelope-flap{height:49%;clip-path:polygon(0 0,100% 0,50% 48%)}
-.invite-envelope-gate.envelope-shape-pocket .envelope-fullscreen-paper{inset:16% 4%;border-radius:24px 24px 5px 5px}
-.invite-envelope-gate.envelope-shape-pocket .envelope-flap{height:59%;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);border-radius:24px 24px 0 0}
-.invite-envelope-gate.envelope-shape-euro .envelope-fullscreen-paper{inset:21% 2%;border-radius:2px}
-.invite-envelope-gate.envelope-shape-euro .envelope-flap{height:67%;clip-path:polygon(0 0,100% 0,50% 78%)}
-.invite-envelope-gate.envelope-shape-shield .envelope-fullscreen-paper{inset:8% 9%;border:7px double var(--theme-ink);border-radius:4px}
-.invite-envelope-gate.envelope-shape-shield .envelope-flap{height:70%;clip-path:polygon(0 0,100% 0,50% 82%)}
-.invite-envelope-gate.envelope-shape-slim .envelope-fullscreen-paper{inset:27% 1%;border-radius:2px}
-.invite-envelope-gate.envelope-shape-slim .envelope-flap{height:60%;clip-path:polygon(0 0,100% 0,50% 65%)}
-.invite-envelope-gate.envelope-shape-booklet .envelope-fullscreen-paper{inset:7% 14%;border-radius:8px;box-shadow:inset 0 0 0 5px #fff4,15px 16px 0 -6px var(--theme-shadow),0 28px 90px #0009}
-.invite-envelope-gate.envelope-shape-booklet .envelope-flap{left:0;right:auto;width:48%;height:100%;clip-path:polygon(0 0,100% 0,100% 100%,0 78%);transform-origin:left}
-.invite-envelope-gate.envelope-shape-side-open .envelope-fullscreen-paper{inset:17% 5%;border-radius:5px}
-.invite-envelope-gate.envelope-shape-side-open .envelope-flap{left:0;right:auto;width:58%;height:100%;clip-path:polygon(0 0,100% 0,70% 100%,0 75%);transform-origin:left}
-.invite-envelope-gate.envelope-shape-scallop .envelope-fullscreen-paper{inset:11% 8%;border-radius:28px 28px 4px 4px}
-.invite-envelope-gate.envelope-shape-scallop .envelope-flap{height:66%;clip-path:polygon(0 0,100% 0,94% 58%,80% 68%,65% 58%,50% 72%,35% 58%,20% 68%,6% 58%)}
-.invite-envelope-gate.envelope-shape-square-pocket .envelope-fullscreen-paper{inset:9% 12%;border-radius:10px}
-.invite-envelope-gate.envelope-shape-square-pocket .envelope-flap{height:66%;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)}
-.invite-envelope-gate.envelope-shape-arched .envelope-fullscreen-paper{inset:10% 8%;border-radius:42% 42% 3px 3px / 18% 18% 3px 3px}
-.invite-envelope-gate.envelope-shape-arched .envelope-flap{height:64%;border-radius:45% 45% 0 0;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
-.invite-envelope-gate.envelope-shape-folder .envelope-fullscreen-paper{inset:18% 3%;border-radius:10px}
-.invite-envelope-gate.envelope-shape-folder .envelope-flap{height:100%;clip-path:polygon(0 0,72% 0,100% 25%,100% 100%,0 100%)}
-.invite-envelope-gate.envelope-shape-leaf .envelope-fullscreen-paper{inset:12% 8%;border-radius:5px}
-.invite-envelope-gate.envelope-shape-leaf .envelope-flap{height:76%;clip-path:polygon(0 0,100% 0,50% 100%)}
-.invite-envelope-gate.envelope-shape-dl .envelope-fullscreen-paper{inset:28% 1%;border-radius:1px}
-.invite-envelope-gate.envelope-shape-dl .envelope-flap{height:76%;clip-path:polygon(0 0,100% 0,50% 78%)}
-.invite-envelope-gate.envelope-shape-belly-band .envelope-fullscreen-paper{inset:11% 8%;border-radius:4px}
-.invite-envelope-gate.envelope-shape-belly-band:after{content:"";position:absolute;z-index:6;left:8%;right:8%;top:48%;height:13%;background:linear-gradient(90deg,var(--theme-ink),var(--theme-shine),var(--theme-ink));box-shadow:0 5px 15px #0005;border-top:2px solid #fff8;border-bottom:2px solid #0004}
-.invite-envelope-gate.envelope-shape-belly-band .envelope-flap{height:57%;clip-path:polygon(0 0,100% 0,50% 60%)}
-.invite-envelope-gate .envelope-seal-ring{background:none!important;border:0!important;box-shadow:none!important;width:clamp(105px,25vw,170px);height:clamp(105px,25vw,170px);padding:0;filter:drop-shadow(0 12px 14px #0008)}
-.invite-envelope-gate .envelope-seal-ring svg{width:100%;height:100%;overflow:visible}
-.invite-envelope-gate .envelope-seal-trigger{z-index:12}
-.invite-envelope-gate.is-opening.envelope-shape-booklet .envelope-flap,.invite-envelope-gate.is-opening.envelope-shape-side-open .envelope-flap{transform:rotateY(-115deg)}
-.invite-envelope-gate.is-opening.envelope-shape-folder .envelope-flap{transform:translateY(-105%) rotateX(80deg)}
-.invite-envelope-gate.is-opening.envelope-shape-belly-band:after{transform:translateX(120%);transition:transform .8s}
 
 
-/* Acabamento premium: envelope digital em camadas, papel fibroso e dobras com volume */
-.theme-envelope-art{isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#554638 0,#211912 58%,#100d0a 100%)}
-.theme-envelope-glow{background:radial-gradient(ellipse at 50% 48%,#fff3 0,transparent 68%)}
-.theme-envelope-paper{overflow:visible!important;border:1px solid color-mix(in srgb,var(--ink),white 28%);background:linear-gradient(135deg,color-mix(in srgb,var(--shine),white 18%),var(--paper) 35%,color-mix(in srgb,var(--paper),black 16%));box-shadow:0 24px 38px #000b,0 4px 8px #0008,inset 0 1px 0 #fff9,inset 0 -8px 18px #0002;transform-style:preserve-3d}
-.theme-envelope-paper:before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.46;background:repeating-linear-gradient(7deg,transparent 0 3px,#fff2 3.5px 4px),repeating-linear-gradient(97deg,transparent 0 6px,#0000000a 6.5px 7px),radial-gradient(ellipse at 20% 10%,#fff5,transparent 55%);mix-blend-mode:soft-light}
-.theme-envelope-back{position:absolute;inset:0;z-index:0;background:linear-gradient(145deg,var(--shine),var(--paper) 55%,color-mix(in srgb,var(--paper),var(--ink) 30%));box-shadow:inset 0 0 0 1px #fff5}
 .theme-paper-letter{z-index:1;left:9%;right:9%;top:5%;height:94%;padding:12px 5px;background:linear-gradient(105deg,#e9dfcc,#fffdf6 22%,#f7f0e3 78%,#ded1bc);box-shadow:0 8px 18px #0004,inset 0 0 0 1px #b8a98d;transform:translateZ(2px)}
 .theme-paper-letter:before{content:"";position:absolute;inset:8px;border:1px solid #bba77e66;pointer-events:none}
 .theme-paper-letter span{letter-spacing:2.5px;color:#8b7658}
@@ -882,57 +664,14 @@
 .theme-paper-edge{position:absolute;z-index:6;inset:0;pointer-events:none;border:1px solid #fff5;box-shadow:inset 0 0 0 3px #00000008,inset 0 0 22px #0002}
 .theme-wax-seal{z-index:9;width:clamp(49px,7vw,76px);filter:drop-shadow(0 8px 5px #0009)}
 .theme-wax-seal svg{overflow:visible;filter:contrast(1.06) saturate(1.12)}
-.theme-envelope-art.is-open .theme-paper-flap{transform:rotateX(180deg);filter:drop-shadow(0 -5px 8px #0005)}
-.theme-envelope-art.is-open .theme-wax-seal{transform:translate(-50%,-50%) scale(.88) rotate(-12deg);opacity:0;transition:transform .45s,opacity .35s}
-.theme-envelope-art.shape-classic .theme-envelope-paper{width:76%;height:70%;border-radius:3px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.theme-envelope-art.shape-classic .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 69%)}
-.theme-envelope-art.shape-square .theme-envelope-paper{width:66%;height:78%;aspect-ratio:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.theme-envelope-art.shape-pocket .theme-envelope-paper{width:79%;height:64%;border-radius:15px 15px 3px 3px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.theme-envelope-art.shape-pocket .theme-paper-flap{clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
-.theme-envelope-art.shape-euro .theme-envelope-paper{width:84%;height:57%;border-radius:2px}
-.theme-envelope-art.shape-euro .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 82%)}
-.theme-envelope-art.shape-shield .theme-envelope-paper{width:72%;height:78%;border:5px double var(--ink);border-radius:5px}
-.theme-envelope-art.shape-shield .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 82%)}
-.theme-envelope-art.shape-slim .theme-envelope-paper{width:90%;height:48%;border-radius:2px}
-.theme-envelope-art.shape-slim .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 65%)}
-.theme-envelope-art.shape-booklet .theme-envelope-paper{width:66%;height:82%;border-radius:6px;box-shadow:14px 12px 0 -5px color-mix(in srgb,var(--paper),var(--ink) 35%),0 24px 35px #0009}
-.theme-envelope-art.shape-booklet .theme-paper-flap{left:0;right:auto;width:49%;height:100%;clip-path:polygon(0 0,100% 0,100% 100%,0 82%);transform-origin:left}
-.theme-envelope-art.shape-side-open .theme-envelope-paper{width:78%;height:64%;border-radius:3px}
-.theme-envelope-art.shape-side-open .theme-paper-flap{left:0;right:auto;width:57%;height:100%;clip-path:polygon(0 0,100% 0,70% 100%,0 75%);transform-origin:left}
-.theme-envelope-art.shape-scallop .theme-envelope-paper{width:75%;height:73%;border-radius:24px 24px 3px 3px}
-.theme-envelope-art.shape-scallop .theme-paper-flap{clip-path:polygon(0 0,100% 0,94% 58%,80% 68%,65% 58%,50% 72%,35% 58%,20% 68%,6% 58%)}
-.theme-envelope-art.shape-square-pocket .theme-envelope-paper{width:68%;height:76%;border-radius:9px}
-.theme-envelope-art.shape-arched .theme-envelope-paper{width:74%;height:73%;border-radius:44% 44% 3px 3px / 20% 20% 3px 3px}
-.theme-envelope-art.shape-folder .theme-envelope-paper{width:80%;height:64%;border-radius:8px}
-.theme-envelope-art.shape-folder .theme-paper-flap{height:100%;clip-path:polygon(0 0,72% 0,100% 25%,100% 100%,0 100%);transform-origin:top left}
-.theme-envelope-art.shape-leaf .theme-envelope-paper{width:75%;height:70%;border-radius:8px 30px 8px 30px}
-.theme-envelope-art.shape-leaf .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 100%)}
-.theme-envelope-art.shape-dl .theme-envelope-paper{width:92%;height:46%;border-radius:1px}
-.theme-envelope-art.shape-dl .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 78%)}
-.theme-envelope-art.shape-belly-band .theme-envelope-paper{width:76%;height:72%;border-radius:3px}
-.theme-envelope-art.shape-belly-band:after{content:"";position:absolute;z-index:7;width:76%;height:22%;top:49%;background:linear-gradient(90deg,color-mix(in srgb,var(--ink),black 20%),var(--shine),color-mix(in srgb,var(--ink),black 20%));box-shadow:0 5px 9px #0005,inset 0 1px #fff9,inset 0 -1px #0005}
-.theme-envelope-art.shape-belly-band .theme-paper-flap{clip-path:polygon(0 0,100% 0,50% 60%)}
-.theme-envelope-art.shape-booklet.is-open .theme-paper-flap,.theme-envelope-art.shape-side-open.is-open .theme-paper-flap{transform:rotateY(-115deg)}
-.theme-envelope-art.shape-folder.is-open .theme-paper-flap{transform:translateY(-110%) rotateX(80deg)}
-.theme-envelope-art.shape-belly-band.is-open:after{transform:translateX(120%);transition:transform .8s}
-@media(max-width:600px){.theme-envelope-paper{max-width:90%}.theme-paper-letter b{font-size:12px}}
 
 
-/* Envelopes fotográficos: papel e lacre estáticos, sem pulsação */
-.theme-envelope-art{
   background-image:url("https://images.unsplash.com/photo-1791002598748-864166619c09?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800") !important;
   background-size:cover !important;
   background-position:center 54% !important;
   background-repeat:no-repeat !important;
   perspective:none !important;
 }
-.theme-envelope-art>.theme-envelope-glow,
-.theme-envelope-art>.theme-envelope-paper,
-.theme-envelope-art>.theme-art-caption{display:none !important}
-.envelope-theme-card-preview{background:#17120e !important}
-.envelope-theme-preview-panel .theme-envelope-art{min-height:260px;height:260px}
-.invite-envelope-gate .envelope-atmosphere{display:none !important}
-.invite-envelope-gate .envelope-fullscreen-paper{
   width:min(88vw,760px) !important;
   height:auto !important;
   aspect-ratio:1/1 !important;
@@ -947,12 +686,6 @@
   overflow:visible !important;
   transform:none !important;
 }
-.invite-envelope-gate .envelope-flap,
-.invite-envelope-gate .envelope-fold,
-.invite-envelope-gate .envelope-letter,
-.invite-envelope-gate .envelope-side-fold,
-.invite-envelope-gate .envelope-bottom-fold{display:none !important}
-.invite-envelope-gate .envelope-seal-trigger{
   left:50% !important;top:50% !important;
   width:28% !important;height:28% !important;
   border-radius:0 !important;
@@ -961,37 +694,15 @@
   animation:none !important;
   cursor:pointer !important;
 }
-.invite-envelope-gate .envelope-seal-ring{display:none !important}
-.invite-envelope-gate .envelope-particle{display:none !important}
 @media(prefers-reduced-motion:reduce){
-  .invite-envelope-gate .envelope-seal-trigger{animation:none !important}
 }
 
 
 /* Abertura controlada: o selo M fica preso e imóvel; só a aba roda no vinco. */
-.invite-envelope-gate .envelope-atmosphere:before,
-.invite-envelope-gate .envelope-atmosphere:after,
-.invite-envelope-gate .envelope-illustration{animation:none!important}
-.invite-envelope-gate .envelope-fullscreen-paper{transform:none!important;opacity:1!important}
-.invite-envelope-gate .envelope-side-left,
-.invite-envelope-gate .envelope-side-right,
-.invite-envelope-gate .envelope-bottom-fold{transform:none!important;transition:none!important}
-.invite-envelope-gate .envelope-seal-trigger,
-.invite-envelope-gate .envelope-seal-ring{animation:none!important;transition:none!important}
-.invite-envelope-gate.is-opening .envelope-seal-trigger{transform:translate(-50%,-50%)!important;opacity:1!important}
-.invite-envelope-gate .envelope-flap{transform-origin:50% 0;transform-style:preserve-3d;backface-visibility:hidden}
-.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg)!important;transition:transform 1.25s cubic-bezier(.2,.7,.15,1)!important}
 
 
-/* Envelope realista: a fotografia mantém-se imóvel; só a aba e o cartão se movem. */
-.invite-envelope-gate .envelope-atmosphere{
   background:radial-gradient(ellipse at 50% 45%,#6a5135 0,#2a1d14 58%,#100b08 100%)!important;
 }
-.invite-envelope-gate .envelope-atmosphere:before,
-.invite-envelope-gate .envelope-atmosphere:after,
-.invite-envelope-gate .envelope-illustration,
-.invite-envelope-gate .envelope-particle{display:none!important;animation:none!important}
-.invite-envelope-gate .envelope-fullscreen-paper{
   overflow:visible!important;
   transform:none!important;
   opacity:1!important;
@@ -1000,7 +711,6 @@
   background-position:center!important;
   background-repeat:no-repeat!important;
 }
-.invite-envelope-gate .envelope-flap{
   display:block!important;
   position:absolute!important;
   z-index:4!important;
@@ -1014,20 +724,17 @@
   transition:transform 1.25s cubic-bezier(.2,.7,.15,1)!important;
   backface-visibility:hidden!important;
 }
-.invite-envelope-gate .envelope-fold{
   display:block!important;
   z-index:2!important;
   inset:38% 0 0!important;
   opacity:.78!important;
   pointer-events:none!important;
 }
-.invite-envelope-gate .envelope-letter{
   display:block!important;
   z-index:1!important;
   transform:translateY(38%)!important;
   transition:transform 1.1s .12s cubic-bezier(.2,.7,.15,1)!important;
 }
-.invite-envelope-gate .envelope-seal-trigger{
   display:grid!important;
   z-index:8!important;
   left:50%!important;top:49%!important;
@@ -1040,7 +747,6 @@
   animation:none!important;
   transition:none!important;
 }
-.invite-envelope-gate .envelope-seal-ring{
   display:grid!important;
   width:100%!important;height:100%!important;
   border:5px double #f5d8b6!important;
@@ -1048,34 +754,24 @@
   background:radial-gradient(circle at 28% 20%,#f5c7a7 0%,#b75d46 36%,#7e3029 72%,#421815 100%)!important;
   box-shadow:inset 0 0 0 5px #5c211b,inset 0 0 18px #fff5,0 5px 12px #2b120e88!important;
 }
-.invite-envelope-gate.is-opening .envelope-flap{
   z-index:6!important;
   transform:rotateX(180deg)!important;
 }
-.invite-envelope-gate.is-opening .envelope-letter{
   transform:translateY(-8%)!important;
 }
-.invite-envelope-gate.is-opening .envelope-fullscreen-paper{
   transform:none!important;opacity:1!important;
 }
-.invite-envelope-gate.is-opening .envelope-seal-trigger,
-.invite-envelope-gate.is-opening .envelope-seal-ring{
   transform:translate(-50%,-50%)!important;
   opacity:1!important;
   animation:none!important;
 }
 @media(prefers-reduced-motion:reduce){
-  .invite-envelope-gate .envelope-flap,
-  .invite-envelope-gate .envelope-letter{transition:none!important}
 }
 
 
-/* WEDDING ENVELOPE PHYSICAL OPENING */
-.invite-envelope-gate.envelope-style-romantic .envelope-atmosphere{
   background:
     radial-gradient(ellipse at 50% 18%,#fff9f1 0,#f1e5d5 34%,#d9c2a9 72%,#b49a7e 100%)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
   background-color:#f7f0e6!important;
   background-image:
     repeating-linear-gradient(0deg,#8e765014 0 1px,transparent 1px 4px),
@@ -1088,7 +784,6 @@
   opacity:1!important;
   perspective:1400px;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper:after{
   content:"";
   position:absolute;inset:0;z-index:2;pointer-events:none;
   background:
@@ -1096,32 +791,27 @@
     linear-gradient(225deg,transparent 49.5%,#b69b7655 49.9%,#fff9 50.2%,transparent 50.7%);
   opacity:.75;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-fold{
   display:block!important;z-index:3!important;inset:0!important;opacity:1!important;
   background:
     linear-gradient(35deg,transparent 49.3%,#b99b735c 49.8%,#fff9 50.1%,transparent 50.7%),
     linear-gradient(-35deg,transparent 49.3%,#b99b735c 49.8%,#fff9 50.1%,transparent 50.7%)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-side-fold{
   display:block!important;position:absolute;inset:0 auto 0 0;width:51%;z-index:3;
   clip-path:polygon(0 0,100% 50%,0 100%);
   background:linear-gradient(110deg,#fffdf8 0%,#eee1cf 70%,#cdb594 100%);
   filter:drop-shadow(5px 3px 7px #72563833);
   transform:translateX(0);transition:transform .9s cubic-bezier(.2,.7,.15,1);
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-side-right{
   left:auto;right:0;transform:translateX(0);
   clip-path:polygon(100% 0,0 50%,100% 100%);
   background:linear-gradient(250deg,#fffdf8 0%,#eee1cf 70%,#cdb594 100%);
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{
   display:block!important;position:absolute;inset:auto 0 0;height:53%;z-index:4;
   clip-path:polygon(0 100%,50% 0,100% 100%);
   background:linear-gradient(180deg,#fffaf1 0%,#e8dac6 70%,#c7ad8b 100%);
   filter:drop-shadow(0 -5px 8px #7256382b);
   transform:translateY(0);transition:transform .9s cubic-bezier(.2,.7,.15,1);
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-letter{
   display:block!important;z-index:2!important;left:8%!important;right:8%!important;top:15%!important;height:72%!important;
   border:1px solid #d8c7ac!important;border-radius:2px!important;
   background:linear-gradient(145deg,#fffefa,#f5eee2)!important;
@@ -1129,7 +819,6 @@
   transform:translateY(34%)!important;
   transition:transform 1.05s .12s cubic-bezier(.2,.7,.15,1)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-flap{
   display:block!important;z-index:6!important;top:0!important;left:0!important;width:100%!important;height:54%!important;
   clip-path:polygon(0 0,100% 0,50% 100%)!important;
   background:linear-gradient(145deg,#fffefa 0%,#f1e6d6 58%,#cdb493 100%)!important;
@@ -1138,28 +827,17 @@
   transform-style:preserve-3d!important;backface-visibility:hidden!important;
   transition:transform 1.25s cubic-bezier(.2,.7,.15,1)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
   z-index:12!important;left:50%!important;top:49%!important;
   transform:translate(-50%,-50%)!important;animation:none!important;
   filter:drop-shadow(0 9px 12px #3b211a66)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring{
   width:100%!important;height:100%!important;border:0!important;background:none!important;box-shadow:none!important;
   filter:drop-shadow(0 5px 7px #48231f66)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring svg{width:100%!important;height:100%!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
   animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-ring{animation:none!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{
   transform:rotateX(180deg)!important;z-index:8!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-side-left{transform:translateX(-105%) rotate(-7deg)!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-side-right{transform:translateX(105%) rotate(7deg)!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-bottom-fold{transform:translateY(105%)!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-7%)!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-fullscreen-paper{
   transform:translateY(12px) scale(1.015)!important;opacity:0!important;
   transition:transform 1.35s 0.15s ease,opacity .85s 0.65s ease!important;
 }
@@ -1169,19 +847,11 @@
   100%{transform:translate(-50%,-50%) scale(.35);opacity:0}
 }
 @media(max-width:600px){
-  .invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{inset:7% 3%!important}
-  .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{width:112px!important;height:112px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .invite-envelope-gate.envelope-style-romantic .envelope-flap,
-  .invite-envelope-gate.envelope-style-romantic .envelope-letter,
-  .invite-envelope-gate.envelope-style-romantic .envelope-side-fold,
-  .invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{transition-duration:.01ms!important}
 }
 
 
-/* Wedding envelope: reveal the invitation card, then lower the empty envelope. */
-.invite-envelope-gate.envelope-style-romantic .envelope-letter{
   overflow:visible!important;
   display:grid!important;
   place-items:center!important;
@@ -1190,7 +860,6 @@
   transform:translateY(38%)!important;
   transition:transform .86s .78s cubic-bezier(.2,.72,.18,1)!important;
 }
-.envelope-letter-card{
   position:relative;
   display:flex;
   width:100%;
@@ -1208,145 +877,63 @@
   color:#4c3b2a;
   text-align:center;
 }
-.envelope-letter-card:before,.envelope-letter-card:after{
   content:"✧";
   position:absolute;
   color:#b08b50;
   font-size:clamp(18px,3vw,28px);
 }
-.envelope-letter-card:before{top:12px;left:14px}
-.envelope-letter-card:after{right:14px;bottom:10px}
-.envelope-letter-kicker{
   color:#98794b;
   font:600 clamp(8px,1.3vw,11px)/1.4 Georgia,serif;
   letter-spacing:.2em;
 }
-.envelope-letter-card strong{
   max-width:100%;
   color:#5b4128;
   font:italic 500 clamp(23px,5vw,46px)/1.08 "Playfair Display",Georgia,serif;
   overflow-wrap:anywhere;
 }
-.envelope-letter-subtitle{
   color:#806746;
   font:italic clamp(12px,2vw,17px)/1.4 Georgia,serif;
 }
-.envelope-letter-date{
   color:#786044;
   font:500 clamp(10px,1.7vw,14px)/1.4 Georgia,serif;
   letter-spacing:.12em;
   text-transform:uppercase;
 }
-.envelope-letter-ornament{color:#b18a4c;font-size:22px}
-.invite-envelope-gate.envelope-style-romantic .envelope-flap{
   transition:transform 1.05s .34s cubic-bezier(.18,.72,.16,1)!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{
   transform:translateY(-48%)!important;
   transition:transform .86s .78s cubic-bezier(.2,.72,.18,1)!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-fullscreen-paper{
   transform:translate3d(0,115vh,0) scale(.94)!important;
   opacity:0!important;
   transition:transform 1s 1.48s cubic-bezier(.62,0,.82,.32),opacity .55s 1.85s ease!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
   animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
 }
 @media(max-width:600px){
-  .envelope-letter-card{min-height:82%;gap:9px;padding:17px 13px}
-  .envelope-letter-card strong{font-size:clamp(21px,7vw,34px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .invite-envelope-gate.envelope-style-romantic .envelope-flap,
-  .invite-envelope-gate.envelope-style-romantic .envelope-letter,
-  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-fullscreen-paper{
     transition:none!important;
   }
-  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
     animation:none!important;opacity:0!important;
   }
-  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{transform:rotateX(180deg)!important}
-  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-48%)!important}
 }
 
-/* Novas coleções de envelopes por categoria */
-.invite-envelope-gate.envelope-style-african .envelope-atmosphere{background:radial-gradient(ellipse at 50% 45%,#c47a4e,#59301f 58%,#1b100c)}
-.invite-envelope-gate.envelope-style-african .envelope-fullscreen-paper{background:repeating-linear-gradient(45deg,#0000 0 13px,#7b3f2a22 14px 17px),linear-gradient(145deg,#e7b987,#a85f3e 55%,#693622);border:5px double #e9c58c}
-.invite-envelope-gate.envelope-style-emerald .envelope-atmosphere,.invite-envelope-gate.envelope-style-party-tropical .envelope-atmosphere{background:radial-gradient(ellipse at center,#4f986d,#143e32 68%,#091a16)}
-.invite-envelope-gate.envelope-style-emerald .envelope-fullscreen-paper{background:linear-gradient(145deg,#4e8b70,#17483e 55%,#0c2924);border-color:#d5b36d}
-.invite-envelope-gate[class*="envelope-style-birthday-"] .envelope-atmosphere,.invite-envelope-gate.envelope-style-party-pop .envelope-atmosphere{background:radial-gradient(circle at 25% 20%,#ffd77c,#ed8c9f 45%,#6a4da2 100%)}
-.invite-envelope-gate.envelope-style-birthday-rose .envelope-fullscreen-paper{background:linear-gradient(145deg,#ffe8ed,#f0b9c8 52%,#b44d79);border-color:#fff0f3}
-.invite-envelope-gate.envelope-style-birthday-neon .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-concert-neon .envelope-fullscreen-paper{background:linear-gradient(145deg,#39245d,#17233e 55%,#0a1028);border:2px solid #73e5f2;box-shadow:0 0 30px #73e5f288,0 25px 90px #0009}
-.invite-envelope-gate.envelope-style-birthday-gold .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-grad-gold .envelope-fullscreen-paper{background:linear-gradient(145deg,#59401f,#bd8b36 48%,#392714);border-color:#f8d67a}
-.invite-envelope-gate[class*="envelope-style-grad-"] .envelope-atmosphere{background:radial-gradient(ellipse at center,#52677f,#17283b 65%,#090e18)}
-.invite-envelope-gate.envelope-style-grad-classic .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-grad-academic .envelope-fullscreen-paper{background:linear-gradient(145deg,#fff8e8,#e9dfcc 55%,#bba47e);border:5px double #8a6a3d}
-.invite-envelope-gate[class*="envelope-style-baptism-"] .envelope-atmosphere{background:radial-gradient(ellipse at center,#e7f3fb,#9bbbd4 62%,#516d89)}
-.invite-envelope-gate.envelope-style-baptism-pearl .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-baptism-angel .envelope-fullscreen-paper{background:linear-gradient(145deg,#fffdf7,#f2eadb 55%,#d4c4a5);border-color:#c5b28e}
-.invite-envelope-gate[class*="envelope-style-business-"] .envelope-atmosphere{background:radial-gradient(ellipse at center,#667581,#1e2b35 65%,#0a1015)}
-.invite-envelope-gate.envelope-style-business-clean .envelope-fullscreen-paper,.invite-envelope-gate.envelope-style-business-metal .envelope-fullscreen-paper{background:linear-gradient(145deg,#aab1b5,#59616a 55%,#252d34);border-color:#d3bd91}
-.invite-envelope-gate.envelope-style-business-black .envelope-fullscreen-paper{background:linear-gradient(145deg,#333,#111 55%,#050505);border-color:#d3b36e}
-.invite-envelope-gate[class*="envelope-style-concert-"] .envelope-atmosphere{background:radial-gradient(ellipse at 50% 30%,#49376b,#171326 65%,#070711)}
-.invite-envelope-gate.envelope-style-concert-velvet .envelope-fullscreen-paper{background:linear-gradient(145deg,#51435e,#18151d 55%,#09080d);border-color:#d7b56d}
-.invite-envelope-gate.envelope-style-concert-glitch .envelope-fullscreen-paper{background:repeating-linear-gradient(0deg,#0000 0 8px,#57d4e822 9px 10px),linear-gradient(145deg,#17233e,#241746 60%,#0a1028);border-color:#57d4e8}
-.invite-envelope-gate.envelope-style-party-midnight .envelope-atmosphere{background:radial-gradient(ellipse at center,#343d73,#151b36 65%,#070a18)}
-.invite-envelope-gate.envelope-style-party-elegant .envelope-fullscreen-paper{background:linear-gradient(145deg,#fff2df,#e9d9c2 55%,#98734a);border-color:#d7b66f}
 
-/* Biblioteca administrativa independente de envelopes */
-.envelope-library-editor{display:grid;gap:10px;margin:18px 0 12px;padding:14px;border:1px solid #806337;border-radius:12px;background:linear-gradient(145deg,#21190f,#120f0b)}
-.envelope-library-editor>small{color:#dfbd78;letter-spacing:2px;font-size:9px}
-.envelope-library-editor label{display:grid;gap:6px;color:#d9cbb3;font-size:11px}
-.envelope-library-editor input,.envelope-library-editor select,.envelope-library-editor textarea{width:100%;min-width:0;border:1px solid #5e4b31;border-radius:7px;background:#0e0c09;color:#f5ead8;padding:10px;font:12px 'DM Sans',sans-serif}
-.envelope-library-editor textarea{min-height:72px;resize:vertical}
-.envelope-library-actions{display:flex;gap:7px;flex-wrap:wrap}
-.envelope-library-actions button{font-size:10px;padding:9px 12px;justify-content:center;flex:1}
-.envelope-library-editor+.envelope-save-button{margin-top:2px}
-.envelope-theme-card.is-selected{border-color:#d9b66f;box-shadow:0 0 0 1px #d9b66f55,0 14px 35px #0005}
-.envelope-theme-card-preview{width:100%;border:0;padding:0;background:transparent;display:block;text-align:left}
-.envelope-theme-card-preview:focus-visible{outline:2px solid #e6c57d;outline-offset:3px}
-.envelope-theme-card-preview .theme-envelope-art{pointer-events:none}
-.envelope-theme-toolbar select{max-width:100%}
 /* Materiais, profundidade e abertura cinematográfica */
-.invite-envelope-gate .envelope-fullscreen-paper{perspective:1600px;transform-style:preserve-3d;background-image:repeating-linear-gradient(7deg,#ffffff09 0 1px,transparent 1px 5px),repeating-linear-gradient(97deg,#00000008 0 1px,transparent 1px 8px),radial-gradient(ellipse at 24% 12%,#fff7,transparent 48%),linear-gradient(145deg,var(--theme-shine,#fff0d5),var(--theme-paper,#ead8b9) 48%,var(--theme-shadow,#a77d43));box-shadow:0 35px 110px #000b,inset 0 0 0 8px #ffffff20,inset 0 0 70px #0002}
-.invite-envelope-gate .envelope-flap{backface-visibility:visible;transform-style:preserve-3d;box-shadow:0 18px 28px #0005,inset 0 -2px 0 #ffffff55}
-.invite-envelope-gate .envelope-letter{box-shadow:0 22px 45px #0004,inset 0 0 0 5px #fff8;background:repeating-linear-gradient(0deg,#00000006 0 1px,transparent 1px 5px),linear-gradient(145deg,#fffdf5,#f0e3cc)}
-.invite-envelope-gate .envelope-seal-ring{border:5px ridge #f5d8a0;box-shadow:inset 0 0 0 5px #0003,inset 0 0 28px #fff7,0 12px 28px #0009,0 0 0 10px #ffffff18;filter:drop-shadow(0 5px 6px #0008)}
-.invite-envelope-gate .envelope-atmosphere:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,transparent 25%,#0504038c 100%);mix-blend-mode:multiply}
-.invite-envelope-gate.is-opening .envelope-fullscreen-paper{transform:perspective(1600px) rotateX(-18deg) translateY(12%) scale(1.12);opacity:0;filter:blur(5px);transition:transform 1.35s cubic-bezier(.2,.7,.1,1),opacity 1.1s .35s,filter 1s .25s}
-.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg);transition:transform 1.05s cubic-bezier(.2,.75,.15,1)}
-.invite-envelope-gate.is-opening .envelope-letter{transform:translateY(-20%) scale(1.04);transition:transform 1.1s .12s cubic-bezier(.2,.7,.1,1)}
-.invite-envelope-gate.is-opening .envelope-atmosphere{animation:envelope-scene-dim 1.8s ease forwards}
-@keyframes envelope-scene-dim{0%{filter:brightness(1)}45%{filter:brightness(1.35)}100%{filter:brightness(.35);opacity:0}}
-@media(prefers-reduced-motion:reduce){.invite-envelope-gate *,.theme-envelope-art *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media(max-width:600px){.envelope-library-actions{display:grid;grid-template-columns:1fr 1fr}.envelope-library-editor{padding:11px}}
 
 
-/* Photographic envelope opening sequence */
-.envelope-fullscreen-paper{isolation:isolate;perspective:1400px}
-.envelope-photo-base{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.35s cubic-bezier(.2,.7,.15,1),opacity .95s ease,filter .95s ease}
-.envelope-fullscreen-paper:has(.envelope-photo-base){background:transparent!important}
-.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-flap{background:linear-gradient(145deg,#fffaf0ed,#c6a36bdc);backdrop-filter:blur(1px)}
-.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-fold{background:linear-gradient(35deg,#a77d43aa 0 49.7%,transparent 50%),linear-gradient(-35deg,#c49a62aa 0 49.7%,transparent 50%);}
-.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-letter{z-index:2;background:linear-gradient(145deg,#fffdf5,#f2e5ce);border:1px solid #d6bd8c;box-shadow:0 18px 42px #3c281d66}
-.envelope-fullscreen-paper:has(.envelope-photo-base) .envelope-seal-trigger{top:49%}
-.invite-envelope-gate.is-opening .envelope-photo-base{transform:scale(1.12) translateY(-2%);opacity:.22;filter:brightness(1.2) blur(2px)}
-.invite-envelope-gate.is-opening .envelope-flap{transform:rotateX(180deg);transform-style:preserve-3d;backface-visibility:hidden}
-.invite-envelope-gate.is-opening .envelope-letter{transform:translateY(-18%) scale(1.02);transition-delay:.18s}
-@media(prefers-reduced-motion:reduce){.envelope-photo-base,.envelope-flap,.envelope-letter,.envelope-fullscreen-paper{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 
 /* REAL FLORAL WEDDING ART — development branch only */
-.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
   overflow:hidden!important;
   isolation:isolate!important;
   background:#f6efe4!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-photo-base{
   position:absolute!important;inset:0!important;z-index:1!important;
   display:block!important;width:100%!important;height:100%!important;
   object-fit:fill!important;opacity:1!important;filter:none!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{
   position:absolute!important;inset:0!important;z-index:7!important;
   display:block!important;width:100%!important;height:100%!important;
   object-fit:fill!important;transform-origin:50% 0!important;
@@ -1355,48 +942,33 @@
   transition:transform 1.05s .28s cubic-bezier(.18,.72,.16,1)!important;
   pointer-events:none!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-flap,
-.invite-envelope-gate.envelope-style-romantic .envelope-fold{display:none!important}
-.invite-envelope-gate.envelope-style-romantic .envelope-letter{z-index:5!important}
-.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
   z-index:12!important;left:50%!important;top:49%!important;
   width:34%!important;height:auto!important;aspect-ratio:1!important;
   padding:0!important;border:0!important;background:transparent!important;
   transform:translate(-50%,-50%)!important;animation:none!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-seal-ring{
   display:block!important;width:100%!important;height:100%!important;
   border:0!important;padding:0!important;background:transparent!important;
   box-shadow:none!important;filter:drop-shadow(0 5px 7px #48231f55)!important;
 }
-.envelope-photo-seal{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important}
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-photo-flap{
   transform:rotateX(175deg)!important;z-index:7!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger,
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-ring{
   animation:none!important;opacity:1!important;transform:translate(-50%,-50%)!important;
 }
 @media(max-width:600px){
- .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{width:34%!important}
 }
 @media(prefers-reduced-motion:reduce){
- .invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{transition:none!important}
 }
 
 
-/* Wedding envelope correction: keep the invitation concealed until the seal is opened. */
-.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
   overflow:hidden!important;
   isolation:isolate!important;
   perspective:1600px!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-photo-base{
   z-index:0!important;
   object-fit:cover!important;
   object-position:center!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{
   position:absolute!important;
   inset:0 0 auto!important;
   z-index:3!important;
@@ -1412,35 +984,25 @@
   backface-visibility:hidden!important;
   transition:transform 1.15s .22s cubic-bezier(.18,.72,.16,1)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-letter{
   z-index:2!important;
   top:18%!important;
   height:72%!important;
   transform:translateY(105%)!important;
   transition:transform .95s .72s cubic-bezier(.2,.72,.18,1)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
   z-index:5!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-photo-flap{
   transform:rotateX(178deg)!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{
   transform:translateY(-38%)!important;
   transition:transform .95s .82s cubic-bezier(.2,.72,.18,1)!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
   animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
 }
 @media(max-width:600px){
-  .invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{height:54%!important}
-  .invite-envelope-gate.envelope-style-romantic .envelope-letter{top:17%!important;height:73%!important}
-  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-34%)!important}
 }
 
 
-/* Final romantic envelope geometry: a closed envelope, not a full-screen printed collage. */
-.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
   width:min(88vw,520px)!important;
   height:min(66vh,660px)!important;
   min-height:440px!important;
@@ -1455,50 +1017,38 @@
   border:1px solid #c6a979!important;
   box-shadow:0 32px 85px #0009,inset 0 0 0 7px #fff8!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-fold{
   position:absolute!important;inset:0!important;z-index:3!important;display:block!important;
   background:linear-gradient(145deg,#fffaf0,#e8d8bf 60%,#c6a77c)!important;
   clip-path:none!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-side-fold{
   width:52%!important;z-index:4!important;
   background:linear-gradient(120deg,#fffaf0 0%,#eadbc4 72%,#c4a77e 100%)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-side-left{
   clip-path:polygon(0 0,100% 50%,0 100%)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-side-right{
   clip-path:polygon(100% 0,0 50%,100% 100%)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-bottom-fold{
   height:54%!important;z-index:5!important;
   clip-path:polygon(0 100%,50% 0,100% 100%)!important;
   background:linear-gradient(180deg,#f8eedf 0%,#e5d2b5 72%,#c2a276 100%)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-flap{
   height:52%!important;z-index:8!important;
   clip-path:polygon(0 0,100% 0,50% 100%)!important;
   background:linear-gradient(155deg,#fffdf7 0%,#f0e4d1 62%,#cdb38b 100%)!important;
   filter:drop-shadow(0 12px 12px #4b342455)!important;
 }
-.invite-envelope-gate.envelope-style-romantic .envelope-letter{
   left:8%!important;right:8%!important;top:12%!important;height:76%!important;
   z-index:2!important;transform:translateY(112%)!important;
   border-radius:3px!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{
   transform:translateY(-9%)!important;transition:transform 1s .72s cubic-bezier(.2,.7,.15,1)!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-flap{
   transform:rotateX(178deg)!important;z-index:9!important;
 }
-.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
   animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
 }
 @media(max-width:600px){
-  .invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
     width:88vw!important;height:min(62vh,570px)!important;min-height:390px!important;
   }
-  .invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{top:50%!important}
 }
 
