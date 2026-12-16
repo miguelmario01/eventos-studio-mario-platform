@@ -6,7 +6,7 @@ type EventRow={id:string;title:string;category_slug:string;settings_json?:string
 type Theme={id:string;name:string;category:string;description:string;paper:string;dark:string;accent:string;wax:string;ornament:string;shape:string;imageUrl?:string;active?:boolean;position?:number};
 const theme=(id:string,name:string,category:string,description:string,paper:string,dark:string,accent:string,wax:string,ornament:string,shape:string):Theme=>({id,name,category,description,paper,dark,accent,wax,ornament,shape});
 const themes:Theme[]=[
-theme('romantic','Jardim de seda','Casamentos','Papel floral, pétalas e lacre rosé.','#e9c2c5','#a76b78','#fae8e5','#9f4058','floral','pocket'),
+theme('romantic','Marfim e vinho','Casamentos','Envelope de papel marfim texturado, aba triangular e lacre de cera bordô com monograma.','#eee3d1','#8b755d','#fff8ed','#762b32','minimal','classic'),
 theme('royal','Real bordô','Casamentos','Veludo bordô, brasão e filetes dourados.','#682c3c','#d8b46c','#9b5963','#6e172b','royal','shield'),
 theme('luxury','Midnight luxury','Casamentos','Preto profundo, brilho metálico e selo imperial.','#252321','#d3b36e','#5a4a32','#9a6a2c','stars','slim'),
 theme('minimal','Marfim pérola','Casamentos','Papel marfim acetinado e relevo delicado.','#f2eadb','#b9a27b','#fffaf0','#b8a58a','pearl','square'),
