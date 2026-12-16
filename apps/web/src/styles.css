@@ -1383,3 +1383,57 @@
 @media(prefers-reduced-motion:reduce){
  .invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{transition:none!important}
 }
+
+
+/* Wedding envelope correction: keep the invitation concealed until the seal is opened. */
+.invite-envelope-gate.envelope-style-romantic .envelope-fullscreen-paper{
+  overflow:hidden!important;
+  isolation:isolate!important;
+  perspective:1600px!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-photo-base{
+  z-index:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{
+  position:absolute!important;
+  inset:0 0 auto!important;
+  z-index:3!important;
+  display:block!important;
+  width:100%!important;
+  height:56%!important;
+  object-fit:cover!important;
+  object-position:top center!important;
+  clip-path:polygon(0 0,100% 0,50% 100%)!important;
+  transform-origin:50% 0!important;
+  transform:rotateX(0deg)!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:hidden!important;
+  transition:transform 1.15s .22s cubic-bezier(.18,.72,.16,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-letter{
+  z-index:2!important;
+  top:18%!important;
+  height:72%!important;
+  transform:translateY(105%)!important;
+  transition:transform .95s .72s cubic-bezier(.2,.72,.18,1)!important;
+}
+.invite-envelope-gate.envelope-style-romantic .envelope-seal-trigger{
+  z-index:5!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-photo-flap{
+  transform:rotateX(178deg)!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{
+  transform:translateY(-38%)!important;
+  transition:transform .95s .82s cubic-bezier(.2,.72,.18,1)!important;
+}
+.invite-envelope-gate.is-opening.envelope-style-romantic .envelope-seal-trigger{
+  animation:wax-seal-release .48s cubic-bezier(.2,.7,.15,1) forwards!important;
+}
+@media(max-width:600px){
+  .invite-envelope-gate.envelope-style-romantic .envelope-photo-flap{height:54%!important}
+  .invite-envelope-gate.envelope-style-romantic .envelope-letter{top:17%!important;height:73%!important}
+  .invite-envelope-gate.is-opening.envelope-style-romantic .envelope-letter{transform:translateY(-34%)!important}
+}
